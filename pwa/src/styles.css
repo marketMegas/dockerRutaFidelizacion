@@ -1451,11 +1451,15 @@ button.primario:active {
   flex-direction: column;
   align-items: center;
   gap: 1rem;
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
 }
 
 .login-hero-texto {
   flex: 1 1 auto;
   min-width: 0;
+  max-width: 56ch;
 }
 
 /* Carrusel junto al titulo: en movil el recuadro sale del padding de `.login`
@@ -1781,12 +1785,16 @@ button.primario:active {
   position: relative;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
 }
 
 .login-premios h2 {
   color: var(--tinta);
   font-size: 1.2rem;
   margin: 0 0 0.6rem;
+  text-align: center;
 }
 
 .login-premios h2::after {
