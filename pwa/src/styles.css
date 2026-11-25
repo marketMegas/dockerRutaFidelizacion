@@ -1966,9 +1966,9 @@ button.primario:active {
 
 .sidebar-salir {
   margin-top: auto;
-  border: 1px solid var(--peligro-linea);
-  background: var(--peligro-fondo);
-  color: var(--peligro);
+  border: 1px solid var(--linea);
+  background: var(--menta-claro);
+  color: var(--azul-hondo);
   font: inherit;
   font-weight: 700;
   font-size: 0.85rem;
@@ -1978,7 +1978,8 @@ button.primario:active {
 }
 
 .sidebar-salir:hover {
-  background: #f8dedb;
+  background: var(--azul-hondo);
+  color: #fff;
 }
 
 .sidebar-salir:focus-visible {
