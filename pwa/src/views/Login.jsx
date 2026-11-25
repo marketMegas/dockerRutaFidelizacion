@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { api, setToken } from '../api.js'
 import RecompensaCard from '../components/RecompensaCard.jsx'
 
@@ -22,7 +22,7 @@ function formatearPlaca(valor) {
   return letras + numeros
 }
 
-export default function Login({ onLogin }) {
+export default function Login({ onLogin, abierto = false, onCerrar }) {
   const [premios, setPremios] = useState([])
   const [paso, setPaso] = useState('placa')
   const [placa, setPlaca] = useState('')
@@ -35,12 +35,53 @@ export default function Login({ onLogin }) {
   const [debug, setDebug] = useState('')
   const [error, setError] = useState('')
   const [cargando, setCargando] = useState(false)
+  const dialogRef = useRef(null)
+  const placaRef = useRef(null)
+  const codigoRef = useRef(null)
 
   useEffect(() => {
     api('/catalogo')
       .then((data) => setPremios(data.premios || []))
       .catch(() => {})
   }, [])
+
+  useEffect(() => {
+    if (!abierto) return undefined
+    const previo = document.activeElement
+    const foco = setTimeout(() => {
+      if (paso === 'codigo') codigoRef.current?.focus()
+      else placaRef.current?.focus()
+    }, 0)
+    function onKeyDown(e) {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        onCerrar?.()
+        return
+      }
+      if (e.key !== 'Tab') return
+      const root = dialogRef.current
+      if (!root) return
+      const focusables = root.querySelectorAll(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      )
+      if (!focusables.length) return
+      const primero = focusables[0]
+      const ultimo = focusables[focusables.length - 1]
+      if (e.shiftKey && document.activeElement === primero) {
+        e.preventDefault()
+        ultimo.focus()
+      } else if (!e.shiftKey && document.activeElement === ultimo) {
+        e.preventDefault()
+        primero.focus()
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      clearTimeout(foco)
+      document.removeEventListener('keydown', onKeyDown)
+      if (previo instanceof HTMLElement) previo.focus()
+    }
+  }, [abierto, onCerrar, paso])
 
   async function pedirCodigo(telefonoRegistro) {
     setError('')
@@ -115,39 +156,24 @@ export default function Login({ onLogin }) {
     }
   }
 
-  return (
-    <div className="login">
-      <div className="login-hero">
-        <div className="login-hero-texto">
-          <h1>
-            <span className="login-hero-label">Programa de</span>
-            Fidelización de puntos{' '}
-            <span className="marca-gmax">
-              <span className="gmax-g">g-</span>
-              <span className="gmax-max">max</span>
-            </span>
-          </h1>
-          <p>Suma puntos por cada litro que cargas. Mientras más cargues, más puntos por litro.</p>
-        </div>
-
-        <div className="login-hero-carrusel">
-          <img
-            className="login-hero-banner activa"
-            src={HERO}
-            alt=""
-            decoding="async"
-            loading="eager"
-            referrerPolicy="no-referrer"
-          />
-        </div>
-      </div>
-
+  const formulario = (
+    <>
       {paso === 'placa' && (
         <form onSubmit={consultarPlaca}>
-          <h2 className="login-panel-titulo">{TITULOS.placa}</h2>
+          <div className="login-modal-head">
+            <h2 id="login-modal-titulo" className="login-panel-titulo">
+              Bienvenido al Programa de Fidelización de Puntos
+              <br />
+              Registra tu placa
+            </h2>
+            <button type="button" className="login-modal-cerrar" onClick={onCerrar} aria-label="Cerrar">
+              ×
+            </button>
+          </div>
           <label>
             Número de placa
             <input
+              ref={placaRef}
               className="entrada-placa"
               placeholder="ABC123"
               autoComplete="off"
@@ -170,7 +196,12 @@ export default function Login({ onLogin }) {
 
       {paso === 'registro' && (
         <form onSubmit={registrar}>
-          <h2 className="login-panel-titulo">{TITULOS.registro}</h2>
+          <div className="login-modal-head">
+            <h2 id="login-modal-titulo" className="login-panel-titulo">{TITULOS.registro}</h2>
+            <button type="button" className="login-modal-cerrar" onClick={onCerrar} aria-label="Cerrar">
+              ×
+            </button>
+          </div>
           <p className="muted">No encontramos tu placa. Regístrate para empezar.</p>
           <label>
             Número de celular
@@ -199,7 +230,7 @@ export default function Login({ onLogin }) {
           </label>
           {error && <p className="error">{error}</p>}
           <button disabled={cargando}>{cargando ? 'Enviando...' : 'Recibir código'}</button>
-          <button type="button" className="link" onClick={() => setPaso('placa')}>
+          <button type="button" className="link" onClick={() => { setPaso('placa'); setError('') }}>
             Cambiar placa
           </button>
         </form>
@@ -207,12 +238,18 @@ export default function Login({ onLogin }) {
 
       {paso === 'codigo' && (
         <form onSubmit={verificar}>
-          <h2 className="login-panel-titulo">{TITULOS.codigo}</h2>
+          <div className="login-modal-head">
+            <h2 id="login-modal-titulo" className="login-panel-titulo">{TITULOS.codigo}</h2>
+            <button type="button" className="login-modal-cerrar" onClick={onCerrar} aria-label="Cerrar">
+              ×
+            </button>
+          </div>
           <p className="muted">Enviamos un código al celular {telefonoParcial}.</p>
           {aviso && <p className="ok">{aviso}</p>}
           <label>
             Código de verificación
             <input
+              ref={codigoRef}
               className="otp"
               inputMode="numeric"
               maxLength="6"
@@ -225,10 +262,50 @@ export default function Login({ onLogin }) {
           {debug && <p className="demo">Código de prueba: {debug}</p>}
           {error && <p className="error">{error}</p>}
           <button disabled={cargando}>{cargando ? 'Verificando...' : 'Entrar'}</button>
-          <button type="button" className="link" onClick={() => setPaso('placa')}>
+          <button type="button" className="link" onClick={() => { setPaso('placa'); setError('') }}>
             Cambiar placa
           </button>
         </form>
+      )}
+    </>
+  )
+
+  return (
+    <div className="login">
+      <div className="login-hero">
+        <div className="login-hero-texto">
+          <h1>
+            <span className="login-hero-label">Programa de</span>
+            Fidelización de puntos{' '}
+            <span className="marca-gmax">G-MAX</span>
+          </h1>
+          <p>Suma puntos por cada litro que cargas. Mientras más cargues, más puntos por litro.</p>
+        </div>
+
+        <div className="login-hero-carrusel">
+          <img
+            className="login-hero-banner activa"
+            src={HERO}
+            alt=""
+            decoding="async"
+            loading="eager"
+            referrerPolicy="no-referrer"
+          />
+        </div>
+      </div>
+
+      {abierto && (
+        <div className="login-modal-overlay" onMouseDown={(e) => e.target === e.currentTarget && onCerrar?.()}>
+          <div
+            className="login-modal"
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="login-modal-titulo"
+          >
+            {formulario}
+          </div>
+        </div>
       )}
 
       {premios.length > 0 && (

@@ -193,15 +193,7 @@ h2::after {
 }
 
 .marca-gmax {
-  text-transform: lowercase;
-}
-
-.gmax-g {
   color: #073edb;
-}
-
-.gmax-max {
-  color: #5bf300;
 }
 
 .navbar-acciones {
@@ -1519,7 +1511,8 @@ button.primario:active {
   font-size: 1.15rem;
 }
 
-.login form {
+.login form,
+.login-modal form {
   position: relative;
   background: var(--papel);
   border: 1px solid var(--linea);
@@ -1533,7 +1526,8 @@ button.primario:active {
 }
 
 /* Titulo del paso: la tarjeta es un panel, no un bloque suelto */
-.login .login-panel-titulo {
+.login .login-panel-titulo,
+.login-modal .login-panel-titulo {
   display: block;
   margin: 0;
   font-size: 1.05rem;
@@ -1541,11 +1535,57 @@ button.primario:active {
   color: var(--tinta);
 }
 
-.login .login-panel-titulo::after {
+.login .login-panel-titulo::after,
+.login-modal .login-panel-titulo::after {
   content: none;
 }
 
-.login label {
+.login-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(8, 39, 112, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.login-modal {
+  width: min(100%, 480px);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+}
+
+.login-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.login-modal-cerrar {
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.login-modal-cerrar:hover {
+  color: var(--tinta);
+  border-color: var(--tinta);
+}
+
+.login label,
+.login-modal label {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
@@ -1554,12 +1594,14 @@ button.primario:active {
   color: var(--muted);
 }
 
-.login .muted {
+.login .muted,
+.login-modal .muted {
   font-size: 0.78rem;
   line-height: 1.35;
 }
 
-.login input {
+.login input,
+.login-modal input {
   font: inherit;
   color: var(--tinta);
   background: #fff;
@@ -1568,7 +1610,8 @@ button.primario:active {
   border-radius: var(--radius-ctrl);
 }
 
-.login input:focus {
+.login input:focus,
+.login-modal input:focus {
   outline: none;
   border-color: var(--menta);
   box-shadow: 0 0 0 3px var(--anillo-focus);
@@ -1576,7 +1619,8 @@ button.primario:active {
 
 /* La placa se escribe sobre la placa */
 
-.login .entrada-placa {
+.login .entrada-placa,
+.login-modal .entrada-placa {
   font-family: var(--display);
   font-size: 1.5rem;
   font-weight: 700;
@@ -1593,18 +1637,21 @@ button.primario:active {
   caret-color: var(--placa-tinta);
 }
 
-  .login .entrada-placa::placeholder {
+  .login .entrada-placa::placeholder,
+  .login-modal .entrada-placa::placeholder {
     color: rgba(8, 39, 112, 0.72);
   }
 
-.login .entrada-placa:focus {
+.login .entrada-placa:focus,
+.login-modal .entrada-placa:focus {
   border: 0;
     box-shadow: 0 0 0 3px rgba(8, 39, 112, 0.55);
 }
 
 /* Codigo OTP: digitos espaciados */
 
-.login input.otp {
+.login input.otp,
+.login-modal input.otp {
   font-family: var(--display);
   font-variant-numeric: tabular-nums;
   text-align: center;
@@ -1614,7 +1661,8 @@ button.primario:active {
   font-weight: 700;
 }
 
-.login button {
+.login button,
+.login-modal button:not(.login-modal-cerrar) {
   background: var(--lima);
   color: var(--placa-tinta);
   border: 0;
@@ -1629,26 +1677,31 @@ button.primario:active {
   transition: background 0.16s ease;
 }
 
-  .login button:hover:not(:disabled) {
+  .login button:hover:not(:disabled),
+  .login-modal button:not(.login-modal-cerrar):hover:not(:disabled) {
     background: var(--azul-hondo);
     color: var(--tinta-sobre-marca);
   }
 
-.login button:focus-visible {
+.login button:focus-visible,
+.login-modal button:focus-visible {
   outline: 3px solid var(--menta);
   outline-offset: 2px;
 }
 
-.login button:active:not(:disabled) {
+.login button:active:not(:disabled),
+.login-modal button:not(.login-modal-cerrar):active:not(:disabled) {
   transform: translateY(1px);
 }
 
-.login button:disabled {
+.login button:disabled,
+.login-modal button:disabled {
   opacity: 0.6;
   cursor: default;
 }
 
-.login button.link {
+.login button.link,
+.login-modal button.link {
   background: transparent;
   color: var(--muted);
   font-weight: 500;
@@ -1656,7 +1709,8 @@ button.primario:active {
   padding: 0.25rem;
 }
 
-.login button.link:hover:not(:disabled) {
+.login button.link:hover:not(:disabled),
+.login-modal button.link:hover:not(:disabled) {
   background: transparent;
   color: var(--tinta);
   text-decoration: underline;

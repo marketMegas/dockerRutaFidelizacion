@@ -6,7 +6,7 @@ const PASOS = [
   },
   {
     n: 2,
-    t: 'Carga g-max',
+    t: 'Carga G-MAX',
     d: 'Al cargar en la estación, la venta se asocia a tu cuenta con el teléfono o la placa que registraste.',
   },
   {

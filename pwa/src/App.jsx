@@ -22,6 +22,7 @@ export default function App() {
   const [cliente, setCliente] = useState(null)
   const [vista, setVista] = useState('inicio')
   const [error, setError] = useState('')
+  const [loginAbierto, setLoginAbierto] = useState(!getToken())
 
   const cargarPerfil = useCallback(async () => {
     try {
@@ -36,9 +37,24 @@ export default function App() {
     if (logueado) cargarPerfil()
   }, [logueado, cargarPerfil])
 
+  useEffect(() => {
+    if (!loginAbierto) return undefined
+    const anterior = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = anterior
+    }
+  }, [loginAbierto])
+
+  function abrirLogin() {
+    setVista('inicio')
+    setLoginAbierto(true)
+  }
+
   function entrar() {
     setLogueado(true)
     setVista('inicio')
+    setLoginAbierto(false)
   }
 
   function salir() {
@@ -47,6 +63,7 @@ export default function App() {
     setLogueado(false)
     setCliente(null)
     setVista('inicio')
+    setLoginAbierto(false)
   }
 
   function seccion() {
@@ -59,13 +76,13 @@ export default function App() {
         return logueado ? (
           <Canjes cliente={cliente} refrescar={cargarPerfil} />
         ) : (
-          <Recompensas onSesion={() => setVista('inicio')} />
+          <Recompensas onSesion={abrirLogin} />
         )
       case 'inicio':
         return logueado ? (
           <Saldo cliente={cliente} refrescar={cargarPerfil} />
         ) : (
-          <Login onLogin={entrar} />
+          <Login onLogin={entrar} abierto={loginAbierto} onCerrar={() => setLoginAbierto(false)} />
         )
       case 'datos':
         return <Datos cliente={cliente} refrescar={cargarPerfil} />
@@ -86,7 +103,7 @@ export default function App() {
         onNavegar={setVista}
         logueado={logueado}
         puntos={cliente?.puntos}
-        onSesion={logueado ? salir : () => setVista('inicio')}
+        onSesion={logueado ? salir : abrirLogin}
       />
 
       <div className="contenido">
@@ -109,10 +126,7 @@ export default function App() {
       <footer className="pie-app">
         <span className="pie-app-marca">
           Programa de Fidelización de puntos{' '}
-          <span className="marca-gmax">
-            <span className="gmax-g">g-</span>
-            <span className="gmax-max">max</span>
-          </span>
+          <span className="marca-gmax">G-MAX</span>
         </span>
         <a
           className="pie-app-link"
