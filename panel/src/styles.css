@@ -96,6 +96,15 @@ h4 {
   white-space: nowrap;
 }
 
+.brand-logo {
+  display: block;
+  width: min(100%, 11rem);
+  height: auto;
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  background: #fff;
+}
+
 .sidebar nav {
   display: flex;
   flex-direction: column;
@@ -605,6 +614,13 @@ tbody tr:hover td {
   flex-direction: column;
   gap: 0.9rem;
   box-shadow: 0 25px 60px -20px rgba(0, 0, 0, 0.35);
+}
+
+.login-logo {
+  display: block;
+  width: min(100%, 13rem);
+  height: auto;
+  margin: 0 auto;
 }
 
 .login h1 {

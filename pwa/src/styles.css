@@ -192,6 +192,19 @@ h2::after {
   min-width: 0;
 }
 
+.navbar-marca--logo {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+}
+
+.navbar-marca--logo img {
+  display: block;
+  width: clamp(8rem, 36vw, 12rem);
+  height: auto;
+  max-height: 3.2rem;
+}
+
 .marca-gmax {
   color: #073edb;
 }

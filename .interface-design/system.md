@@ -6,7 +6,7 @@ Programa de puntos de una estacion de GLP en Colombia. La PWA la usa el cliente 
 junto al carro o el surtidor, con el celular, medio minuto. Debe leerse como el tablero
 de una bomba: jerarquia inmediata, cero ornamento.
 
-Nombre del programa: **Programa: Fidelización puntos g-max**. Esta cadena vive en cuatro
+Nombre del programa: **Programa: Fidelización puntos G-MAX**. Esta cadena vive en cuatro
 sitios que hay que cambiar juntos: `<title>` y `theme-color` de `pwa/index.html`,
 `name`/`short_name`/`theme_color`/`background_color` de `pwa/public/manifest.webmanifest`,
 el `h1` del hero de `views/Login.jsx` (con "Programa:" como eyebrow en

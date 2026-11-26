@@ -12,9 +12,8 @@ export default function Navbar({ vista, onNavegar, logueado, puntos, onSesion })
     <header className="navbar">
       <div className="navbar-fila">
         <div className="navbar-logo">
-          <span className="navbar-marca">
-            Programa de Fidelización de puntos{' '}
-            <span className="marca-gmax">G-MAX</span>
+          <span className="navbar-marca navbar-marca--logo">
+            <img src="/logo.svg" alt="Programa de Fidelización de puntos G-MAX" />
           </span>
         </div>
 

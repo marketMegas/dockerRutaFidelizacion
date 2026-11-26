@@ -36,7 +36,8 @@ export default function Login({ onLogin }) {
     <div className={tipo === 'islero' ? 'login login-islero' : 'login'}>
 
       <form onSubmit={entrar}>
-        <h1>{tipo === 'islero' ? 'Módulo de isleros' : 'Panel de control Fidelización g-max'}</h1>
+        <img className="login-logo" src="/panel/logo.svg" alt="Panel de control Fidelización G-MAX" />
+        <h1>{tipo === 'islero' ? 'Módulo de isleros' : 'Panel de control Fidelización G-MAX'}</h1>
         <p className="muted">{tipo === 'islero' ? 'Registro de clientes en isla' : 'Acceso administrador'}</p>
 
         <div className="login-tabs" role="tablist" aria-label="Tipo de acceso">

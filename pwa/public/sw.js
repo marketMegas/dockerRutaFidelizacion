@@ -1,5 +1,18 @@
-const CACHE = 'fid-glp-v26'
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.png']
+const CACHE = 'fid-glp-v28'
+const SHELL = [
+  '/',
+  '/index.html',
+  '/manifest.webmanifest',
+  '/logo.svg',
+  '/favicon.png',
+  '/icon.png',
+  '/icon-192.png',
+  '/icon-maskable-192.png',
+  '/icon-512.png',
+  '/icon-maskable-512.png',
+  '/icon-180.png',
+  '/icon.ico',
+]
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()))

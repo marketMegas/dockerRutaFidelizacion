@@ -62,7 +62,11 @@ export default function App() {
 
       <aside className="sidebar">
         <h1 className="brand">
-          {rol === 'islero' ? 'Módulo de isleros' : 'Panel de control Fidelización'} <span>g-max</span>
+          <img
+            className="brand-logo"
+            src="/panel/logo.svg"
+            alt={rol === 'islero' ? 'Módulo de isleros G-MAX' : 'Panel de control Fidelización G-MAX'}
+          />
         </h1>
         {nombre && <p className="sidebar-usuario">{nombre}</p>}
         <nav>
