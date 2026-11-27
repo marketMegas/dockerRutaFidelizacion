@@ -104,6 +104,7 @@ h2::after {
   flex-direction: column;
   gap: 0.3rem;
   margin-bottom: 1.2rem;
+  padding-inline: 1rem;
 }
 
 .cabecera-seccion h2 {
@@ -1718,15 +1719,15 @@ button.primario:active {
 
 .login-hero {
   position: relative;
-  text-align: center;
+  text-align: left;
   color: var(--tinta);
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 1rem;
   width: 100%;
-  max-width: 760px;
-  margin-inline: auto;
+  max-width: none;
+  margin-inline: 0;
 }
 
 .login-hero-texto {
@@ -1736,8 +1737,9 @@ button.primario:active {
   width: calc(100% + 2rem);
   max-width: none;
   min-width: 0;
-  margin-inline: -1rem;
-  padding: 1.1rem 1rem 1.35rem;
+  margin-left: -2.5rem;
+  margin-right: -1rem;
+  padding: 1.1rem 1rem 1.35rem 0;
   background: linear-gradient(115deg, var(--lima) 0%, var(--lima) 62%, var(--menta) 100%);
   color: var(--azul-hondo);
   transform: rotate(-3deg);
@@ -2518,7 +2520,7 @@ button.primario:active {
     flex: 1 1 auto;
     width: auto;
     max-width: none;
-    margin-left: 0;
+    margin-left: -2.5rem;
     margin-right: -2rem;
   }
 
@@ -2653,6 +2655,7 @@ button.primario:active {
 
   .login-premios {
     max-width: none;
+    padding-inline: 1rem;
   }
 
   .pasos,
