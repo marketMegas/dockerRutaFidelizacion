@@ -303,9 +303,9 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
       <div className="login-hero">
         <div className="login-hero-texto">
           <h1>
-            <span className="login-hero-label">Programa de</span>
-            Fidelización puntos{' '}
-            <span className="marca-gmax">G-MAX</span>
+            <span className="login-hero-label">Programa</span>
+            Puntos{' '}
+            <span className="marca-gmax">CLUB G-MAX</span>
           </h1>
           <p>Suma puntos por cada litro que cargas. Mientras más cargues, más puntos por litro.</p>
         </div>

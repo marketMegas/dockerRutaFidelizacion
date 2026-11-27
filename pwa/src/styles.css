@@ -371,7 +371,7 @@ h2::after {
   border-radius: var(--radius-ctrl);
   cursor: pointer;
   touch-action: manipulation;
-  transition: background 0.16s ease, color 0.16s ease;
+  transition: background-color var(--duracion-ui) var(--ease-ui), color var(--duracion-ui) var(--ease-ui), box-shadow var(--duracion-ui) var(--ease-ui);
 }
 
 .navbar .sesion.primario {
@@ -1965,6 +1965,16 @@ button.primario:active {
   color: var(--azul-hondo);
   margin: 0;
   font-size: 1.05rem;
+}
+
+.recompensas-cta-panel {
+  text-align: center;
+}
+
+.recompensas-cta-btn {
+  width: auto;
+  min-width: 260px;
+  margin: 0.25rem auto 0;
 }
 
 .login form,

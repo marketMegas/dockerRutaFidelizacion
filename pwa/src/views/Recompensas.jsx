@@ -59,9 +59,9 @@ export default function Recompensas({ onSesion }) {
         </div>
       )}
 
-      <section className="panel">
+      <section className="panel recompensas-cta-panel">
         <p className="muted">Tu saldo y tus códigos aparecen al iniciar sesión.</p>
-        <button type="button" className="primario" onClick={onSesion}>
+        <button type="button" className="primario recompensas-cta-btn" onClick={onSesion}>
           Iniciar sesión para canjear
         </button>
       </section>
