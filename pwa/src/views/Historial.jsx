@@ -42,9 +42,9 @@ export default function Historial() {
         </p>
       )}
 
-      <section className="panel">
+      <section className="panel panel-lectura">
         {cargando ? (
-          <ul className="lista esqueleto" aria-busy="true" aria-hidden="true">
+          <ul className="lista lista-ledger esqueleto" aria-busy="true" aria-hidden="true">
             {[0, 1, 2].map((i) => (
               <li key={i}>
                 <div className="lista-info">
@@ -56,7 +56,7 @@ export default function Historial() {
             ))}
           </ul>
         ) : (
-          <ul className="lista" aria-busy="false">
+          <ul className="lista lista-ledger" aria-busy="false">
             {movs.map((m) => (
               <li key={m.id}>
                 <div className="lista-info">

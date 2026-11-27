@@ -125,7 +125,7 @@ export default function App() {
 
       <footer className="pie-app">
         <span className="pie-app-marca">
-          Programa de Fidelización de puntos{' '}
+          Programa de Fidelización puntos{' '}
           <span className="marca-gmax">G-MAX</span>
         </span>
         <a

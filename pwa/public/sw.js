@@ -1,9 +1,9 @@
-const CACHE = 'fid-glp-v29'
+const CACHE = 'fid-glp-v30'
 const SHELL = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
-  '/logo.svg',
+  '/logo.png',
   '/Politica%20de%20Datos%20personales%20-%20Megas.pdf',
   '/favicon.png',
   '/icon.png',

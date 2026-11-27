@@ -48,7 +48,7 @@ export default function RecompensaCard({
         <header className="premio-cabecera">
           <h3 className="premio-nombre">{nombre}</h3>
           <span className="premio-costo">
-            <strong>{costo_puntos}</strong>
+            <strong className="dato-mono">{costo_puntos}</strong>
             <span className="premio-costo-u">pts</span>
           </span>
         </header>

@@ -21,7 +21,7 @@ export default function NivelPanel({ cliente }) {
   const pct = siguiente && meta > 0 ? Math.min(100, Math.round((consumo / meta) * 100)) : 100
 
   return (
-    <section className="nivel-panel" aria-label="Tu nivel del mes">
+    <section className="nivel-panel panel-lectura" aria-label="Tu nivel del mes">
       <header className="nivel-cabecera">
         <span className="nivel-chip">Nivel {actual.nombre}</span>
         <span className="nivel-mult">
@@ -29,7 +29,7 @@ export default function NivelPanel({ cliente }) {
         </span>
       </header>
 
-      <ul className="escalera">
+      <ul className="escalera escalera-ledger">
         {niveles.map((n) => {
           const estado =
             Number(n.minimo) === Number(actual.minimo)

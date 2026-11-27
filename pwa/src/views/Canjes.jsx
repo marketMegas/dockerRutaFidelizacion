@@ -69,7 +69,7 @@ export default function Canjes({ cliente, refrescar }) {
       {entregado && <CodigoCaja codigo={entregado.codigo} premio={entregado.premio} nuevo />}
 
       {cargando ? (
-        <div className="premios" aria-busy="true">
+        <div className="premios premios-ledger" aria-busy="true">
           {[0, 1].map((i) => (
             <div key={i} className="premio-card esqueleto" aria-hidden="true">
               <span className="premio-media esq-media" />
@@ -84,7 +84,7 @@ export default function Canjes({ cliente, refrescar }) {
       ) : premios.length === 0 ? (
         <p className="vacio">Aún no hay premios disponibles</p>
       ) : (
-        <div className="premios" aria-busy="false">
+        <div className="premios premios-ledger" aria-busy="false">
           {premios.map((p) => (
             <RecompensaCard
               key={p.clave}
@@ -97,10 +97,10 @@ export default function Canjes({ cliente, refrescar }) {
         </div>
       )}
 
-      <section className="panel">
+      <section className="panel panel-lectura">
         <h2>Mis códigos</h2>
         {cargandoMis ? (
-          <ul className="lista esqueleto" aria-busy="true" aria-hidden="true">
+          <ul className="lista lista-ledger esqueleto" aria-busy="true" aria-hidden="true">
             {[0, 1].map((i) => (
               <li key={i}>
                 <div className="lista-info">
@@ -111,7 +111,7 @@ export default function Canjes({ cliente, refrescar }) {
             ))}
           </ul>
         ) : (
-          <ul className="lista" aria-busy="false">
+          <ul className="lista lista-ledger" aria-busy="false">
             {misCanjes.map((c) => (
               <li key={c.id}>
                 <div className="lista-info">

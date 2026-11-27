@@ -38,10 +38,10 @@ export default function Login({ onLogin }) {
       <form onSubmit={entrar}>
         <img
           className="login-logo"
-          src="/panel/logo.svg"
+          src="/panel/logo.png"
           alt="Panel de control Fidelización G-MAX"
-          width="403"
-          height="108"
+          width="500"
+          height="176"
         />
         <h1>{tipo === 'islero' ? 'Módulo de isleros' : 'Panel de control Fidelización G-MAX'}</h1>
         <p className="muted">{tipo === 'islero' ? 'Registro de clientes en isla' : 'Acceso administrador'}</p>

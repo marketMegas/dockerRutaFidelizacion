@@ -79,10 +79,10 @@ export default function App() {
         <h1 className="brand">
           <img
             className="brand-logo"
-            src="/panel/logo.svg"
+            src="/panel/logo.png"
             alt={rol === 'islero' ? 'Módulo de isleros G-MAX' : 'Panel de control Fidelización G-MAX'}
-            width="403"
-            height="108"
+            width="500"
+            height="176"
           />
         </h1>
         <p className="sidebar-usuario">

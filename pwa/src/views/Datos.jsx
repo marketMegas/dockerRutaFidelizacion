@@ -13,8 +13,8 @@ export default function Datos({ cliente, refrescar }) {
           <span className="seccion-eyebrow">Mi cuenta</span>
           <h2>Mis datos</h2>
         </header>
-        <section className="panel">
-          <ul className="lista esqueleto" aria-busy="true" aria-hidden="true">
+        <section className="panel panel-lectura">
+          <ul className="lista lista-ledger esqueleto" aria-busy="true" aria-hidden="true">
             {[0, 1, 2].map((i) => (
               <li key={i}>
                 <div className="lista-info">
@@ -87,9 +87,9 @@ export default function Datos({ cliente, refrescar }) {
         </form>
       )}
 
-      <section className="panel">
+      <section className="panel panel-lectura">
         <h3>Mis placas</h3>
-        <ul className="lista">
+        <ul className="lista lista-ledger">
           {placas.map((p) => (
             <li key={p}>
               <div className="lista-info">
@@ -101,8 +101,8 @@ export default function Datos({ cliente, refrescar }) {
         </ul>
       </section>
 
-      <section className="panel">
-        <ul className="lista">
+      <section className="panel panel-lectura">
+        <ul className="lista lista-ledger">
           {filas.map((f) => (
             <li key={f.k}>
               <div className="lista-info">

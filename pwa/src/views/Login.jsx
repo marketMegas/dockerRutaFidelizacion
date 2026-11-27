@@ -173,7 +173,7 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
     <>
       {paso === 'placa' && (
         <form onSubmit={consultarPlaca}>
-          <div className="paso-indicador" aria-label="Progreso del acceso">
+          <div className="paso-indicador paso-strip" aria-label="Progreso del acceso">
             {PASOS.map((p, i) => (
               <span key={p} className={i <= indice ? 'activo' : ''} />
             ))}
@@ -214,7 +214,7 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
 
       {paso === 'registro' && (
         <form onSubmit={registrar}>
-          <div className="paso-indicador" aria-label="Progreso del acceso">
+          <div className="paso-indicador paso-strip" aria-label="Progreso del acceso">
             {PASOS.map((p, i) => (
               <span key={p} className={i <= indice ? 'activo' : ''} />
             ))}
@@ -261,7 +261,7 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
 
       {paso === 'codigo' && (
         <form onSubmit={verificar}>
-          <div className="paso-indicador" aria-label="Progreso del acceso">
+          <div className="paso-indicador paso-strip" aria-label="Progreso del acceso">
             {PASOS.map((p, i) => (
               <span key={p} className={i <= indice ? 'activo' : ''} />
             ))}
@@ -304,7 +304,7 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
         <div className="login-hero-texto">
           <h1>
             <span className="login-hero-label">Programa de</span>
-            Fidelización de puntos{' '}
+            Fidelización puntos{' '}
             <span className="marca-gmax">G-MAX</span>
           </h1>
           <p>Suma puntos por cada litro que cargas. Mientras más cargues, más puntos por litro.</p>
@@ -347,7 +347,7 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
           </p>
         )}
         {cargandoPremios ? (
-          <div className="premios" aria-busy="true">
+          <div className="premios premios-ledger" aria-busy="true">
             {[0, 1].map((i) => (
               <div key={i} className="premio-card esqueleto" aria-hidden="true">
                 <span className="premio-media esq-media" />
@@ -362,7 +362,7 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
         ) : premios.length === 0 ? (
           <p className="vacio">Aún no hay premios disponibles</p>
         ) : (
-          <div className="premios" aria-busy="false">
+          <div className="premios premios-ledger" aria-busy="false">
             {premios.map((r) => (
               <RecompensaCard key={r.clave} recompensa={r} mostrarProgreso={false} sobreMenta />
             ))}
