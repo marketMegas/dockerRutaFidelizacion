@@ -59,7 +59,9 @@ export default function App() {
 
   return (
     <div className={rol === 'islero' ? 'layout layout-islero' : 'layout'}>
-
+      <a className="skip-link" href="#contenido-principal">
+        Ir al contenido
+      </a>
       <aside className="sidebar">
         <h1 className="brand">
           <img
@@ -68,10 +70,20 @@ export default function App() {
             alt={rol === 'islero' ? 'Módulo de isleros G-MAX' : 'Panel de control Fidelización G-MAX'}
           />
         </h1>
-        {nombre && <p className="sidebar-usuario">{nombre}</p>}
-        <nav>
+        {nombre && (
+          <p className="sidebar-usuario">
+            <span className="sidebar-rol">{rol === 'islero' ? 'Isla' : 'Administración'}</span>
+            {nombre}
+          </p>
+        )}
+        <nav aria-label="Secciones del panel">
           {nav.map((n) => (
-            <button key={n.key} className={n.key === vista ? 'activo' : ''} onClick={() => setVista(n.key)}>
+            <button
+              key={n.key}
+              className={n.key === vista ? 'activo' : ''}
+              aria-current={n.key === vista ? 'page' : undefined}
+              onClick={() => setVista(n.key)}
+            >
               {n.label}
             </button>
           ))}
@@ -80,7 +92,7 @@ export default function App() {
           Cerrar sesión
         </button>
       </aside>
-      <main className="contenido">
+      <main className="contenido" id="contenido-principal" tabIndex={-1}>
         <Comp />
       </main>
     </div>

@@ -171,19 +171,19 @@ export default function Catalogo() {
         {totalDisponibles.toLocaleString('es-CO')} códigos disponibles de{' '}
         {totalCodigos.toLocaleString('es-CO')}. Los niveles se editan en la pestaña Niveles.
       </p>
-      {mensaje && <p className="ok">{mensaje}</p>}
-      {error && <p className="error">{error}</p>}
+      {mensaje && <p className="ok" role="status">{mensaje}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
-      <table>
+      <table aria-label="Premios del catálogo">
         <thead>
           <tr>
-            <th>Imagen</th>
-            <th>Premio</th>
-            <th>Descripción</th>
-            <th>Costo (pts)</th>
-            <th>Códigos</th>
-            <th>Estado</th>
-            <th></th>
+            <th scope="col">Imagen</th>
+            <th scope="col">Premio</th>
+            <th scope="col">Descripción</th>
+            <th scope="col">Costo (pts)</th>
+            <th scope="col">Códigos</th>
+            <th scope="col">Estado</th>
+            <th scope="col"></th>
           </tr>
         </thead>
         <tbody>

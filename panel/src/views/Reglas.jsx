@@ -120,18 +120,18 @@ export default function Reglas() {
     <div>
       <h2>Reglas de puntos</h2>
       <p className="muted">Los puntos se calculan por litro. Solo puede haber una regla activa a la vez.</p>
-      {mensaje && <p className="ok">{mensaje}</p>}
-      {error && <p className="error">{error}</p>}
+      {mensaje && <p className="ok" role="status">{mensaje}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
-      <table className="reglas-tabla">
+      <table className="reglas-tabla" aria-label="Reglas de puntos">
         <thead>
           <tr>
-            <th>Nombre</th>
-            <th>Puntos / litro</th>
-            <th>Desde</th>
-            <th>Hasta</th>
-            <th>Estado</th>
-            <th></th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Puntos / litro</th>
+            <th scope="col">Desde</th>
+            <th scope="col">Hasta</th>
+            <th scope="col">Estado</th>
+            <th scope="col"></th>
           </tr>
         </thead>
         <tbody>

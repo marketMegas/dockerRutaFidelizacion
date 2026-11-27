@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api, fmtFecha } from '../api.js'
+import Dialogo from '../components/Dialogo.jsx'
 
 export default function Isleros() {
   const [isleros, setIsleros] = useState([])
@@ -9,6 +10,8 @@ export default function Isleros() {
   const [detalle, setDetalle] = useState(null)
   const [error, setError] = useState('')
   const [aviso, setAviso] = useState('')
+  const [dialogo, setDialogo] = useState(null)
+  const [nuevaClave, setNuevaClave] = useState('')
 
   function cargar() {
     api('/admin/isleros')
@@ -60,17 +63,25 @@ export default function Isleros() {
     }
   }
 
-  async function resetear(islero) {
+  function resetear(islero) {
     setError('')
     setAviso('')
-    const nueva = window.prompt(`Nueva contraseña para ${islero.usuario} (mínimo 10 caracteres)`)
-    if (nueva === null) return
-    if (nueva.length < 10) {
+    setNuevaClave('')
+    setDialogo({ islero })
+  }
+
+  async function confirmarClave() {
+    const actual = dialogo
+    setDialogo(null)
+    if (!actual) return
+    setError('')
+    setAviso('')
+    if (nuevaClave.length < 10) {
       setError('La contraseña debe tener al menos 10 caracteres')
       return
     }
     try {
-      await api(`/admin/isleros/${islero.id}`, { method: 'PATCH', body: { password: nueva } })
+      await api(`/admin/isleros/${actual.islero.id}`, { method: 'PATCH', body: { password: nuevaClave } })
       setAviso('Contraseña actualizada')
     } catch (err) {
       setError(err.message)
@@ -95,8 +106,8 @@ export default function Isleros() {
         auditado.
       </p>
 
-      {error && <p className="error">{error}</p>}
-      {aviso && <p className="ok">{aviso}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
+      {aviso && <p className="ok" role="status">{aviso}</p>}
 
       <form className="fila" onSubmit={crear}>
         <input
@@ -123,15 +134,15 @@ export default function Isleros() {
         <button type="submit">Crear islero</button>
       </form>
 
-      <table>
+      <table aria-label="Isleros">
         <thead>
           <tr>
-            <th>Usuario</th>
-            <th>Nombre</th>
-            <th>Estado</th>
-            <th>Último acceso</th>
-            <th>Registros</th>
-            <th></th>
+            <th scope="col">Usuario</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Último acceso</th>
+            <th scope="col">Registros</th>
+            <th scope="col"></th>
           </tr>
         </thead>
         <tbody>
@@ -165,15 +176,15 @@ export default function Isleros() {
             <h3>Registros de {detalle.islero.nombre || detalle.islero.usuario}</h3>
             <button onClick={() => setDetalle(null)}>Cerrar</button>
           </div>
-          <table>
+          <table aria-label="Registros del islero">
             <thead>
               <tr>
-                <th>Fecha</th>
-                <th>Placa</th>
-                <th>Acción</th>
-                <th>Cédula</th>
-                <th>Celular</th>
-                <th>IP</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Placa</th>
+                <th scope="col">Acción</th>
+                <th scope="col">Cédula</th>
+                <th scope="col">Celular</th>
+                <th scope="col">IP</th>
               </tr>
             </thead>
             <tbody>
@@ -197,6 +208,26 @@ export default function Isleros() {
             </tbody>
           </table>
         </div>
+      )}
+
+      {dialogo && (
+        <Dialogo
+          titulo="Nueva contraseña"
+          descripcion={`Define la contraseña de ${dialogo.islero.usuario}. Debe tener al menos 10 caracteres.`}
+          confirmar="Actualizar clave"
+          onCancelar={() => setDialogo(null)}
+          onConfirmar={confirmarClave}
+        >
+          <label>
+            Contraseña
+            <input
+              type="password"
+              autoComplete="new-password"
+              value={nuevaClave}
+              onChange={(event) => setNuevaClave(event.target.value)}
+            />
+          </label>
+        </Dialogo>
       )}
     </div>
   )

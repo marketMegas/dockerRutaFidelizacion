@@ -74,7 +74,7 @@ export default function Login({ onLogin }) {
             autoComplete="current-password"
           />
         </label>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <button disabled={cargando}>{cargando ? 'Entrando...' : 'Entrar'}</button>
       </form>
     </div>

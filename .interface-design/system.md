@@ -171,11 +171,13 @@ Contraste medido (2026-10-21, Chrome headless sobre la PWA desplegada): blanco s
 boton lima 9.30:1, `--peligro` sobre `--peligro-fondo` 4.76:1. El hero del login usa
 `--tinta` y `--muted` sobre blanco; el degradado viejo del hero ya no aplica.
 
-**Alcance de la paleta**: solo la PWA. `panel/src/styles.css` sigue con `--green #5fbd44` y
-`--orange #ff9842`; si se unifican, hacerlo a proposito y en un solo cambio. El
-`theme-color` de `pwa/index.html` y el `theme_color`/`background_color` de
-`pwa/public/manifest.webmanifest` van en `#073edb` (antes `#ff9842`): si cambia `--marca`,
-cambiarlos tambien.
+**Alcance de la paleta**: PWA y panel comparten la familia visual desde el rediseño del panel.
+`panel/src/styles.css` usa `--marca #073edb`, `--tinta #082770`, `--menta #3af3b0`, `--lima #5bf300`,
+`--amarillo #ffd400` solo para el campo de placa y `--naranja #ff9842` para el resto del módulo
+de isleros, con Barlow y Barlow Condensed; el panel no copia el ancho ni la barra inferior de la PWA.
+El `theme-color` de `pwa/index.html` y de `panel/index.html` es `#073edb`,
+igual que `theme_color`/`background_color` de `pwa/public/manifest.webmanifest`: si cambia
+`--marca`, cambiarlos tambien.
 
 ## Componentes clave
 
@@ -249,7 +251,7 @@ cambiarlos tambien.
   pulso 1.4s), vacio (`.vacio`, y `li.muted` con borde punteado), agotado
   (`--agotado`), boton `disabled` cuando no alcanza o no quedan codigos.
 - `panel/src/views/Clientes.jsx` — tabla con la columna **Nivel** (`GET /admin/clientes` devuelve
-  `nivel` y `consumo_mes`): `.nivel-celda` con `.nivel-tag` (pastilla `#eef7ea` / `--green-3`)
+  `nivel` y `consumo_mes`): `.nivel-celda` con `.nivel-tag` (pastilla `--azul-claro` / `--marca`)
   y el multiplicador en `.muted`; el detalle repite el nivel en el encabezado.
 - `panel/src/views/Catalogo.jsx` — reemplaza a `Recompensas.jsx` (borrado). Tabla con
   miniatura `220x147` (`.miniatura`, 3:2, `object-fit: cover`; en movil la tabla se vuelve
@@ -272,6 +274,11 @@ cambiarlos tambien.
   `Reglas.jsx` (mismo patron inline). No volver a meter los inputs en las columnas.
 - `.codigo-panel` — el codigo entregado en la bitacora read-only de `Reportes.jsx`
   (monospace, `letter-spacing`, `white-space: nowrap`).
+- `panel/src/views/Dashboard.jsx` — apertura como `.corte` (“Corte de operación”) con lecturas
+  en `<dl>` y barras de nivel en `.niveles-lista`; conserva los campos de `/admin/resumen`.
+- `panel/src/components/Dialogo.jsx` — reemplaza `confirm()`/`prompt()` en Clientes, Isleros e
+  IsleroRegistro. Usa `role="alertdialog"` en acciones destructivas, atrapa el foco, cierra con
+  Escape y devuelve el foco al control previo.
 
 ## Reglas de layout que no hay que romper
 
@@ -316,21 +323,24 @@ Valores vigentes: `--marca #073edb`, `--tinta-sobre-marca #ffffff`, `--azul-hond
 `--azul-claro #e9eefc`, `--surface-track #e9edf8`, `--grad-socio` azul, `--anillo-focus
 rgba(91,243,0,.35)`.
 
-El panel de administracion (`panel/src/styles.css`) conserva su propia paleta y tipos:
-`--green #5fbd44`, `--orange #ff9842`, IBM Plex Sans para el cuerpo y Space Grotesk para
-titulos y numeros, con tokens `--bg`, `--panel`, `--line`, `--shadow`. No esta
-sincronizado con esta PWA: si se unifican, hacerlo a proposito y en un solo cambio.
+El panel de administracion (`panel/src/styles.css`) usa la misma familia desde el rediseño:
+`--marca #073edb`, `--tinta #082770`, `--menta #3af3b0`, `--lima #5bf300`, `--amarillo #ffd400`
+solo para el campo de placa y `--naranja #ff9842` para el resto del módulo de isleros, Barlow para
+interfaz y Barlow Condensed para titulos y numeros, con tokens `--papel`, `--linea`, `--lienzo` y
+`--sombra-card`.
+La densidad sigue siendo de escritorio: no hereda el ancho de 520px ni la barra inferior de la PWA.
 
 Los nombres `--surface-card`, `--line-card` y `--depth-card` que aparecian en versiones
-anteriores de este documento no existen en ninguno de los dos hojas de estilo. Solo
-`--surface-track` es real, y esta en la PWA.
+anteriores de este documento no existen en ninguno de los dos hojas de estilo. `--surface-track`
+es real y aparece en ambas.
 
 ## Verificacion
 
-`ruff check .` + `pytest` en `api/` (80 tests); `docker compose up -d --build api panel pwa`
-(la migracion nueva se aplica sola al reiniciar el api); `.\dev.ps1 health` (5x200);
-`.\dev.ps1 e2e` (venta, niveles y multiplicador). Verificar clases nuevas en el bundle servido
-en `http://127.0.0.1:5140/`. Para el canje: pedir OTP, `POST /canjes {premio_clave}`, comprobar
+`npm run build` en `panel/`; `ruff check .` + `pytest` en `api/` (80 tests);
+`docker compose up -d --build api panel pwa` (la migracion nueva se aplica sola al reiniciar el
+api); `.\dev.ps1 health` (5x200); `.\dev.ps1 e2e` (venta, niveles y multiplicador). Verificar
+clases nuevas en los bundles servidos en `http://127.0.0.1:5139/panel/` y `http://127.0.0.1:5140/`.
+Para el canje: pedir OTP, `POST /canjes {premio_clave}`, comprobar
 el codigo en `GET /canjes/mis` y que `codigos_disponibles` baje en `GET /catalogo`; el panel lo
 lista en Reportes (solo lectura).
 

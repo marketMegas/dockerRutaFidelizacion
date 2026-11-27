@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api, fmtFecha } from '../api.js'
+import Dialogo from '../components/Dialogo.jsx'
 
 const PLACA_RE = /^[A-Z]{3}[0-9]{3}$/
 const CEDULA_RE = /^[0-9]{6,10}$/
@@ -29,6 +30,7 @@ export default function IsleroRegistro() {
   const [error, setError] = useState('')
   const [consultando, setConsultando] = useState(false)
   const [guardando, setGuardando] = useState(false)
+  const [confirmarActualizacion, setConfirmarActualizacion] = useState(null)
 
   const cargarRegistros = useCallback(async () => {
     try {
@@ -87,6 +89,22 @@ export default function IsleroRegistro() {
     }
   }
 
+  async function registrarDatos() {
+    setGuardando(true)
+    try {
+      const data = await api('/islero/clientes', { method: 'POST', body: form })
+      setResultado(data)
+      setForm(formularioVacio())
+      setExistente(null)
+      setAviso('')
+      await cargarRegistros()
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setGuardando(false)
+    }
+  }
+
   async function guardar(e) {
     e.preventDefault()
     setError('')
@@ -104,7 +122,7 @@ export default function IsleroRegistro() {
       setError(TELEFONO_MSG)
       return
     }
-    setGuardando(true)
+
     try {
       let actual = existente
       if (!actual) {
@@ -118,26 +136,18 @@ export default function IsleroRegistro() {
           return
         }
         const dueno = actual.nombre ? ` a nombre de ${actual.nombre}` : ''
-        if (
-          !window.confirm(
-            `La placa ${form.placa} ya está registrada${dueno}. ¿Actualizar cédula/celular con los datos ingresados?`,
-          )
-        ) {
-          return
-        }
+        setConfirmarActualizacion({ dueno })
+        return
       }
-
-      const data = await api('/islero/clientes', { method: 'POST', body: form })
-      setResultado(data)
-      setForm(formularioVacio())
-      setExistente(null)
-      setAviso('')
-      await cargarRegistros()
+      await registrarDatos()
     } catch (err) {
       setError(err.message)
-    } finally {
-      setGuardando(false)
     }
+  }
+
+  async function confirmarActualizar() {
+    setConfirmarActualizacion(null)
+    await registrarDatos()
   }
 
   return (
@@ -205,7 +215,7 @@ export default function IsleroRegistro() {
           />
         </label>
 
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
 
         <div className="acciones">
           <button disabled={guardando}>{guardando ? 'Guardando...' : existente ? 'Actualizar datos' : 'Registrar cliente'}</button>
@@ -215,7 +225,7 @@ export default function IsleroRegistro() {
       {resultado && (
         <div className="panel-detalle">
           <h3>{resultado.creado ? 'Cliente registrado' : 'Datos actualizados'}</h3>
-          <p className="ok">
+          <p className="ok" role="status">
             {resultado.placa} · C.C. {resultado.cedula} · {resultado.telefono}
             {resultado.nombre ? ` · ${resultado.nombre}` : ''}
           </p>
@@ -224,14 +234,14 @@ export default function IsleroRegistro() {
       )}
 
       <h3>Mis últimos registros</h3>
-      <table>
+      <table aria-label="Últimos registros de islero">
         <thead>
           <tr>
-            <th>Fecha</th>
-            <th>Placa</th>
-            <th>Acción</th>
-            <th>Cédula</th>
-            <th>Celular</th>
+            <th scope="col">Fecha</th>
+            <th scope="col">Placa</th>
+            <th scope="col">Acción</th>
+            <th scope="col">Cédula</th>
+            <th scope="col">Celular</th>
           </tr>
         </thead>
         <tbody>
@@ -253,6 +263,17 @@ export default function IsleroRegistro() {
           )}
         </tbody>
       </table>
+
+      {confirmarActualizacion && (
+        <Dialogo
+          titulo="Actualizar datos del cliente"
+          descripcion={`La placa ${form.placa} ya está registrada${confirmarActualizacion.dueno}. ¿Actualizar cédula y celular?`}
+          confirmar="Actualizar datos"
+          peligro
+          onCancelar={() => setConfirmarActualizacion(null)}
+          onConfirmar={confirmarActualizar}
+        />
+      )}
     </div>
   )
 }

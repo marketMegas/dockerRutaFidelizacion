@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api, fmtFecha } from '../api.js'
+import Dialogo from '../components/Dialogo.jsx'
 
 export default function Clientes() {
   const [q, setQ] = useState('')
@@ -8,6 +9,7 @@ export default function Clientes() {
   const [nuevaPlaca, setNuevaPlaca] = useState('')
   const [nuevaCedula, setNuevaCedula] = useState('')
   const [error, setError] = useState('')
+  const [dialogo, setDialogo] = useState(null)
 
   function cargar() {
     api(`/admin/clientes?q=${encodeURIComponent(q)}`)
@@ -54,25 +56,32 @@ export default function Clientes() {
     }
   }
 
-  async function quitarPlaca(vehiculoId) {
-    if (!confirm('Quitar esta placa del cliente?')) return
+  function quitarPlaca(vehiculoId) {
+    setDialogo({ tipo: 'placa', id: vehiculoId })
+  }
+
+  function reversar(movId) {
+    setDialogo({ tipo: 'reverso', id: movId })
+  }
+
+  async function confirmarDialogo() {
+    const actual = dialogo
+    setDialogo(null)
+    if (!actual || !detalle) return
     setError('')
     try {
-      await api(`/admin/clientes/${detalle.cliente.id}/vehiculos/${vehiculoId}`, { method: 'DELETE' })
+      if (actual.tipo === 'placa') {
+        await api(`/admin/clientes/${detalle.cliente.id}/vehiculos/${actual.id}`, { method: 'DELETE' })
+      } else {
+        await api(`/admin/movimientos/${actual.id}/reverso`, {
+          method: 'POST',
+          body: { motivo: 'reverso desde panel' },
+        })
+      }
       await ver(detalle.cliente.id)
       cargar()
     } catch (err) {
       setError(err.message)
-    }
-  }
-
-  async function reversar(movId) {
-    if (!confirm('Reversar este movimiento?')) return
-    try {
-      await api(`/admin/movimientos/${movId}/reverso`, { method: 'POST', body: { motivo: 'reverso desde panel' } })
-      if (detalle) await ver(detalle.cliente.id)
-    } catch (e) {
-      setError(e.message)
     }
   }
 
@@ -89,17 +98,17 @@ export default function Clientes() {
         <button onClick={cargar}>Buscar</button>
         <span className="muted">{data.total} clientes</span>
       </div>
-      {error && <p className="error">{error}</p>}
-      <table>
+      {error && <p className="error" role="alert">{error}</p>}
+      <table aria-label="Clientes">
         <thead>
           <tr>
-            <th>Placas</th>
-            <th>Cédula</th>
-            <th>Teléfono</th>
-            <th>Nombre</th>
-            <th>Nivel</th>
-            <th>Puntos</th>
-            <th></th>
+            <th scope="col">Placas</th>
+            <th scope="col">Cédula</th>
+            <th scope="col">Teléfono</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Nivel</th>
+            <th scope="col">Puntos</th>
+            <th scope="col"></th>
           </tr>
         </thead>
         <tbody>
@@ -174,15 +183,15 @@ export default function Clientes() {
           </form>
 
           <h4>Movimientos</h4>
-          <table>
+          <table aria-label="Movimientos del cliente">
             <thead>
               <tr>
-                <th>Fecha</th>
-                <th>Tipo</th>
-                <th>Cantidad</th>
-                <th>Saldo</th>
-                <th>Motivo</th>
-                <th></th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Cantidad</th>
+                <th scope="col">Saldo</th>
+                <th scope="col">Motivo</th>
+                <th scope="col"></th>
               </tr>
             </thead>
             <tbody>
@@ -203,15 +212,15 @@ export default function Clientes() {
             </tbody>
           </table>
           <h4>Ventas</h4>
-          <table>
+          <table aria-label="Ventas del cliente">
             <thead>
               <tr>
-                <th>Fecha</th>
-                <th>Factura</th>
-                <th>Litros</th>
-                <th>Puntos</th>
-                <th>Placa</th>
-                <th>Origen</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Factura</th>
+                <th scope="col">Litros</th>
+                <th scope="col">Puntos</th>
+                <th scope="col">Placa</th>
+                <th scope="col">Origen</th>
               </tr>
             </thead>
             <tbody>
@@ -228,6 +237,21 @@ export default function Clientes() {
             </tbody>
           </table>
         </div>
+      )}
+
+      {dialogo && (
+        <Dialogo
+          titulo={dialogo.tipo === 'placa' ? 'Quitar placa' : 'Reversar movimiento'}
+          descripcion={
+            dialogo.tipo === 'placa'
+              ? 'La placa dejará de estar asociada al cliente.'
+              : 'El movimiento se reversará y el saldo del cliente volverá a calcularse.'
+          }
+          confirmar={dialogo.tipo === 'placa' ? 'Quitar placa' : 'Reversar'}
+          peligro
+          onCancelar={() => setDialogo(null)}
+          onConfirmar={confirmarDialogo}
+        />
       )}
     </div>
   )

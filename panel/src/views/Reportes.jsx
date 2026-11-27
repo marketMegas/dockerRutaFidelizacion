@@ -32,18 +32,18 @@ export default function Reportes() {
   return (
     <div>
       <h2>Reportes</h2>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
       <h3>Ventas por día (14 días)</h3>
-      <table>
+      <table aria-label="Ventas por día">
         <thead>
           <tr>
-            <th>Día</th>
-            <th>Ventas</th>
-            <th>Litros</th>
-            <th>Monto</th>
-            <th>Puntos</th>
-            <th></th>
+            <th scope="col">Día</th>
+            <th scope="col">Ventas</th>
+            <th scope="col">Litros</th>
+            <th scope="col">Monto</th>
+            <th scope="col">Puntos</th>
+            <th scope="col"></th>
           </tr>
         </thead>
         <tbody>
@@ -92,16 +92,16 @@ export default function Reportes() {
           </button>
         )}
       </form>
-      <table>
+      <table aria-label="Códigos entregados">
         <thead>
           <tr>
-            <th>Fecha</th>
-            <th>Cliente</th>
-            <th>Cédula</th>
-            <th>Placa</th>
-            <th>Premio</th>
-            <th>Código</th>
-            <th>Puntos</th>
+            <th scope="col">Fecha</th>
+            <th scope="col">Cliente</th>
+            <th scope="col">Cédula</th>
+            <th scope="col">Placa</th>
+            <th scope="col">Premio</th>
+            <th scope="col">Código</th>
+            <th scope="col">Puntos</th>
           </tr>
         </thead>
         <tbody>

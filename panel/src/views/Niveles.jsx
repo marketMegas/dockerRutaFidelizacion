@@ -64,17 +64,17 @@ export default function Niveles() {
         El nivel se calcula con los litros del mes en curso y del mes anterior: cuenta el mayor.
         Al cruzar un umbral, los siguientes litros suman con el multiplicador nuevo.
       </p>
-      {mensaje && <p className="ok">{mensaje}</p>}
-      {error && <p className="error">{error}</p>}
+      {mensaje && <p className="ok" role="status">{mensaje}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
-      <table>
+      <table aria-label="Niveles de fidelización">
         <thead>
           <tr>
-            <th>Nivel</th>
-            <th>Litros en el mes</th>
-            <th>Multiplicador</th>
-            <th>Descripción</th>
-            <th></th>
+            <th scope="col">Nivel</th>
+            <th scope="col">Litros en el mes</th>
+            <th scope="col">Multiplicador</th>
+            <th scope="col">Descripción</th>
+            <th scope="col"></th>
           </tr>
         </thead>
         <tbody>
