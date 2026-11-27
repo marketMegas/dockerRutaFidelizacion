@@ -98,7 +98,10 @@ export default function Canjes({ cliente, refrescar }) {
       )}
 
       <section className="panel panel-lectura">
-        <h2>Mis códigos</h2>
+        <header className="cabecera-seccion">
+          <span className="seccion-eyebrow">Historial</span>
+          <h2>Mis códigos</h2>
+        </header>
         {cargandoMis ? (
           <ul className="lista lista-ledger esqueleto" aria-busy="true" aria-hidden="true">
             {[0, 1].map((i) => (

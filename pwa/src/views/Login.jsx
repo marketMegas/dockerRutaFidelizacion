@@ -301,17 +301,6 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
   return (
     <div className="login">
       <div className="login-hero">
-        <div className="login-hero-carrusel">
-          <img
-            className="login-hero-banner activa"
-            src={HERO}
-            alt=""
-            decoding="async"
-            loading="eager"
-            referrerPolicy="no-referrer"
-          />
-        </div>
-
         <div className="login-hero-texto">
           <h1>
             <span className="login-hero-label">Programa de</span>
@@ -337,7 +326,10 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
       )}
 
       <section className="login-premios">
-        <h2>Recompensas</h2>
+        <header className="cabecera-seccion">
+          <span className="seccion-eyebrow">Catálogo G-MAX</span>
+          <h2>Recompensas</h2>
+        </header>
         {errorCatalogo && (
           <p className="error" role="alert">
             {errorCatalogo}
@@ -364,7 +356,7 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
         ) : (
           <div className="premios premios-ledger" aria-busy="false">
             {premios.map((r) => (
-              <RecompensaCard key={r.clave} recompensa={r} mostrarProgreso={false} sobreMenta />
+              <RecompensaCard key={r.clave} recompensa={r} mostrarProgreso={false} sobreMenta sinFlip />
             ))}
           </div>
         )}

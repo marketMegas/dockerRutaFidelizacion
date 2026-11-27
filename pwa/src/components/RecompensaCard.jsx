@@ -7,6 +7,7 @@ export default function RecompensaCard({
   canjeando = false,
   mostrarProgreso = true,
   sobreMenta = false,
+  sinFlip = false,
 }) {
   const { nombre, descripcion, imagen, costo_puntos, codigos_disponibles } = recompensa
   const [urlFallida, setUrlFallida] = useState(null)
@@ -22,6 +23,7 @@ export default function RecompensaCard({
   if (sobreMenta) clases.push('premio-card--menta')
   if (agotado) clases.push('premio-card--agotado')
   else if (alcanza) clases.push('premio-card--listo')
+  if (sinFlip) clases.push('premio-card--sin-flip')
 
   let estado = null
   if (agotado) estado = 'Agotado'
@@ -30,58 +32,72 @@ export default function RecompensaCard({
 
   return (
     <article className={clases.join(' ')}>
-      <div className="premio-media">
-        {mostrarImagen ? (
-          <img
-            src={imagen}
-            alt={nombre}
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            onError={() => setUrlFallida(imagen)}
-          />
-        ) : (
-          <span className="premio-media-vacia" aria-hidden="true" />
-        )}
-      </div>
+      <div className="premio-flip">
+        <div className="premio-cara premio-cara--frente">
+          <div className="premio-media">
+            {mostrarImagen ? (
+              <img
+                src={imagen}
+                alt={nombre}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                onError={() => setUrlFallida(imagen)}
+              />
+            ) : (
+              <span className="premio-media-vacia" aria-hidden="true" />
+            )}
+          </div>
 
-      <div className="premio-cuerpo">
-        <header className="premio-cabecera">
-          <h3 className="premio-nombre">{nombre}</h3>
-          <span className="premio-costo">
-            <strong className="dato-mono">{costo_puntos}</strong>
-            <span className="premio-costo-u">pts</span>
-          </span>
-        </header>
+          <div className="premio-cuerpo">
+            <header className="premio-cabecera">
+              <h3 className="premio-nombre">{nombre}</h3>
+              <span className="premio-costo">
+                <strong className="dato-mono">{costo_puntos}</strong>
+                <span className="premio-costo-u">pts</span>
+              </span>
+            </header>
 
-        {descripcion && <p className="premio-desc">{descripcion}</p>}
+            {descripcion && <p className="premio-desc">{descripcion}</p>}
 
-        {mostrarProgreso && (
-          <>
-            <div
-              className="medidor"
-              role="progressbar"
-              aria-valuemin="0"
-              aria-valuemax={costo_puntos}
-              aria-valuenow={avance}
-              aria-label={`${puntos} de ${costo_puntos} puntos`}
-              aria-valuetext={`${puntos} de ${costo_puntos} puntos`}
-            >
-              <span className="nivel" style={{ width: `${pct}%` }} />
-            </div>
-            <div className="premio-pie">
-              <span className={alcanza ? 'premio-estado listo' : 'premio-estado'}>{estado}</span>
-              {onCanjear && (
-                <button
-                  className="premio-canjear"
-                  disabled={!alcanza || canjeando}
-                  onClick={() => onCanjear(recompensa)}
+            {mostrarProgreso && (
+              <>
+                <div
+                  className="medidor"
+                  role="progressbar"
+                  aria-valuemin="0"
+                  aria-valuemax={costo_puntos}
+                  aria-valuenow={avance}
+                  aria-label={`${puntos} de ${costo_puntos} puntos`}
+                  aria-valuetext={`${puntos} de ${costo_puntos} puntos`}
                 >
-                  {canjeando ? 'Canjeando...' : agotado ? 'Agotado' : 'Canjear'}
-                </button>
-              )}
-            </div>
-          </>
-        )}
+                  <span className="nivel" style={{ width: `${pct}%` }} />
+                </div>
+                <div className="premio-pie">
+                  <span className={alcanza ? 'premio-estado listo' : 'premio-estado'}>{estado}</span>
+                  {onCanjear && (
+                    <button
+                      className="premio-canjear"
+                      disabled={!alcanza || canjeando}
+                      onClick={() => onCanjear(recompensa)}
+                    >
+                      {canjeando ? 'Canjeando...' : agotado ? 'Agotado' : 'Canjear'}
+                    </button>
+                  )}
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+
+        <div className="premio-cara premio-cara--reverso" aria-hidden="true">
+          <div className="premio-reverso-contenido">
+            <p className="premio-reverso-etiqueta">Recompensa</p>
+            <h3 className="premio-nombre">{nombre}</h3>
+            <p className="premio-reverso-costo"><strong className="dato-mono">{costo_puntos}</strong> pts</p>
+            {descripcion && <p className="premio-desc">{descripcion}</p>}
+            <p className="premio-reverso-pista">Pasa el cursor para ver la tarjeta</p>
+          </div>
+        </div>
       </div>
     </article>
   )

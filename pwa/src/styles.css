@@ -668,38 +668,73 @@ h2::after {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.8rem;
   counter-reset: paso;
 }
 
 .pasos li {
   background: var(--papel);
   border: 1px solid var(--linea);
-  border-radius: 14px;
-  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: 0.85rem;
+  min-height: 7.5rem;
+  box-shadow: var(--sombra-card);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.pasos li:hover,
+.pasos li:focus-within {
+  transform: translateY(-2px);
+  border-color: rgba(7, 62, 219, 0.25);
+  box-shadow: 0 10px 24px rgba(8, 39, 112, 0.1);
 }
 
 .paso-num {
+  position: relative;
   flex: 0 0 auto;
-  width: 1.8rem;
-  height: 1.8rem;
+  width: 2.8rem;
+  height: 2.8rem;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  background: var(--marca);
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--marca), var(--azul-hondo));
   color: var(--tinta-sobre-marca);
-  font-family: var(--display);
-  font-size: 1.05rem;
-  font-weight: 700;
   box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.16);
+}
+
+.paso-num-badge {
+  position: absolute;
+  top: -0.35rem;
+  right: -0.35rem;
+  min-width: 1.2rem;
+  height: 1.2rem;
+  padding: 0 0.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--lima);
+  color: var(--azul-hondo);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(8, 39, 112, 0.2);
+}
+
+.paso-num svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.pasos .lista-info strong {
+  font-size: 0.95rem;
 }
 
 .pasos .lista-info .muted {
   font-size: 0.85rem;
-  line-height: 1.35;
+  line-height: 1.45;
 }
 
 /* ---------- Preguntas frecuentes (Ayuda) ---------- */
@@ -961,6 +996,48 @@ button.primario:active {
   box-shadow: var(--sombra-card);
 }
 
+.reglas-lista {
+  gap: 0.75rem;
+}
+
+.reglas-lista li {
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.reglas-lista li:hover,
+.reglas-lista li:focus-within {
+  transform: translateY(-2px);
+  border-color: rgba(7, 62, 219, 0.2);
+  box-shadow: 0 10px 24px rgba(8, 39, 112, 0.1);
+}
+
+.regla-icono {
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(145deg, var(--menta-claro), rgba(20, 158, 117, 0.16));
+  color: var(--azul-hondo);
+  box-shadow: inset 0 0 0 1px rgba(7, 62, 219, 0.08);
+}
+
+.reglas-lista .lista-info strong {
+  font-size: 0.93rem;
+  margin-bottom: 0.15rem;
+}
+
+.reglas-lista .lista-info .muted {
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
 /* El acento lateral marca la direccion del movimiento */
 .lista li:has(.pos) {
   border-left: 3px solid var(--menta);
@@ -1197,25 +1274,94 @@ button.primario:active {
 }
 
 .premio-card {
-  display: flex;
-  flex-direction: row;
-  gap: var(--space-3);
   min-width: 0;
   min-height: 124px;
-  overflow: hidden;
-  padding: var(--space-3);
-  background: var(--papel);
-  border: 1px solid var(--linea);
-  border-radius: var(--radius-card);
-  box-shadow: var(--sombra-card);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  perspective: 1000px;
+}
+
+.premio-flip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 124px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
 }
 
 @media (hover: hover) {
-  .premio-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 18px 38px -28px rgba(8, 39, 112, 0.7);
+  .premio-card:hover .premio-flip {
+    transform: rotateY(180deg);
   }
+  .premio-card--sin-flip:hover .premio-flip {
+    transform: none;
+  }
+}
+
+.premio-card--sin-flip .premio-cara--reverso {
+  display: none;
+}
+
+.premio-cara {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.premio-cara--frente {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-3);
+  min-height: 124px;
+  padding: var(--space-3);
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  box-shadow: var(--sombra-card);
+}
+
+.premio-cara--reverso {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: linear-gradient(145deg, var(--azul-hondo) 0%, #0a3378 100%);
+  color: #fff;
+  transform: rotateY(180deg);
+  box-shadow: var(--sombra-card);
+}
+
+.premio-reverso-contenido {
+  text-align: center;
+}
+
+.premio-reverso-etiqueta {
+  margin: 0 0 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+}
+
+.premio-reverso-costo {
+  margin: 0.35rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.premio-reverso-costo strong {
+  font-size: 1.5rem;
+  color: var(--lima);
+}
+
+.premio-cara--reverso .premio-nombre,
+.premio-cara--reverso .premio-desc { color: #fff; -webkit-line-clamp: unset; overflow: visible; display: block; }
+
+.premio-reverso-pista {
+  margin: 0.75rem 0 0;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.65);
 }
 
 .premio-card--listo {
@@ -1719,27 +1865,27 @@ button.primario:active {
 
 .login-hero {
   position: relative;
-  text-align: left;
+  text-align: center;
   color: var(--tinta);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 1rem;
   width: 100%;
-  max-width: none;
-  margin-inline: 0;
+  max-width: 760px;
+  margin-inline: auto;
+  margin-top: 3.5rem;
 }
 
 .login-hero-texto {
   position: relative;
   z-index: 1;
   flex: 1 1 auto;
-  width: calc(100% + 2rem);
+  width: 100%;
   max-width: none;
   min-width: 0;
-  margin-left: -2.5rem;
-  margin-right: -1rem;
-  padding: 1.1rem 1rem 1.35rem 0;
+  margin: 0;
+  padding: 1.1rem 1rem 1.35rem;
   background: linear-gradient(115deg, var(--lima) 0%, var(--lima) 62%, var(--menta) 100%);
   color: var(--azul-hondo);
   transform: rotate(-3deg);
@@ -1764,10 +1910,13 @@ button.primario:active {
    si entra una foto con otra forma hay que cambiar aqui el 16 / 9. */
 .login-hero-carrusel {
   position: relative;
-  width: calc(100% + 3rem);
-  margin-inline: -1.5rem;
+  flex: 1 1 50%;
+  width: 50%;
+  max-width: none;
+  margin: 0;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  border-radius: 0;
 }
 
 .login-hero-banner {
@@ -2134,6 +2283,7 @@ button.primario:active {
   color: var(--tinta);
   font-size: 1.2rem;
   margin: 0 0 0.6rem;
+  padding-inline: 1rem;
   text-align: center;
 }
 
@@ -2143,6 +2293,26 @@ button.primario:active {
 
 .login-premios .premios {
   margin-bottom: 0;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+  background: #fff;
+  padding: 1rem;
+  border-radius: var(--radius-panel);
+}
+
+.login-premios .premio-card,
+.login-premios .premio-flip,
+.login-premios .premio-cara--frente {
+  width: 100%;
+  height: 100%;
+  min-height: 210px;
+}
+
+@media (max-width: 420px) {
+  .login-premios .premios {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---------- Movimiento ---------- */
@@ -2509,29 +2679,20 @@ button.primario:active {
 
   .login-hero {
     grid-area: hero;
-    flex-direction: row-reverse;
-    justify-content: flex-end;
+    flex-direction: column;
     align-items: center;
-    gap: 1.5rem;
-    text-align: left;
+    gap: 1rem;
+    width: 100%;
+    margin-inline: auto;
+    text-align: center;
   }
 
   .login-hero-texto {
     flex: 1 1 auto;
-    width: auto;
+    width: 100%;
     max-width: none;
-    margin-left: -2.5rem;
-    margin-right: -2rem;
-  }
-
-  .login-hero-carrusel {
-    flex: 0 0 calc(38% + 24rem);
-    width: auto;
-    margin-left: calc(-300px - 2.75rem - 2.5rem);
-    margin-right: 0;
-    border-radius: var(--radius-panel);
-    border: 1px solid var(--linea);
-    box-shadow: var(--sombra-card);
+    margin: 0;
+    padding: 1.1rem 1rem 1.35rem;
   }
 
   .login-hero h1 {
@@ -2653,9 +2814,18 @@ button.primario:active {
     padding-inline: 2.5rem;
   }
 
+  .login-hero {
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .login-hero-texto {
+    padding: 1.1rem 1rem 1.35rem;
+  }
+
   .login-premios {
     max-width: none;
-    padding-inline: 1rem;
+    padding-inline: 0;
   }
 
   .pasos,
@@ -2685,20 +2855,35 @@ button.primario:active {
 }
 
 .vista.vista--recompensas .premio-card {
+  width: 100%;
+  max-width: 400px;
+  min-height: 0;
+  aspect-ratio: 1.586 / 1;
+}
+
+.vista.vista--recompensas .premio-flip {
+  min-height: 0;
+  height: 100%;
+}
+
+.vista.vista--recompensas .premio-cara--frente {
   position: relative;
   display: flex;
   flex-direction: column;
-  aspect-ratio: 1.586 / 1;
-  width: 100%;
-  max-width: 400px;
+  height: 100%;
   min-height: 0;
   padding: 0;
   overflow: hidden;
   border: 0;
   border-radius: 18px;
-    background: linear-gradient(145deg, var(--azul-hondo) 0%, #0a3378 100%);
-    color: #fff;
-    box-shadow: 0 12px 26px rgba(8, 39, 112, 0.28);
+  background: linear-gradient(145deg, var(--azul-hondo) 0%, #0a3378 100%);
+  color: #fff;
+  box-shadow: 0 12px 26px rgba(8, 39, 112, 0.28);
+}
+
+.vista.vista--recompensas .premio-cara--reverso {
+  border-radius: 18px;
+  border: 0;
 }
 
 .vista.vista--recompensas .premio-media {

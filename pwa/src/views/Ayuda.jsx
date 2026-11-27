@@ -36,8 +36,11 @@ const PREGUNTAS = [
 export default function Ayuda() {
   return (
     <div>
-      <h2>Ayuda</h2>
-      <p className="muted">Respuestas rápidas a las dudas más comunes del programa.</p>
+      <header className="cabecera-seccion">
+        <span className="seccion-eyebrow">Soporte</span>
+        <h2>Ayuda</h2>
+        <p className="muted">Respuestas rápidas a las dudas más comunes del programa.</p>
+      </header>
 
       <dl className="faq">
         {PREGUNTAS.map((p) => (
@@ -48,7 +51,10 @@ export default function Ayuda() {
         ))}
       </dl>
 
-      <h2>Contacto</h2>
+      <header className="cabecera-seccion">
+        <span className="seccion-eyebrow">Atención</span>
+        <h2>Contacto</h2>
+      </header>
       <ul className="lista">
         <li>
           <div className="lista-info">
