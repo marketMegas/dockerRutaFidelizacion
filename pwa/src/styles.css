@@ -2507,24 +2507,26 @@ button.primario:active {
 
   .login-hero {
     grid-area: hero;
-    flex-direction: row;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
     align-items: center;
     gap: 1.5rem;
     text-align: left;
   }
 
   .login-hero-texto {
-    flex: 0 1 58%;
+    flex: 1 1 auto;
     width: auto;
     max-width: none;
-    margin-left: -2rem;
-    margin-right: 0;
+    margin-left: 0;
+    margin-right: -2rem;
   }
 
   .login-hero-carrusel {
-    flex: 0 1 50%;
+    flex: 0 0 calc(38% + 24rem);
     width: auto;
-    margin-inline: 0;
+    margin-left: calc(-300px - 2.75rem - 2.5rem);
+    margin-right: 0;
     border-radius: var(--radius-panel);
     border: 1px solid var(--linea);
     box-shadow: var(--sombra-card);
@@ -2540,11 +2542,20 @@ button.primario:active {
     align-self: start;
     position: sticky;
     top: calc(var(--alto-nav) + 1rem);
+    z-index: 2;
     padding: 1rem;
   }
 
   .login-premios {
     grid-area: premios;
+    width: calc(100% + 24rem);
+    max-width: none;
+    margin-left: calc(-300px - 2.75rem - 2.5rem);
+    margin-right: 0;
+  }
+
+  .login-premios h2 {
+    text-align: left;
   }
 
   /* Barra inferior de ancho completo, acciones centradas */
@@ -2641,7 +2652,7 @@ button.primario:active {
   }
 
   .login-premios {
-    max-width: 100%;
+    max-width: none;
   }
 
   .pasos,
