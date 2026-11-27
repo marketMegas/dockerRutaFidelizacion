@@ -80,7 +80,7 @@ export default function App() {
         )
       case 'inicio':
         return logueado ? (
-          <Saldo cliente={cliente} refrescar={cargarPerfil} />
+          <Saldo cliente={cliente} refrescar={cargarPerfil} onNavegar={setVista} />
         ) : (
           <Login onLogin={entrar} abierto={loginAbierto} onCerrar={() => setLoginAbierto(false)} />
         )
@@ -116,7 +116,7 @@ export default function App() {
             seccion()
           ) : (
             <main className={`vista${vista === 'recompensas' ? ' vista--recompensas' : ''}`}>
-              {error && <p className="error">{error}</p>}
+              {error && <p className="error" role="alert">{error}</p>}
               {seccion()}
             </main>
           )}

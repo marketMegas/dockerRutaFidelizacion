@@ -7,21 +7,37 @@ export default function Recompensas({ onSesion }) {
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
 
-  useEffect(() => {
+  function cargar() {
+    setError('')
+    setCargando(true)
     api('/catalogo')
       .then((data) => setPremios(data.premios || []))
       .catch((e) => setError(e.message))
       .finally(() => setCargando(false))
+  }
+
+  useEffect(() => {
+    cargar()
   }, [])
 
   return (
     <div>
-      <h2>Recompensas</h2>
-      <p className="muted">Inicia sesión para canjear premios con tus puntos.</p>
-      {error && <p className="error">{error}</p>}
+      <header className="cabecera-seccion">
+        <span className="seccion-eyebrow">Catálogo G-MAX</span>
+        <h2>Recompensas</h2>
+        <p className="muted">Inicia sesión para canjear premios con tus puntos.</p>
+      </header>
+      {error && (
+        <p className="error" role="alert">
+          {error}
+          <button type="button" className="error-accion" onClick={cargar}>
+            Reintentar
+          </button>
+        </p>
+      )}
 
       {cargando ? (
-        <div className="premios">
+        <div className="premios" aria-busy="true">
           {[0, 1].map((i) => (
             <div key={i} className="premio-card esqueleto" aria-hidden="true">
               <span className="premio-media esq-media" />
@@ -36,16 +52,19 @@ export default function Recompensas({ onSesion }) {
       ) : premios.length === 0 ? (
         <p className="vacio">Aún no hay premios disponibles</p>
       ) : (
-        <div className="premios">
+        <div className="premios" aria-busy="false">
           {premios.map((p) => (
             <RecompensaCard key={p.clave} recompensa={p} mostrarProgreso={false} />
           ))}
         </div>
       )}
 
-      <button type="button" className="primario" onClick={onSesion}>
-        Iniciar sesión para canjear
-      </button>
+      <section className="panel">
+        <p className="muted">Tu saldo y tus códigos aparecen al iniciar sesión.</p>
+        <button type="button" className="primario" onClick={onSesion}>
+          Iniciar sesión para canjear
+        </button>
+      </section>
     </div>
   )
 }

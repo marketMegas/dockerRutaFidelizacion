@@ -36,7 +36,13 @@ export default function Login({ onLogin }) {
     <div className={tipo === 'islero' ? 'login login-islero' : 'login'}>
 
       <form onSubmit={entrar}>
-        <img className="login-logo" src="/panel/logo.svg" alt="Panel de control Fidelización G-MAX" />
+        <img
+          className="login-logo"
+          src="/panel/logo.svg"
+          alt="Panel de control Fidelización G-MAX"
+          width="403"
+          height="108"
+        />
         <h1>{tipo === 'islero' ? 'Módulo de isleros' : 'Panel de control Fidelización G-MAX'}</h1>
         <p className="muted">{tipo === 'islero' ? 'Registro de clientes en isla' : 'Acceso administrador'}</p>
 

@@ -13,6 +13,8 @@ const TITULOS = {
   codigo: 'Verifica tu código',
 }
 
+const PASOS = ['placa', 'registro', 'codigo']
+
 const HERO = 'https://images.pexels.com/photos/40431732/pexels-photo-40431732.jpeg'
 
 function formatearPlaca(valor) {
@@ -24,6 +26,8 @@ function formatearPlaca(valor) {
 
 export default function Login({ onLogin, abierto = false, onCerrar }) {
   const [premios, setPremios] = useState([])
+  const [cargandoPremios, setCargandoPremios] = useState(true)
+  const [errorCatalogo, setErrorCatalogo] = useState('')
   const [paso, setPaso] = useState('placa')
   const [placa, setPlaca] = useState('')
   const [telefono, setTelefono] = useState('')
@@ -39,10 +43,17 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
   const placaRef = useRef(null)
   const codigoRef = useRef(null)
 
-  useEffect(() => {
+  function cargarCatalogo() {
+    setErrorCatalogo('')
+    setCargandoPremios(true)
     api('/catalogo')
       .then((data) => setPremios(data.premios || []))
-      .catch(() => {})
+      .catch((e) => setErrorCatalogo(e.message))
+      .finally(() => setCargandoPremios(false))
+  }
+
+  useEffect(() => {
+    cargarCatalogo()
   }, [])
 
   useEffect(() => {
@@ -156,10 +167,17 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
     }
   }
 
+  const indice = Math.max(0, PASOS.indexOf(paso))
+
   const formulario = (
     <>
       {paso === 'placa' && (
         <form onSubmit={consultarPlaca}>
+          <div className="paso-indicador" aria-label="Progreso del acceso">
+            {PASOS.map((p, i) => (
+              <span key={p} className={i <= indice ? 'activo' : ''} />
+            ))}
+          </div>
           <div className="login-modal-head">
             <h2 id="login-modal-titulo" className="login-panel-titulo">
               Bienvenido al Programa de Fidelización de Puntos
@@ -189,13 +207,18 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
             />
           </label>
           <p className="muted">3 letras y 3 números (ABC123)</p>
-          {error && <p className="error">{error}</p>}
+          {error && <p className="error" role="alert">{error}</p>}
           <button disabled={cargando}>{cargando ? 'Consultando...' : 'Continuar'}</button>
         </form>
       )}
 
       {paso === 'registro' && (
         <form onSubmit={registrar}>
+          <div className="paso-indicador" aria-label="Progreso del acceso">
+            {PASOS.map((p, i) => (
+              <span key={p} className={i <= indice ? 'activo' : ''} />
+            ))}
+          </div>
           <div className="login-modal-head">
             <h2 id="login-modal-titulo" className="login-panel-titulo">{TITULOS.registro}</h2>
             <button type="button" className="login-modal-cerrar" onClick={onCerrar} aria-label="Cerrar">
@@ -228,7 +251,7 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
             Tu nombre
             <input placeholder="Opcional" value={nombre} onChange={(e) => setNombre(e.target.value)} />
           </label>
-          {error && <p className="error">{error}</p>}
+          {error && <p className="error" role="alert">{error}</p>}
           <button disabled={cargando}>{cargando ? 'Enviando...' : 'Recibir código'}</button>
           <button type="button" className="link" onClick={() => { setPaso('placa'); setError('') }}>
             Cambiar placa
@@ -238,6 +261,11 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
 
       {paso === 'codigo' && (
         <form onSubmit={verificar}>
+          <div className="paso-indicador" aria-label="Progreso del acceso">
+            {PASOS.map((p, i) => (
+              <span key={p} className={i <= indice ? 'activo' : ''} />
+            ))}
+          </div>
           <div className="login-modal-head">
             <h2 id="login-modal-titulo" className="login-panel-titulo">{TITULOS.codigo}</h2>
             <button type="button" className="login-modal-cerrar" onClick={onCerrar} aria-label="Cerrar">
@@ -260,7 +288,7 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
             />
           </label>
           {debug && <p className="demo">Código de prueba: {debug}</p>}
-          {error && <p className="error">{error}</p>}
+          {error && <p className="error" role="alert">{error}</p>}
           <button disabled={cargando}>{cargando ? 'Verificando...' : 'Entrar'}</button>
           <button type="button" className="link" onClick={() => { setPaso('placa'); setError('') }}>
             Cambiar placa
@@ -308,16 +336,39 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
         </div>
       )}
 
-      {premios.length > 0 && (
-        <section className="login-premios">
-          <h2>Recompensas</h2>
-          <div className="premios">
+      <section className="login-premios">
+        <h2>Recompensas</h2>
+        {errorCatalogo && (
+          <p className="error" role="alert">
+            {errorCatalogo}
+            <button type="button" className="error-accion" onClick={cargarCatalogo}>
+              Reintentar
+            </button>
+          </p>
+        )}
+        {cargandoPremios ? (
+          <div className="premios" aria-busy="true">
+            {[0, 1].map((i) => (
+              <div key={i} className="premio-card esqueleto" aria-hidden="true">
+                <span className="premio-media esq-media" />
+                <div className="premio-cuerpo">
+                  <span className="esq-linea esq-titulo" />
+                  <span className="esq-linea" />
+                  <span className="esq-barra" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : premios.length === 0 ? (
+          <p className="vacio">Aún no hay premios disponibles</p>
+        ) : (
+          <div className="premios" aria-busy="false">
             {premios.map((r) => (
               <RecompensaCard key={r.clave} recompensa={r} mostrarProgreso={false} sobreMenta />
             ))}
           </div>
-        </section>
-      )}
+        )}
+      </section>
     </div>
   )
 }

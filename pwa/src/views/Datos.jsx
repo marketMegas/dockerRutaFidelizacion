@@ -6,7 +6,28 @@ export default function Datos({ cliente, refrescar }) {
   const [error, setError] = useState('')
   const [guardando, setGuardando] = useState(false)
 
-  if (!cliente) return <p className="muted">Cargando...</p>
+  if (!cliente) {
+    return (
+      <div className="datos">
+        <header className="cabecera-seccion">
+          <span className="seccion-eyebrow">Mi cuenta</span>
+          <h2>Mis datos</h2>
+        </header>
+        <section className="panel">
+          <ul className="lista esqueleto" aria-busy="true" aria-hidden="true">
+            {[0, 1, 2].map((i) => (
+              <li key={i}>
+                <div className="lista-info">
+                  <span className="esq-linea esq-titulo" />
+                  <span className="esq-linea" />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    )
+  }
 
   const placas = cliente.placas?.length ? cliente.placas : cliente.placa ? [cliente.placa] : []
 
@@ -35,7 +56,11 @@ export default function Datos({ cliente, refrescar }) {
 
   return (
     <div className="datos">
-      <h2>Mis datos</h2>
+      <header className="cabecera-seccion">
+        <span className="seccion-eyebrow">Mi cuenta</span>
+        <h2>Mis datos</h2>
+        <p className="muted">Tu identificación y las placas asociadas a tus puntos.</p>
+      </header>
 
       <div className="saldo">
         <span className="saldo-v">{fmtPuntos(cliente.puntos)}</span>
@@ -58,32 +83,36 @@ export default function Datos({ cliente, refrescar }) {
             />
             <button disabled={guardando}>{guardando ? 'Guardando...' : 'Guardar cédula'}</button>
           </div>
-          {error && <p className="error">{error}</p>}
+          {error && <p className="error" role="alert">{error}</p>}
         </form>
       )}
 
-      <h3>Mis placas</h3>
-      <ul className="lista">
-        {placas.map((p) => (
-          <li key={p}>
-            <div className="lista-info">
-              <strong>{p}</strong>
-            </div>
-          </li>
-        ))}
-        {placas.length === 0 && <li className="muted">Aún no tienes placas registradas</li>}
-      </ul>
+      <section className="panel">
+        <h3>Mis placas</h3>
+        <ul className="lista">
+          {placas.map((p) => (
+            <li key={p}>
+              <div className="lista-info">
+                <strong>{p}</strong>
+              </div>
+            </li>
+          ))}
+          {placas.length === 0 && <li className="muted">Aún no tienes placas registradas</li>}
+        </ul>
+      </section>
 
-      <ul className="lista">
-        {filas.map((f) => (
-          <li key={f.k}>
-            <div className="lista-info">
-              <strong>{f.k}</strong>
-            </div>
-            <span className="valor">{f.v}</span>
-          </li>
-        ))}
-      </ul>
+      <section className="panel">
+        <ul className="lista">
+          {filas.map((f) => (
+            <li key={f.k}>
+              <div className="lista-info">
+                <strong>{f.k}</strong>
+              </div>
+              <span className="valor">{f.v}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   )
 }

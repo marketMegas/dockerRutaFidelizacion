@@ -60,6 +60,7 @@ h4 {
   color: var(--tinta);
   letter-spacing: 0.01em;
   margin: 0 0 0.5rem;
+  text-wrap: balance;
 }
 
 h2 {
@@ -187,6 +188,11 @@ a {
   font-weight: 500;
 }
 
+.sidebar-titulo-admin {
+  color: var(--lima);
+  font-weight: 600;
+}
+
 .sidebar nav {
   display: flex;
   flex-direction: column;
@@ -312,6 +318,230 @@ a {
 
 .lectura-principal dd {
   color: var(--marca);
+}
+
+.corte-estado {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.corte-estado span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.btn-refresco {
+  min-height: 32px;
+  padding: 0.35rem 0.7rem;
+  background: transparent;
+  border-color: var(--linea);
+  color: var(--marca);
+  font-size: 0.78rem;
+}
+
+.btn-refresco:hover {
+  background: var(--azul-claro);
+  border-color: var(--marca);
+  color: var(--marca);
+}
+
+.lectura-accion {
+  margin-top: 0.65rem;
+  min-height: 30px;
+  padding: 0.25rem 0.6rem;
+  background: transparent;
+  border-color: var(--linea);
+  color: var(--marca);
+  font-size: 0.75rem;
+}
+
+.lectura-accion:hover {
+  background: var(--azul-claro);
+  border-color: var(--marca);
+  color: var(--marca);
+}
+
+.explorador {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--sombra-card);
+}
+
+.explorador .seccion-cabecera {
+  flex-wrap: wrap;
+}
+
+.explorador .seccion-cabecera h2 {
+  margin-bottom: 0;
+}
+
+.explorador-nota {
+  margin: 0.35rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.rango-control {
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  background: var(--surface-track);
+  border-radius: var(--radius-ctrl);
+}
+
+.rango-control button {
+  min-height: 32px;
+  padding: 0.3rem 0.7rem;
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.rango-control button:hover {
+  background: var(--azul-claro);
+  border-color: transparent;
+  color: var(--marca);
+}
+
+.rango-control button.activo,
+.rango-control button[aria-pressed='true'] {
+  background: var(--marca);
+  border-color: var(--marca);
+  color: #fff;
+}
+
+.rango-control button.activo:hover,
+.rango-control button[aria-pressed='true']:hover {
+  background: var(--marca-oscuro);
+  border-color: var(--marca-oscuro);
+  color: #fff;
+}
+
+.lecturas-rango {
+  border: 1px solid var(--linea);
+  border-radius: var(--radius-ctrl);
+  overflow: hidden;
+}
+
+.lecturas-rango dd {
+  font-size: 1.7rem;
+}
+
+.delta-positivo {
+  color: var(--marca);
+  font-weight: 600;
+}
+
+.delta-negativo {
+  color: var(--peligro);
+  font-weight: 600;
+}
+
+.delta-neutro {
+  color: var(--muted);
+}
+
+.grafico {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(2px, 0.6vw, 8px);
+  height: 190px;
+  margin: 1.25rem 0 0;
+  padding: 1rem 0 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.barra-dia {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 12px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.barra-dia:hover,
+.barra-dia:focus-visible {
+  background: transparent;
+  transform: translateY(-2px);
+}
+
+.barra-dia::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% - 6px);
+  left: 50%;
+  z-index: 3;
+  transform: translate(-50%, 4px);
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  background: var(--marca-oscuro);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.barra-dia:hover::after,
+.barra-dia:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.barra-dia-fill {
+  width: 100%;
+  min-height: 4px;
+  border-radius: 6px 6px 0 0;
+  background: var(--marca);
+}
+
+.barra-dia.seleccionada .barra-dia-fill {
+  background: var(--menta);
+}
+
+.barra-dia-etiqueta {
+  position: absolute;
+  bottom: -1.45rem;
+  color: var(--muted);
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dia-detalle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  min-height: 44px;
+  margin-top: 2rem;
+  padding: 0.6rem 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.dia-detalle strong {
+  color: var(--tinta);
+}
+
+.dia-detalle button {
+  min-height: 30px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
 }
 
 .seccion {
@@ -446,6 +676,8 @@ button {
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   border-radius: var(--radius-ctrl);
   border: 1px solid var(--marca);
   background: var(--marca);
@@ -1160,6 +1392,24 @@ tbody tr:hover td {
 }
 
 @media (max-width: 760px) {
+  .corte-cabecera,
+  .corte-estado,
+  .explorador .seccion-cabecera {
+    flex-wrap: wrap;
+  }
+
+  .explorador {
+    padding: 1rem;
+  }
+
+  .grafico {
+    height: 150px;
+  }
+
+  .barra-dia {
+    min-width: 10px;
+  }
+
   .islero-form {
     grid-template-columns: minmax(0, 1fr);
     padding: 1rem;

@@ -31,6 +31,9 @@ export default function App() {
   const [rol, setRol] = useState(getRol())
   const [nombre, setNombre] = useState(getNombre())
   const [vista, setVista] = useState(vistaInicial(getRol()))
+  const [busquedaClientes, setBusquedaClientes] = useState(
+    () => new URLSearchParams(window.location.search).get('q') || '',
+  )
 
   if (!logueado) {
     return (
@@ -49,12 +52,22 @@ export default function App() {
   const actual = nav.find((n) => n.key === vista) || nav[0]
   const Comp = actual.Comp
 
+  function verClientes(q) {
+    setBusquedaClientes(q)
+    setVista('clientes')
+    const url = new URL(window.location.href)
+    if (q) url.searchParams.set('q', q)
+    else url.searchParams.delete('q')
+    window.history.replaceState(null, '', url)
+  }
+
   function salir() {
     limpiarSesion()
     setLogueado(false)
     setRol('admin')
     setNombre('')
     setVista('dashboard')
+    setBusquedaClientes('')
   }
 
   return (
@@ -68,14 +81,20 @@ export default function App() {
             className="brand-logo"
             src="/panel/logo.svg"
             alt={rol === 'islero' ? 'Módulo de isleros G-MAX' : 'Panel de control Fidelización G-MAX'}
+            width="403"
+            height="108"
           />
         </h1>
-        {nombre && (
-          <p className="sidebar-usuario">
-            <span className="sidebar-rol">{rol === 'islero' ? 'Isla' : 'Administración'}</span>
-            {nombre}
-          </p>
-        )}
+        <p className="sidebar-usuario">
+          {rol === 'islero' ? (
+            <>
+              <span className="sidebar-rol">Isla</span>
+              {nombre}
+            </>
+          ) : (
+            <span className="sidebar-titulo-admin">Panel de adiministración</span>
+          )}
+        </p>
         <nav aria-label="Secciones del panel">
           {nav.map((n) => (
             <button
@@ -93,7 +112,7 @@ export default function App() {
         </button>
       </aside>
       <main className="contenido" id="contenido-principal" tabIndex={-1}>
-        <Comp />
+        <Comp busquedaInicial={busquedaClientes} onVerClientes={verClientes} />
       </main>
     </div>
   )

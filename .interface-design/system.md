@@ -157,10 +157,10 @@ administracion conserva su propia paleta (ver "Tokens").
   la mediana del header da **15.62:1** y la del pie **17.49:1**. Si se toca el velo o el
   halo, volver a medir: el blanco sobre foto clara cae por debajo de 4.5:1 en cuanto se
   aligera el degrade.
-- Pastilla de placa `--placa #3af3b0` sobre `--placa-tinta #082770` (9.53:1) — **solo la
-  placa del vehiculo y los acentos de marca**: `.placa-chip`, la cornisa del formulario, el
-  input de placa y la placa de OTP. Los puntos ya no van en amarillo: `.saldo-mini` y
-  `.premio-costo-u` son pastillas `--azul-hondo` con numero `--menta-claro` (12.44:1).
+- Pastilla de placa `--placa #ffd400` (alias de `--amarillo`) sobre `--placa-tinta #082770`
+  (9.56:1) — **solo la placa del vehiculo y los acentos de marca**: `.placa-chip`, la cornisa
+  del formulario, el input de placa y la placa de OTP. El menta queda para franja, foco y
+  estados; los puntos van en pastillas `--azul-hondo` con numero `--menta-claro` (12.44:1).
 - Texto `--tinta #082770`; secundario `--muted #52658a` (5.85:1 sobre papel, 5.32:1 sobre
   `--menta-claro`).
 - El color significa; no se usa para decorar.
@@ -192,9 +192,9 @@ igual que `theme_color`/`background_color` de `pwa/public/manifest.webmanifest`:
   eso el href lleva espacios codificados (`/Politica%20de%20Datos%20personales%20-%20Megas.pdf`),
   `target="_blank"` y `rel="noopener noreferrer"`. Si se renombra el PDF hay que
   actualizar ese href. Verificado: responde 200 con `application/pdf` (187631 bytes).
-- `pwa/src/components/Navbar.jsx` — barra superior: `.navbar-marca` sola (el logo viejo
-  `antiguoicon.svg` fue borrado de `public/`, de la barra y del `SHELL` del
-  serviceworker; el icon de la app instalada sigue siendo `icon.png`),
+- `pwa/src/components/Navbar.jsx` — barra superior: `.navbar-marca--logo` con
+  `pwa/public/logo.svg` restaurado, precacheado en el `SHELL` del serviceworker y servido
+  desde la raiz (el icon de la app instalada sigue siendo `icon.png`),
   acciones (`.saldo-mini` y boton `.sesion`) y `.navbar-tabs` con Inicio / Funcionamiento /
   Recompensas / Ayuda. Es `position: sticky` sobre `--marca`, cierra con la franja
   `--menta` en `.navbar::after`, la pestana activa es una pastilla blanca
@@ -334,6 +334,14 @@ Los nombres `--surface-card`, `--line-card` y `--depth-card` que aparecian en ve
 anteriores de este documento no existen en ninguno de los dos hojas de estilo. `--surface-track`
 es real y aparece en ambas.
 
+V0 visual 2026-11-27: la PWA conserva la paleta y los contratos, pero gana una capa de
+instrumento mas elaborada: barra con degradado azul de marca, cabeceras con eyebrow y regla,
+paneles con fondo tenue, tarjeta de saldo tipo odometro con rejilla y arco en azul, ticket con
+muescas, indicador de progreso del acceso, esqueletos compartidos y estados de reintento.
+Ningun color nuevo: los degradados son mezclas de `--marca`, `--tinta`, `--menta`, `--lima` y
+blanco. El medidor y las tarjetas "listo para canjear" usan `--menta`/`--lima` como estado,
+no como adorno. `sw.js` queda en `fid-glp-v29` despues de restaurar `logo.svg` y el PDF.
+
 ## Verificacion
 
 `npm run build` en `panel/`; `ruff check .` + `pytest` en `api/` (80 tests);
@@ -349,7 +357,7 @@ Para revisar solo estilos sin tocar el stack: `npx vite build` en `pwa/` y
 queda sirviendo el bundle del host; `docker compose build pwa` lo revierte. `docker cp`
 acumula hashes viejos en `assets/`: confirmar en el navegador que `index.html` apunta al
 CSS nuevo, y si el `fetch` del documento sigue devolviendo el degradado anterior, el
-serviceworker `fid-glp-v26` esta sirviendo cache — desregistrarlo y vaciar `caches` antes
+serviceworker `fid-glp-v29` esta sirviendo cache — desregistrarlo y vaciar `caches` antes
 de recargar con `ignoreCache`. La sesion de prueba se monta contra
 `http://127.0.0.1:8002/fid-api` con `POST /auth/otp/request` (leer `debug_codigo`) y
 `POST /auth/otp/verify`, guardando el token en `localStorage.fid_cliente_token`.

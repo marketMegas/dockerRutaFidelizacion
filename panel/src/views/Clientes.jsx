@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { api, fmtFecha } from '../api.js'
 import Dialogo from '../components/Dialogo.jsx'
 
-export default function Clientes() {
-  const [q, setQ] = useState('')
+export default function Clientes({ busquedaInicial = '' }) {
+  const [q, setQ] = useState(busquedaInicial)
   const [data, setData] = useState({ total: 0, clientes: [] })
   const [detalle, setDetalle] = useState(null)
   const [nuevaPlaca, setNuevaPlaca] = useState('')
@@ -11,15 +11,25 @@ export default function Clientes() {
   const [error, setError] = useState('')
   const [dialogo, setDialogo] = useState(null)
 
-  function cargar() {
-    api(`/admin/clientes?q=${encodeURIComponent(q)}`)
+  function cargar(termino = q) {
+    return api(`/admin/clientes?q=${encodeURIComponent(termino)}`)
       .then(setData)
       .catch((e) => setError(e.message))
   }
 
+  function buscar(termino = q) {
+    setQ(termino)
+    const url = new URL(window.location.href)
+    if (termino) url.searchParams.set('q', termino)
+    else url.searchParams.delete('q')
+    window.history.replaceState(null, '', url)
+    cargar(termino)
+  }
+
   useEffect(() => {
-    cargar()
-  }, [])
+    setQ(busquedaInicial)
+    cargar(busquedaInicial)
+  }, [busquedaInicial])
 
   async function ver(id) {
     try {
@@ -90,12 +100,17 @@ export default function Clientes() {
       <h2>Clientes</h2>
       <div className="fila">
         <input
-          placeholder="Buscar por placa, cédula, teléfono o nombre"
+          type="search"
+          name="q"
+          placeholder="Buscar por placa, cédula, teléfono o nombre…"
+          aria-label="Buscar clientes"
+          autoComplete="off"
+          spellCheck={false}
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && cargar()}
+          onKeyDown={(e) => e.key === 'Enter' && buscar()}
         />
-        <button onClick={cargar}>Buscar</button>
+        <button type="button" onClick={() => buscar()}>Buscar</button>
         <span className="muted">{data.total} clientes</span>
       </div>
       {error && <p className="error" role="alert">{error}</p>}

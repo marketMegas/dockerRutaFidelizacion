@@ -21,6 +21,7 @@ export default function RecompensaCard({
   const clases = ['premio-card']
   if (sobreMenta) clases.push('premio-card--menta')
   if (agotado) clases.push('premio-card--agotado')
+  else if (alcanza) clases.push('premio-card--listo')
 
   let estado = null
   if (agotado) estado = 'Agotado'
@@ -63,6 +64,7 @@ export default function RecompensaCard({
               aria-valuemax={costo_puntos}
               aria-valuenow={avance}
               aria-label={`${puntos} de ${costo_puntos} puntos`}
+              aria-valuetext={`${puntos} de ${costo_puntos} puntos`}
             >
               <span className="nivel" style={{ width: `${pct}%` }} />
             </div>

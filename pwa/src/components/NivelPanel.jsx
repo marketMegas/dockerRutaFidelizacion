@@ -56,11 +56,12 @@ export default function NivelPanel({ cliente }) {
             aria-valuemax={meta}
             aria-valuenow={Math.min(consumo, meta)}
             aria-label={`${fmtLitros(consumo)} de ${fmtLitros(meta)} litros para ${siguiente.nombre}`}
+            aria-valuetext={`${fmtLitros(consumo)} de ${fmtLitros(meta)} litros`}
           >
             <span className="nivel" style={{ width: `${pct}%` }} />
           </div>
         ) : (
-          <div className="medidor" aria-hidden="true">
+          <div className="medidor" aria-hidden="true" aria-valuetext="Nivel máximo">
             <span className="nivel" style={{ width: '100%' }} />
           </div>
         )}

@@ -21,7 +21,7 @@ export default function BotonCopiar({ texto, etiqueta = 'Copiar', className = ''
       onClick={copiar}
       aria-label={`Copiar ${texto}`}
     >
-      {estado || etiqueta}
+      <span aria-live="polite">{estado || etiqueta}</span>
     </button>
   )
 }
