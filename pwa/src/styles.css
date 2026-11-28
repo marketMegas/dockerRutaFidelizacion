@@ -298,6 +298,7 @@ h2::after {
 }
 
 .navbar-logo {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -338,6 +339,213 @@ h2::after {
 
 .marca-gmax {
   color: #073edb;
+}
+
+.ayuda-rapida {
+  position: relative;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ayuda-rapida--abierto {
+  z-index: 1100;
+}
+
+.ayuda-rapida-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--tinta-sobre-marca);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.ayuda-rapida-btn:hover {
+  background: var(--menta);
+  color: var(--placa-tinta);
+}
+
+@media (max-width: 600px) {
+  .ayuda-rapida-btn-label {
+    display: none;
+  }
+
+  .ayuda-rapida-btn {
+    padding: 0.25rem;
+  }
+}
+
+.ayuda-rapida-btn:focus-visible,
+.ayuda-rapida-cerrar:focus-visible,
+.ayuda-rapida-ver:focus-visible,
+.ayuda-rapida-opcion:focus-visible,
+.ayuda-rapida-form button:focus-visible,
+.ayuda-rapida-form input:focus-visible {
+  outline: 2px solid var(--anillo-focus);
+  outline-offset: 2px;
+}
+
+.ayuda-rapida-panel {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  left: 0;
+  width: min(22rem, calc(100vw - 1.6rem));
+  max-height: min(28rem, calc(100vh - var(--alto-nav) - 1.5rem));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--papel);
+  color: var(--tinta);
+  border: 1px solid var(--linea);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 18px 40px -20px rgba(8, 39, 112, 0.55);
+  z-index: 10;
+}
+
+.ayuda-rapida-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.7rem 0.85rem;
+  background: var(--menta-claro);
+}
+
+.ayuda-rapida-titulo {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.ayuda-rapida-subtitulo {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.ayuda-rapida-cerrar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.ayuda-rapida-cerrar:hover {
+  background: rgba(8, 39, 112, 0.08);
+}
+
+.ayuda-rapida-mensajes {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: #f9fafb;
+}
+
+.ayuda-rapida-mensaje {
+  max-width: 92%;
+  padding: 0.55rem 0.7rem;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.ayuda-rapida-mensaje--bot {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid var(--linea);
+}
+
+.ayuda-rapida-mensaje--usuario {
+  align-self: flex-end;
+  background: var(--azul-claro);
+}
+
+.ayuda-rapida-ver {
+  margin: 0 0.75rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--marca);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ayuda-rapida-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--linea);
+}
+
+.ayuda-rapida-opcion {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: var(--papel);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.ayuda-rapida-opcion:hover {
+  border-color: var(--marca);
+  color: var(--marca);
+}
+
+.ayuda-rapida-form {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.6rem 0.75rem;
+  border-top: 1px solid var(--linea);
+}
+
+.ayuda-rapida-form input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--radius-ctrl);
+  font: inherit;
+  font-size: 0.78rem;
+}
+
+.ayuda-rapida-form button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  border: 0;
+  border-radius: var(--radius-ctrl);
+  background: var(--marca);
+  color: #fff;
+  cursor: pointer;
+}
+
+.ayuda-rapida-form button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .navbar-acciones {
@@ -2289,6 +2497,10 @@ button.primario:active {
   margin-inline: auto;
 }
 
+.login-premios > .ayuda-rapida {
+  margin: -1rem 0 0.5rem 0.5rem;
+}
+
 .login-premios h2 {
   color: var(--tinta);
   font-size: 1.2rem;
@@ -2725,6 +2937,11 @@ button.primario:active {
     max-width: none;
     margin-left: calc(-300px - 2.75rem - 2.5rem);
     margin-right: 0;
+  }
+
+  .login-premios > .ayuda-rapida {
+    margin-top: -1.25rem;
+    margin-left: 1rem;
   }
 
   .login-premios h2 {

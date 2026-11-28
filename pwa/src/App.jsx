@@ -82,7 +82,12 @@ export default function App() {
         return logueado ? (
           <Saldo cliente={cliente} refrescar={cargarPerfil} onNavegar={setVista} />
         ) : (
-          <Login onLogin={entrar} abierto={loginAbierto} onCerrar={() => setLoginAbierto(false)} />
+            <Login
+              onLogin={entrar}
+              abierto={loginAbierto}
+              onCerrar={() => setLoginAbierto(false)}
+              onNavegar={setVista}
+            />
         )
       case 'datos':
         return <Datos cliente={cliente} refrescar={cargarPerfil} />
