@@ -301,17 +301,6 @@ export default function Login({ onLogin, abierto = false, onCerrar, onNavegar })
 
   return (
     <div className="login">
-      <div className="login-hero">
-        <div className="login-hero-texto">
-          <h1>
-            <span className="login-hero-label">Programa</span>
-            Puntos{' '}
-            <span className="marca-gmax">CLUB G-MAX</span>
-          </h1>
-          <p>Suma puntos por cada litro que cargas. Mientras más cargues, más puntos por litro.</p>
-        </div>
-      </div>
-
       {abierto && (
         <div className="login-modal-overlay" onMouseDown={(e) => e.target === e.currentTarget && onCerrar?.()}>
           <div
@@ -327,7 +316,19 @@ export default function Login({ onLogin, abierto = false, onCerrar, onNavegar })
       )}
 
       <section className="login-premios">
-        <AyudaChat onNavegar={onNavegar} />
+        <div className="login-premios-top">
+          <div className="login-hero">
+            <div className="login-hero-texto">
+              <h1>
+                <span className="login-hero-label">Programa</span>
+                Puntos{' '}
+                <span className="marca-gmax">CLUB G-MAX</span>
+              </h1>
+              <p>Suma puntos por cada litro que cargas. Mientras más cargues, más puntos por litro.</p>
+            </div>
+          </div>
+          <AyudaChat onNavegar={onNavegar} />
+        </div>
         <header className="cabecera-seccion">
           <span className="seccion-eyebrow">Catálogo G-MAX</span>
           <h2>Recompensas</h2>

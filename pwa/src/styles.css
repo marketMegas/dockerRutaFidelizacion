@@ -257,40 +257,8 @@ h2::after {
   background: linear-gradient(115deg, var(--azul-hondo) 0%, var(--marca) 52%, var(--azul-hondo) 100%);
   color: var(--tinta-sobre-marca);
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-  padding: env(safe-area-inset-top) 0.8rem 2px;
+  padding: env(safe-area-inset-top) 0.8rem 0;
   box-shadow: 0 18px 34px -26px rgba(8, 39, 112, 0.85);
-}
-
-  /* Franja animada (lima <-> menta) que cierra la barra sobre el body blanco */
-.navbar::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: block;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent 5%,
-    var(--lima) 25%,
-    var(--menta) 50%,
-    var(--lima) 75%,
-    transparent 95%
-  );
-  background-size: 200% 100%;
-  animation: navbar-lineflow 6s linear infinite;
-    filter: drop-shadow(0 0 8px rgba(91, 243, 0, 0.45));
-}
-
-@keyframes navbar-lineflow {
-  0% {
-    background-position: 0 0;
-  }
-
-  100% {
-    background-position: 200% 0;
-  }
 }
 
 .navbar-fila {
@@ -400,7 +368,9 @@ h2::after {
 .ayuda-rapida-panel {
   position: absolute;
   top: calc(100% + 0.45rem);
-  left: 0;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
   width: min(22rem, calc(100vw - 1.6rem));
   max-height: min(28rem, calc(100vh - var(--alto-nav) - 1.5rem));
   display: flex;
@@ -2500,8 +2470,32 @@ button.primario:active {
   margin-inline: auto;
 }
 
-.login-premios > .ayuda-rapida {
-  margin: -1rem 0 0.5rem 0.5rem;
+.login-premios-top {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding-left: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.login-premios-top > .login-hero {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.login-premios-top > .ayuda-rapida {
+  position: absolute;
+  left: 50%;
+  bottom: -1.25rem;
+  margin: 0;
+  transform: translateX(-50%);
 }
 
 .login-premios h2 {
@@ -2830,7 +2824,7 @@ button.primario:active {
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    padding: calc(0.15rem + env(safe-area-inset-top)) 2.5rem 2px;
+    padding: calc(0.15rem + env(safe-area-inset-top)) 2.5rem 0;
   }
 
   .navbar-fila {
@@ -2872,9 +2866,7 @@ button.primario:active {
   .login {
     display: grid;
     grid-template-columns: 300px minmax(0, 1fr);
-    grid-template-areas:
-      'panel hero'
-      'panel premios';
+    grid-template-areas: 'panel premios';
     column-gap: 2.75rem;
     row-gap: 1.75rem;
     align-content: start;
@@ -2895,13 +2887,12 @@ button.primario:active {
   }
 
   .login-hero {
-    grid-area: hero;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: 1rem;
     width: 100%;
-    margin-inline: auto;
-    text-align: center;
+    margin-inline: 0;
+    text-align: left;
   }
 
   .login-hero-texto {
@@ -2934,9 +2925,9 @@ button.primario:active {
     margin-right: 0;
   }
 
-  .login-premios > .ayuda-rapida {
-    margin-top: -1.25rem;
-    margin-left: 1rem;
+  .login-premios-top {
+    padding-left: 1rem;
+    margin-bottom: 2.5rem;
   }
 
   .login-premios h2 {
