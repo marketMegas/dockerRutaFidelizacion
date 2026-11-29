@@ -1,19 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { PREGUNTAS, responderFAQ } from '../ayuda.js'
 import './ChatbotWidget.css'
+import './AyudaChat.css'
 
-const SALUDO = 'Hola'
 const FALLBACK =
-  'No encontré una respuesta exacta. Puedes revisar las preguntas de Ayuda o consultar al personal de la estación.'
+  'No encontré una respuesta exacta. Puedes revisar las preguntas de Ayuda para más información.'
 
 export default function AyudaChat() {
   const [abierto, setAbierto] = useState(false)
-  const [mensajes, setMensajes] = useState([{ id: 0, autor: 'bot', texto: SALUDO }])
+  const [mensajes, setMensajes] = useState([])
   const [entrada, setEntrada] = useState('')
+  const [preguntaActual, setPreguntaActual] = useState('')
   const cerrar = useCallback(() => setAbierto(false), [])
   const alternar = useCallback(() => setAbierto((actual) => !actual), [])
   const rootRef = useRef(null)
-  const listaRef = useRef(null)
   const inputRef = useRef(null)
 
   useEffect(() => {
@@ -34,23 +34,13 @@ export default function AyudaChat() {
     }
   }, [abierto, cerrar])
 
-  useEffect(() => {
-    if (listaRef.current) listaRef.current.scrollTop = listaRef.current.scrollHeight
-  }, [mensajes])
-
-  function agregarMensaje(autor, texto) {
-    setMensajes((prev) => [
-      ...prev,
-      { id: Date.now() + Math.random(), autor, texto },
-    ])
-  }
-
   function preguntar(texto) {
     const limpio = texto.trim()
     if (!limpio) return
+    const id = Date.now()
     const respuesta = responderFAQ(limpio)
-    agregarMensaje('usuario', limpio)
-    agregarMensaje('bot', respuesta || FALLBACK)
+    setMensajes([{ id, autor: 'bot', texto: respuesta || FALLBACK }])
+    setPreguntaActual(limpio)
     setEntrada('')
   }
 
@@ -71,7 +61,7 @@ export default function AyudaChat() {
       )}
 
       {abierto && (
-        <div className="chatbot-widget" id="ayuda-rapida-panel" role="dialog" aria-label="Guia Rápida G-MAX">
+        <div className="chatbot-widget ayuda-widget" id="ayuda-rapida-panel" role="dialog" aria-label="Guia Rápida G-MAX">
           <div className="chatbot-header">
             <div className="chatbot-header-info">
               <div className="chatbot-avatar" aria-hidden="true">
@@ -81,8 +71,8 @@ export default function AyudaChat() {
                 </svg>
               </div>
               <div>
-                <div className="chatbot-title">Guia Rápida</div>
-                <div className="chatbot-subtitle">Orientación sobre el programa</div>
+                <div className="chatbot-title">Bienvenido a la guía rápida</div>
+                <div className="chatbot-subtitle">Encontraras información sobre el programa</div>
               </div>
             </div>
             <div className="chatbot-header-actions">
@@ -95,7 +85,7 @@ export default function AyudaChat() {
             </div>
           </div>
 
-          <div className="chatbot-mensajes" ref={listaRef} role="log" aria-live="polite">
+          <div className="chatbot-mensajes ayuda-mensajes" role="log" aria-live="polite">
             {mensajes.map((m) => (
               <div key={m.id} className={`chatbot-mensaje chatbot-mensaje--${m.autor}`}>
                 <div className="chatbot-mensaje-bloque">
@@ -106,7 +96,7 @@ export default function AyudaChat() {
           </div>
 
           <div className="chatbot-sugerencias" aria-label="Preguntas frecuentes">
-            {PREGUNTAS.map((p) => (
+            {PREGUNTAS.filter((p) => p.q !== preguntaActual).map((p) => (
               <button key={p.q} type="button" className="chatbot-sugerencia" onClick={() => preguntar(p.q)}>
                 {p.q}
               </button>

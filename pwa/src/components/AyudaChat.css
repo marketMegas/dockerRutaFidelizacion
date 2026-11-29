@@ -1,0 +1,25 @@
+.ayuda-widget {
+  height: auto;
+  max-height: calc(100vh - 120px);
+  max-height: calc(100dvh - 120px);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.ayuda-mensajes {
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+.ayuda-widget > .chatbot-header,
+.ayuda-widget > .chatbot-sugerencias,
+.ayuda-widget > .chatbot-form {
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .ayuda-widget {
+    max-height: calc(100vh - 110px);
+    max-height: calc(100dvh - 110px);
+  }
+}
