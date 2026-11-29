@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { api, setToken } from '../api.js'
 import RecompensaCard from '../components/RecompensaCard.jsx'
-import AyudaChat from '../components/AyudaChat.jsx'
 
 const PLACA_RE = /^[A-Z]{3}[0-9]{3}$/
 const PLACA_MSG = 'La placa debe tener 3 letras y 3 números (ej. ABC123)'
@@ -25,7 +24,7 @@ function formatearPlaca(valor) {
   return letras + numeros
 }
 
-export default function Login({ onLogin, abierto = false, onCerrar, onNavegar }) {
+export default function Login({ onLogin, abierto = false, onCerrar }) {
   const [premios, setPremios] = useState([])
   const [cargandoPremios, setCargandoPremios] = useState(true)
   const [errorCatalogo, setErrorCatalogo] = useState('')
@@ -327,7 +326,6 @@ export default function Login({ onLogin, abierto = false, onCerrar, onNavegar })
               <p>Suma puntos por cada litro que cargas. Mientras más cargues, más puntos por litro.</p>
             </div>
           </div>
-          <AyudaChat onNavegar={onNavegar} />
         </div>
         <header className="cabecera-seccion">
           <span className="seccion-eyebrow">Catálogo G-MAX</span>

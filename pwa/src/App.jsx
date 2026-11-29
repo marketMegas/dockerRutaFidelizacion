@@ -11,6 +11,7 @@ import Funcionamiento from './views/Funcionamiento.jsx'
 import Ayuda from './views/Ayuda.jsx'
 import Recompensas from './views/Recompensas.jsx'
 import ChatbotWidget from './components/ChatbotWidget.jsx'
+import AyudaChat from './components/AyudaChat.jsx'
 
 const TABS_CLIENTE = [
   { key: 'datos', label: 'Mis datos' },
@@ -82,12 +83,7 @@ export default function App() {
         return logueado ? (
           <Saldo cliente={cliente} refrescar={cargarPerfil} onNavegar={setVista} />
         ) : (
-            <Login
-              onLogin={entrar}
-              abierto={loginAbierto}
-              onCerrar={() => setLoginAbierto(false)}
-              onNavegar={setVista}
-            />
+          <Login onLogin={entrar} abierto={loginAbierto} onCerrar={() => setLoginAbierto(false)} />
         )
       case 'datos':
         return <Datos cliente={cliente} refrescar={cargarPerfil} />
@@ -159,7 +155,11 @@ export default function App() {
         </nav>
       )}
 
-      {logueado && <ChatbotWidget cliente={cliente} onNavegar={setVista} />}
+      {logueado ? (
+        <ChatbotWidget cliente={cliente} onNavegar={setVista} />
+      ) : (
+        enLogin && <AyudaChat />
+      )}
     </div>
   )
 }
