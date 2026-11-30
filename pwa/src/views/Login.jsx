@@ -332,6 +332,7 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
               <p>Suma puntos por cada litro que cargas. Mientras más cargues, más puntos por litro.</p>
             </div>
           </div>
+          <img className="login-hero-img" src="/hero-inicio.jpg" alt="Promoción Club G-MAX" loading="lazy" />
         </div>
         <header className="cabecera-seccion">
           <span className="seccion-eyebrow">Catálogo G-MAX</span>
