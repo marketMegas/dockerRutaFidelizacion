@@ -38,6 +38,7 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
   const [aviso, setAviso] = useState('')
   const [debug, setDebug] = useState('')
   const [error, setError] = useState('')
+  const [aceptaTerminos, setAceptaTerminos] = useState(false)
   const [cargando, setCargando] = useState(false)
   const dialogRef = useRef(null)
   const placaRef = useRef(null)
@@ -149,6 +150,10 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
       setError(CEDULA_MSG)
       return
     }
+    if (!aceptaTerminos) {
+      setError('Debes aceptar los términos y condiciones para continuar.')
+      return
+    }
     await pedirCodigo(telefono)
   }
 
@@ -173,11 +178,6 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
     <>
       {paso === 'placa' && (
         <form onSubmit={consultarPlaca}>
-          <div className="paso-indicador paso-strip" aria-label="Progreso del acceso">
-            {PASOS.map((p, i) => (
-              <span key={p} className={i <= indice ? 'activo' : ''} />
-            ))}
-          </div>
           <div className="login-modal-head">
             <h2 id="login-modal-titulo" className="login-panel-titulo">
               <span className="login-panel-titulo-bienvenida">
@@ -208,18 +208,28 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
             />
           </label>
           <p className="muted">3 letras y 3 números (ABC123)</p>
+          <label className="login-check-terminos">
+            <input
+              type="checkbox"
+              checked={aceptaTerminos}
+              onChange={(e) => setAceptaTerminos(e.target.checked)}
+              required
+            />
+            <span>
+              Acepto los{' '}
+              <a href="https://megas.com.co/politica-de-tratamiento-de-datos-personales/" target="_blank" rel="noopener noreferrer">
+                términos y condiciones
+              </a>{' '}
+              y la política de tratamiento de datos.
+            </span>
+          </label>
           {error && <p className="error" role="alert">{error}</p>}
-          <button disabled={cargando}>{cargando ? 'Consultando...' : 'Continuar'}</button>
+          <button disabled={cargando || !aceptaTerminos}>{cargando ? 'Consultando...' : 'Continuar'}</button>
         </form>
       )}
 
       {paso === 'registro' && (
         <form onSubmit={registrar}>
-          <div className="paso-indicador paso-strip" aria-label="Progreso del acceso">
-            {PASOS.map((p, i) => (
-              <span key={p} className={i <= indice ? 'activo' : ''} />
-            ))}
-          </div>
           <div className="login-modal-head">
             <h2 id="login-modal-titulo" className="login-panel-titulo">{TITULOS.registro}</h2>
             <button type="button" className="login-modal-cerrar" onClick={onCerrar} aria-label="Cerrar">
@@ -254,7 +264,7 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
           </label>
           {error && <p className="error" role="alert">{error}</p>}
           <button disabled={cargando}>{cargando ? 'Enviando...' : 'Recibir código'}</button>
-          <button type="button" className="link" onClick={() => { setPaso('placa'); setError('') }}>
+          <button type="button" className="link" onClick={() => { setPaso('placa'); setError(''); setAceptaTerminos(false) }}>
             Cambiar placa
           </button>
         </form>
@@ -262,11 +272,6 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
 
       {paso === 'codigo' && (
         <form onSubmit={verificar}>
-          <div className="paso-indicador paso-strip" aria-label="Progreso del acceso">
-            {PASOS.map((p, i) => (
-              <span key={p} className={i <= indice ? 'activo' : ''} />
-            ))}
-          </div>
           <div className="login-modal-head">
             <h2 id="login-modal-titulo" className="login-panel-titulo">{TITULOS.codigo}</h2>
             <button type="button" className="login-modal-cerrar" onClick={onCerrar} aria-label="Cerrar">
