@@ -180,9 +180,10 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
           </div>
           <div className="login-modal-head">
             <h2 id="login-modal-titulo" className="login-panel-titulo">
-              Bienvenido al Programa de Fidelización de Puntos
-              <br />
-              Registra tu placa
+              <span className="login-panel-titulo-bienvenida">
+                Bienvenido al Programa de Fidelización de Puntos
+              </span>
+              <span className="login-panel-titulo-paso">Registra tu placa</span>
             </h2>
             <button type="button" className="login-modal-cerrar" onClick={onCerrar} aria-label="Cerrar">
               ×
