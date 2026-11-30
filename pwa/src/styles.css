@@ -31,7 +31,7 @@
   --space-5: 1.5rem;
 
   /* Alto aproximado de la barra superior (logo + secciones) */
-  --alto-nav: 92px;
+  --alto-nav: 58px;
 
   --radius-ctrl: 10px;
   --radius-card: 16px;
@@ -83,9 +83,11 @@ h2 {
   font-family: var(--display);
   font-size: 1.3rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  line-height: 1.15;
   text-transform: uppercase;
-  margin: 0.25rem 0 0.85rem;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.35rem;
+  color: var(--azul-hondo);
 }
 
 h2::after {
@@ -154,7 +156,7 @@ h2::after {
   flex: 0 0 auto;
   height: auto;
   background: none;
-  color: var(--marca);
+  color: inherit;
   font-size: 0.85em;
   letter-spacing: 0;
 }
@@ -257,37 +259,8 @@ h2::after {
   background: linear-gradient(115deg, var(--azul-hondo) 0%, var(--marca) 52%, var(--azul-hondo) 100%);
   color: var(--tinta-sobre-marca);
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-  padding: calc(0.35rem + env(safe-area-inset-top)) 0.8rem 0;
+  padding: env(safe-area-inset-top) 0.8rem 0;
   box-shadow: 0 18px 34px -26px rgba(8, 39, 112, 0.85);
-}
-
-  /* Franja animada (lima <-> menta) que cierra la barra sobre el body blanco */
-.navbar::after {
-  content: '';
-  display: block;
-  height: 3px;
-  margin: 0.5rem -0.8rem 0;
-  background: linear-gradient(
-    90deg,
-    transparent 5%,
-    var(--lima) 25%,
-    var(--menta) 50%,
-    var(--lima) 75%,
-    transparent 95%
-  );
-  background-size: 200% 100%;
-  animation: navbar-lineflow 6s linear infinite;
-    filter: drop-shadow(0 0 8px rgba(91, 243, 0, 0.45));
-}
-
-@keyframes navbar-lineflow {
-  0% {
-    background-position: 0 0;
-  }
-
-  100% {
-    background-position: 200% 0;
-  }
 }
 
 .navbar-fila {
@@ -298,6 +271,7 @@ h2::after {
 }
 
 .navbar-logo {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -324,16 +298,16 @@ h2::after {
 .navbar-marca--logo {
   display: inline-flex;
   align-items: center;
-  padding: 0.22rem 0.6rem;
+  padding: 0.05rem 0.6rem;
   border: 1px solid rgba(255, 255, 255, 0.42);
   box-shadow: inset 0 -2px 0 rgba(8, 39, 112, 0.18), 0 6px 18px -12px rgba(8, 39, 112, 0.9);
 }
 
 .navbar-marca--logo img {
   display: block;
-  width: clamp(7rem, 30vw, 10.5rem);
+  width: clamp(8rem, 36vw, 12rem);
   height: auto;
-  max-height: 2.7rem;
+  max-height: 3.2rem;
 }
 
 .marca-gmax {
@@ -403,7 +377,7 @@ h2::after {
 .navbar-tabs {
   display: flex;
   gap: 0.2rem;
-  margin-top: 0.3rem;
+  margin-top: 0.45rem;
 }
 
 .navbar-tabs button {
@@ -412,9 +386,9 @@ h2::after {
   background: transparent;
   color: var(--tinta-sobre-marca);
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  padding: 0.45rem 0.2rem;
+  padding: 0.55rem 0.2rem;
   border-radius: var(--radius-ctrl) var(--radius-ctrl) 0 0;
   cursor: pointer;
   touch-action: manipulation;
@@ -1874,7 +1848,7 @@ button.primario:active {
   width: 100%;
   max-width: 760px;
   margin-inline: auto;
-  margin-top: 8rem;
+  margin-top: 3.5rem;
 }
 
 .login-hero-texto {
@@ -1980,15 +1954,15 @@ button.primario:active {
 .login form,
 .login-modal form {
   position: relative;
-  background: var(--papel);
+  background: linear-gradient(160deg, var(--papel) 0%, #f7fbff 100%);
   border: 1px solid var(--linea);
-  border-radius: var(--radius-panel);
-  border-top: 4px solid var(--menta);
-  padding: 1.1rem;
+  border-radius: calc(var(--radius-panel) + 4px);
+  border-top: 5px solid var(--menta);
+  padding: 1.35rem 1.25rem 1.2rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  box-shadow: var(--sombra-card);
+  gap: 0.9rem;
+  box-shadow: 0 18px 45px -24px rgba(8, 39, 112, 0.65), var(--sombra-card);
 }
 
 /* Titulo del paso: la tarjeta es un panel, no un bloque suelto */
@@ -2004,6 +1978,27 @@ button.primario:active {
 .login .login-panel-titulo::after,
 .login-modal .login-panel-titulo::after {
   content: none;
+}
+
+.login-panel-titulo-bienvenida,
+.login-panel-titulo-paso {
+  display: block;
+}
+
+.login-panel-titulo-bienvenida {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--marca);
+}
+
+.login-panel-titulo-paso {
+  margin-top: 0.2rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--marca);
+  text-align: center;
 }
 
 .paso-indicador {
@@ -2025,22 +2020,24 @@ button.primario:active {
 }
 
 .paso-strip {
-  gap: 0.25rem;
-  padding: 0.3rem;
+  gap: 0.35rem;
+  padding: 0.4rem;
   border: 1px solid var(--linea);
-  border-radius: 8px;
-  background: var(--surface-track);
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--surface-track), rgba(91, 243, 0, 0.08));
 }
 
 .paso-strip span {
-  height: 0.45rem;
+  height: 0.5rem;
   border-radius: 2px;
   background: var(--papel);
+  box-shadow: inset 0 1px 2px rgba(8, 39, 112, 0.12);
   clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px));
 }
 
 .paso-strip span.activo {
-  background: linear-gradient(90deg, var(--marca), var(--menta));
+  background: linear-gradient(90deg, var(--marca), var(--menta), var(--lima));
+  box-shadow: 0 0 10px rgba(91, 243, 0, 0.45);
 }
 
 .login-modal-overlay {
@@ -2051,56 +2048,75 @@ button.primario:active {
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(8, 39, 112, 0.45);
-  backdrop-filter: blur(2px);
+  background: radial-gradient(circle at 50% 8%, rgba(91, 243, 0, 0.18), transparent 45%), rgba(8, 39, 112, 0.5);
+  backdrop-filter: blur(3px);
 }
 
 .login-modal {
   width: min(100%, 480px);
   max-height: calc(100dvh - 2rem);
   overflow: auto;
+  border-radius: calc(var(--radius-panel) + 6px);
+  box-shadow: 0 30px 70px -30px rgba(8, 39, 112, 0.85);
 }
 
 .login-modal-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px dashed var(--linea);
 }
 
 .login-modal-cerrar {
   flex: 0 0 auto;
-  width: 2rem;
-  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
   border: 1px solid var(--linea);
-  border-radius: 8px;
+  border-radius: 50%;
   background: #fff;
   color: var(--muted);
-  font: inherit;
-  font-size: 1.25rem;
+  padding: 0;
+  font-size: 1.35rem;
   line-height: 1;
   cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
 }
 
 .login-modal-cerrar:hover {
   color: var(--tinta);
   border-color: var(--tinta);
+  background: var(--surface-track);
+  transform: rotate(90deg);
 }
 
 .login label,
 .login-modal label {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  font-size: 0.78rem;
-  font-weight: 500;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
 .login .muted,
 .login-modal .muted {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   line-height: 1.35;
+}
+
+.login-modal .muted {
+  text-align: center;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  background: var(--surface-track);
 }
 
 .login input,
@@ -2108,16 +2124,19 @@ button.primario:active {
   font: inherit;
   color: var(--tinta);
   background: #fff;
-  padding: 0.72rem 0.8rem;
+  padding: 0.85rem 0.95rem;
   border: 1.5px solid var(--linea);
-  border-radius: var(--radius-ctrl);
+  border-radius: calc(var(--radius-ctrl) + 4px);
+  box-shadow: inset 0 2px 4px rgba(8, 39, 112, 0.05);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
 }
 
 .login input:focus,
 .login-modal input:focus {
   outline: none;
-  border-color: var(--menta);
-  box-shadow: 0 0 0 3px var(--anillo-focus);
+  border-color: var(--marca);
+  box-shadow: 0 0 0 4px var(--anillo-focus), inset 0 2px 4px rgba(8, 39, 112, 0.05);
+  transform: translateY(-1px);
 }
 
 /* La placa se escribe sobre la placa */
@@ -2133,10 +2152,10 @@ button.primario:active {
   text-align: center;
   background: var(--placa);
   color: var(--placa-tinta);
-  border: 0;
+  border: 1px solid rgba(8, 39, 112, 0.18);
   border-radius: var(--radius-ctrl);
-  padding: 0.38em 0.4em 0.3em;
-  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.16);
+  padding: 0.5em 0.45em 0.42em;
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 6px 14px -8px rgba(8, 39, 112, 0.6);
   caret-color: var(--placa-tinta);
 }
 
@@ -2147,8 +2166,8 @@ button.primario:active {
 
 .login .entrada-placa:focus,
 .login-modal .entrada-placa:focus {
-  border: 0;
-    box-shadow: 0 0 0 3px rgba(8, 39, 112, 0.55);
+  border-color: var(--azul-hondo);
+  box-shadow: 0 0 0 4px rgba(8, 39, 112, 0.35), inset 0 -5px 0 rgba(0, 0, 0, 0.16);
 }
 
 /* Codigo OTP: digitos espaciados */
@@ -2166,24 +2185,28 @@ button.primario:active {
 
 .login button,
 .login-modal button:not(.login-modal-cerrar) {
-  background: var(--lima);
+  background: linear-gradient(135deg, var(--lima), var(--menta));
   color: var(--placa-tinta);
-  border: 0;
-  border-radius: 12px;
-  padding: 0.7rem;
+  border: 1px solid rgba(8, 39, 112, 0.12);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
   font: inherit;
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
   cursor: pointer;
   touch-action: manipulation;
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.14);
-  transition: background 0.16s ease;
+  box-shadow: 0 8px 18px -8px rgba(91, 243, 0, 0.8), inset 0 -3px 0 rgba(0, 0, 0, 0.14);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
 }
 
   .login button:hover:not(:disabled),
   .login-modal button:not(.login-modal-cerrar):hover:not(:disabled) {
-    background: var(--azul-hondo);
-    color: var(--tinta-sobre-marca);
+    background: linear-gradient(135deg, var(--menta), var(--lima));
+    color: var(--placa-tinta);
+    transform: translateY(-1px);
+    filter: brightness(1.03);
+    box-shadow: 0 12px 22px -8px rgba(91, 243, 0, 0.9), inset 0 -3px 0 rgba(0, 0, 0, 0.14);
   }
 
 .login button:focus-visible,
@@ -2208,6 +2231,7 @@ button.primario:active {
   background: transparent;
   color: var(--muted);
   font-weight: 500;
+  border: 0;
   box-shadow: none;
   padding: 0.25rem;
 }
@@ -2217,6 +2241,8 @@ button.primario:active {
   background: transparent;
   color: var(--tinta);
   text-decoration: underline;
+  transform: none;
+  filter: none;
 }
 
 .login button.link:focus-visible {
@@ -2289,8 +2315,28 @@ button.primario:active {
   margin-inline: auto;
 }
 
+.login-premios-top {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding-left: 0.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.login-premios-top > .login-hero {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  align-items: flex-start;
+  text-align: left;
+}
+
 .login-premios h2 {
-  color: var(--tinta);
+  color: var(--azul-hondo);
   font-size: 1.2rem;
   margin: 0 0 0.6rem;
   padding-inline: 1rem;
@@ -2298,7 +2344,8 @@ button.primario:active {
 }
 
 .login-premios h2::after {
-  background: var(--linea);
+  background: none;
+  color: inherit;
 }
 
 .login-premios .premios {
@@ -2595,7 +2642,7 @@ button.primario:active {
 
 @media (min-width: 900px) {
   :root {
-    --alto-nav: 58px;
+    --alto-nav: 60px;
   }
 
   /* La pagina ocupa todo el ancho de la ventana */
@@ -2615,15 +2662,7 @@ button.primario:active {
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    padding: calc(0.65rem + env(safe-area-inset-top)) 2.5rem calc(0.65rem + 3px);
-  }
-
-  .navbar::after {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    margin: 0;
+    padding: calc(0.15rem + env(safe-area-inset-top)) 2.5rem 0;
   }
 
   .navbar-fila {
@@ -2665,9 +2704,7 @@ button.primario:active {
   .login {
     display: grid;
     grid-template-columns: 300px minmax(0, 1fr);
-    grid-template-areas:
-      'panel hero'
-      'panel premios';
+    grid-template-areas: 'panel premios';
     column-gap: 2.75rem;
     row-gap: 1.75rem;
     align-content: start;
@@ -2688,13 +2725,12 @@ button.primario:active {
   }
 
   .login-hero {
-    grid-area: hero;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: 1rem;
     width: 100%;
-    margin-inline: auto;
-    text-align: center;
+    margin-inline: 0;
+    text-align: left;
   }
 
   .login-hero-texto {
@@ -2725,6 +2761,11 @@ button.primario:active {
     max-width: none;
     margin-left: calc(-300px - 2.75rem - 2.5rem);
     margin-right: 0;
+  }
+
+  .login-premios-top {
+    padding-left: 1rem;
+    margin-bottom: 4rem;
   }
 
   .login-premios h2 {
