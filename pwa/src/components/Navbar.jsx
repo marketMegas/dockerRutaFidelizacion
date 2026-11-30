@@ -29,13 +29,11 @@ export default function Navbar({ vista, onNavegar, logueado, puntos, onSesion })
               <span className="saldo-mini-t">puntos</span>
             </div>
           )}
-          <button
-            type="button"
-            className={`sesion ${logueado ? 'salir' : 'primario'}`}
-            onClick={onSesion}
-          >
-            {logueado ? 'Salir' : 'Iniciar sesión'}
-          </button>
+          {!logueado && (
+            <button type="button" className="sesion primario" onClick={onSesion}>
+              Iniciar sesión
+            </button>
+          )}
         </div>
       </div>
 

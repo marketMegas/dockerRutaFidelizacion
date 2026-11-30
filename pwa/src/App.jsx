@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { api, getToken, setToken } from './api.js'
 import Navbar from './components/Navbar.jsx'
 import Sidebar from './components/Sidebar.jsx'
@@ -24,6 +24,33 @@ export default function App() {
   const [vista, setVista] = useState('inicio')
   const [error, setError] = useState('')
   const [loginAbierto, setLoginAbierto] = useState(!getToken())
+  const desdePopstate = useRef(false)
+
+  const navegar = useCallback((destino) => {
+    setVista((actual) => {
+      if (actual === destino) return actual
+      if (!desdePopstate.current) {
+        window.history.pushState({ pwa: true, vista: destino }, '')
+      }
+      return destino
+    })
+    if (destino !== 'inicio') setLoginAbierto(false)
+  }, [])
+
+  useEffect(() => {
+    window.history.replaceState({ pwa: true, vista: 'inicio' }, '')
+    const onPopState = () => {
+      desdePopstate.current = true
+      setVista('inicio')
+      setLoginAbierto(false)
+      window.history.pushState({ pwa: true, vista: 'inicio' }, '')
+      setTimeout(() => {
+        desdePopstate.current = false
+      }, 0)
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
 
   const cargarPerfil = useCallback(async () => {
     try {
@@ -48,13 +75,13 @@ export default function App() {
   }, [loginAbierto])
 
   function abrirLogin() {
-    setVista('inicio')
+    navegar('inicio')
     setLoginAbierto(true)
   }
 
   function entrar() {
     setLogueado(true)
-    setVista('inicio')
+    navegar('inicio')
     setLoginAbierto(false)
   }
 
@@ -63,7 +90,7 @@ export default function App() {
     setToken('')
     setLogueado(false)
     setCliente(null)
-    setVista('inicio')
+    navegar('inicio')
     setLoginAbierto(false)
   }
 
@@ -81,7 +108,7 @@ export default function App() {
         )
       case 'inicio':
         return logueado ? (
-          <Saldo cliente={cliente} refrescar={cargarPerfil} onNavegar={setVista} />
+          <Saldo cliente={cliente} refrescar={cargarPerfil} onNavegar={navegar} />
         ) : (
           <Login onLogin={entrar} abierto={loginAbierto} onCerrar={() => setLoginAbierto(false)} />
         )
@@ -101,7 +128,7 @@ export default function App() {
     <div className={`app${logueado ? ' con-sidebar' : ''}${conTabsCliente ? ' con-tabs' : ''}`}>
       <Navbar
         vista={vista}
-        onNavegar={setVista}
+        onNavegar={navegar}
         logueado={logueado}
         puntos={cliente?.puntos}
         onSesion={logueado ? salir : abrirLogin}
@@ -109,7 +136,7 @@ export default function App() {
 
       <div className="contenido">
         {logueado && (
-          <Sidebar cliente={cliente} vista={vista} onNavegar={setVista} onSalir={salir} />
+          <Sidebar cliente={cliente} vista={vista} onNavegar={navegar} onSalir={salir} />
         )}
 
         <div className="contenido-principal">
@@ -147,7 +174,7 @@ export default function App() {
               type="button"
               className={t.key === vista ? 'activo' : ''}
               aria-current={t.key === vista ? 'page' : undefined}
-              onClick={() => setVista(t.key)}
+              onClick={() => navegar(t.key)}
             >
               {t.label}
             </button>
@@ -156,7 +183,7 @@ export default function App() {
       )}
 
       {logueado ? (
-        <ChatbotWidget cliente={cliente} onNavegar={setVista} />
+        <ChatbotWidget cliente={cliente} onNavegar={navegar} />
       ) : (
         enLogin && <AyudaChat />
       )}

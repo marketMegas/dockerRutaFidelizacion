@@ -35,20 +35,22 @@ export default function Saldo({ cliente, refrescar, onNavegar }) {
         )}
       </div>
 
-      <NivelPanel cliente={cliente} />
+      <div className="saldo-resumen">
+        <NivelPanel cliente={cliente} />
 
-      <div className="panel panel-lectura">
-        <p className="muted">
-          Cada litro que cargas suma puntos y tu nivel del mes los multiplica. Canjea en
-          Recompensas y recibe un código para reclamar tu premio en los comercios aliados.
-        </p>
-        <div className="saldo-acciones">
-          <button className="primario" onClick={refrescar}>
-            Actualizar saldo
-          </button>
-          <button type="button" className="secundario" onClick={() => onNavegar?.('recompensas')}>
-            Ver recompensas
-          </button>
+        <div className="panel panel-lectura">
+          <p className="muted">
+            Cada litro que cargas suma puntos y tu nivel del mes los multiplica. Canjea en
+            Recompensas y recibe un código para reclamar tu premio en los comercios aliados.
+          </p>
+          <div className="saldo-acciones">
+            <button className="primario" onClick={refrescar}>
+              Actualizar saldo
+            </button>
+            <button type="button" className="secundario" onClick={() => onNavegar?.('recompensas')}>
+              Ver recompensas
+            </button>
+          </div>
         </div>
       </div>
     </div>

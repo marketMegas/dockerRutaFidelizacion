@@ -355,7 +355,7 @@ h2::after {
 }
 
 .navbar .sesion.primario:hover {
-  background: var(--menta);
+  background: var(--lima);
   color: var(--placa-tinta);
 }
 
@@ -802,7 +802,7 @@ h2::after {
 }
 
 .saldo-heroe .saldo {
-  flex: 0 0 42%;
+  flex: 0 0 38%;
   width: auto;
   padding: 1.2rem 0.8rem;
 }
@@ -817,12 +817,12 @@ h2::after {
 }
 
 .saldo-img-wrap {
-  flex: 1 1 58%;
+  flex: 1 1 62%;
   min-width: 0;
   /* La foto del inicio mide 6000x3375: con esta proporcion el marco es la foto
    misma, no un recuadro fijo que la recorta. Cambiar si se pone otra foto.
    El aro blanco va con box-shadow, no con border: `*` usa box-sizing
-   border-box, y un border de 2 px le robaría proporción al aspect-ratio. */
+   border-box, y un border de 2 px le robar�a proporci�n al aspect-ratio. */
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 18px;
@@ -884,11 +884,65 @@ h2::after {
 
 .saldo-acciones {
   display: flex;
+  flex-direction: column;
   gap: 0.6rem;
 }
 
 .saldo-acciones > * {
-  flex: 1 1 0;
+  width: 100%;
+}
+
+.saldo-resumen {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .saldo-resumen {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .saldo-resumen .nivel-panel,
+  .saldo-resumen .panel.panel-lectura {
+    margin: 0;
+    height: 100%;
+  }
+
+  .saldo-resumen .panel.panel-lectura {
+    padding: 0.75rem;
+  }
+
+  .saldo-resumen .panel.panel-lectura .muted {
+    font-size: 0.78rem;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .saldo-resumen .saldo-acciones {
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+  }
+
+  .saldo-resumen .saldo-acciones .primario,
+  .saldo-resumen .saldo-acciones .secundario {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    box-sizing: border-box;
+  }
+
+  .saldo-resumen .saldo-acciones .primario {
+    padding: 0.9rem 1rem;
+    font-size: 1rem;
+  }
+
+  .saldo-resumen .saldo-acciones .secundario {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.72rem;
+  }
 }
 
 button.secundario {
@@ -1269,10 +1323,22 @@ button.primario:active {
   .premio-card--sin-flip:hover .premio-flip {
     transform: none;
   }
+  .premio-card--sin-flip:hover .premio-cara--frente {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(8, 39, 112, 0.2);
+    border-color: rgba(91, 243, 0, 0.7);
+  }
+  .vista.vista--recompensas .premio-card--sin-flip:hover .premio-cara--frente {
+    box-shadow: 0 20px 40px rgba(8, 39, 112, 0.38), 0 0 0 2px rgba(91, 243, 0, 0.55);
+  }
 }
 
 .premio-card--sin-flip .premio-cara--reverso {
   display: none;
+}
+
+.premio-card--sin-flip .premio-cara--frente {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .premio-cara {
@@ -2299,7 +2365,7 @@ button.primario:active {
 .demo {
   background: var(--azul-claro);
   color: var(--azul-hondo);
-  border: 1px dashed var(--lima);
+  border: 1px solid var(--lima);
   padding: 0.5rem 0.75rem;
   border-radius: var(--radius-ctrl);
   font-size: 0.85rem;
@@ -3106,6 +3172,14 @@ button.primario:active {
 
   .delta {
     font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .saldo-img-wrap,
+  .login-hero-img,
+  .canje-img-wrap {
+    display: none;
   }
 }
 

@@ -92,6 +92,7 @@ export default function Canjes({ cliente, refrescar }) {
               puntos={puntos}
               canjeando={canjeando === p.clave}
               onCanjear={canjear}
+              sinFlip
             />
           ))}
         </div>
