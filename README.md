@@ -119,8 +119,9 @@ panel (`PATCH /admin/clientes/{id}`); la cedula no es necesaria para canjear, so
 registrar una cuenta nueva.
 Con `DEBUG=True` (y `SMS_PROVIDER=debug`) la API devuelve el codigo OTP en la respuesta
 (`debug_codigo`), util para probar el login sin SMS. En produccion se fija `DEBUG=False` y se
-configura `SMS_PROVIDER`/`SMS_API_URL` para enviar el codigo por SMS
-(punto de extension: `api/app/services/sms.py`).
+configura `SMS_PROVIDER`: `http` (POST a `SMS_API_URL` con `{to, from, text}`) o `vonage`
+(Messages API, requiere `VONAGE_API_KEY`, `VONAGE_API_SECRET` y `SMS_FROM`). Implementación en
+`api/app/services/sms.py`.
 
 ### Opcion B: servicios por separado
 

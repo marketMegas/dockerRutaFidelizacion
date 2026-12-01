@@ -48,8 +48,16 @@ def validar_configuracion_produccion() -> None:
         problemas.append("SYNC_API_KEY vacia, de plantilla o menor a 16 caracteres")
     if settings.CORS_ORIGINS.strip() in {"", "*"}:
         problemas.append("CORS_ORIGINS debe listar los dominios permitidos")
-    if (settings.SMS_PROVIDER or "").strip().lower() == "debug":
+    sms_provider = (settings.SMS_PROVIDER or "").strip().lower()
+    if sms_provider == "debug":
         problemas.append("SMS_PROVIDER no puede ser 'debug' en produccion")
+    if sms_provider in {"vonage", "nexmo"}:
+        if not settings.VONAGE_API_KEY.strip():
+            problemas.append("VONAGE_API_KEY es obligatoria cuando SMS_PROVIDER=vonage")
+        if not settings.VONAGE_API_SECRET.strip():
+            problemas.append("VONAGE_API_SECRET es obligatoria cuando SMS_PROVIDER=vonage")
+        if not settings.SMS_FROM.strip():
+            problemas.append("SMS_FROM es obligatorio cuando SMS_PROVIDER=vonage")
 
     if problemas:
         detalle = "\n- ".join(problemas)

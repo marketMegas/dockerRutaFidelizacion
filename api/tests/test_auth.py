@@ -270,3 +270,20 @@ def test_configuracion_segura_arranca_en_produccion(monkeypatch):
     monkeypatch.setattr(settings, "SMS_PROVIDER", "http")
 
     validar_configuracion_produccion()
+
+
+def test_configuracion_vonage_segura_en_produccion(monkeypatch):
+    from app.config import settings
+    from app.security import validar_configuracion_produccion
+
+    monkeypatch.setattr(settings, "DEBUG", False)
+    monkeypatch.setattr(settings, "SECRET_KEY", "x" * 48)
+    monkeypatch.setattr(settings, "ADMIN_PASSWORD", "clave-admin-segura")
+    monkeypatch.setattr(settings, "SYNC_API_KEY", "clave-sync-de-32-caracteres-000001")
+    monkeypatch.setattr(settings, "CORS_ORIGINS", "https://fidelizacion.megas.com.co")
+    monkeypatch.setattr(settings, "SMS_PROVIDER", "vonage")
+    monkeypatch.setattr(settings, "VONAGE_API_KEY", "key")
+    monkeypatch.setattr(settings, "VONAGE_API_SECRET", "secret")
+    monkeypatch.setattr(settings, "SMS_FROM", "Vonage APIs")
+
+    validar_configuracion_produccion()

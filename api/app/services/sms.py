@@ -3,12 +3,23 @@ import logging
 import urllib.request
 
 from ..config import settings
+from ..security import normalizar_telefono
 
 logger = logging.getLogger("fidelizacion.sms")
 
 
 def _mensaje(codigo: str) -> str:
-    return f"Tu codigo de verificacion GasLP Puntos es {codigo}. Vence en {settings.OTP_TTL_SECONDS // 60} minutos."
+    minutos = max(settings.OTP_TTL_SECONDS // 60, 1)
+    return f"Tu codigo de verificacion GasLP Puntos es {codigo}. Vence en {minutos} minutos."
+
+
+def _destino_e164(telefono: str) -> str:
+    digitos = normalizar_telefono(telefono)
+    if len(digitos) == 10:
+        return f"57{digitos}"
+    if len(digitos) == 12 and digitos.startswith("57"):
+        return digitos
+    raise RuntimeError("Numero de telefono invalido para SMS; se espera celular colombiano E.164")
 
 
 def enviar_otp(telefono: str, codigo: str) -> None:
@@ -18,6 +29,9 @@ def enviar_otp(telefono: str, codigo: str) -> None:
         return
     if proveedor in ("http", "webhook"):
         _enviar_http(telefono, codigo)
+        return
+    if proveedor in ("vonage", "nexmo"):
+        _enviar_vonage(telefono, codigo)
         return
     raise RuntimeError(f"Proveedor SMS no soportado: {settings.SMS_PROVIDER}")
 
@@ -32,3 +46,30 @@ def _enviar_http(telefono: str, codigo: str) -> None:
     req = urllib.request.Request(settings.SMS_API_URL, data=cuerpo, headers=cabeceras, method="POST")
     with urllib.request.urlopen(req, timeout=10) as resp:
         resp.read()
+
+
+def _enviar_vonage(telefono: str, codigo: str) -> None:
+    if not settings.VONAGE_API_KEY or not settings.VONAGE_API_SECRET:
+        raise RuntimeError("VONAGE_API_KEY/VONAGE_API_SECRET no configuradas")
+    if not settings.SMS_FROM:
+        raise RuntimeError("SMS_FROM no configurado")
+
+    from vonage import Auth, Vonage
+    from vonage_messages import Sms
+
+    destino = _destino_e164(telefono)
+    client = Vonage(Auth(api_key=settings.VONAGE_API_KEY, api_secret=settings.VONAGE_API_SECRET))
+    try:
+        response = client.messages.send(
+            Sms(to=destino, from_=settings.SMS_FROM, text=_mensaje(codigo))
+        )
+    except Exception as exc:
+        logger.warning("Error enviando SMS via Vonage")
+        raise RuntimeError("No se pudo enviar el SMS via Vonage") from exc
+
+    message_uuid = getattr(response, "message_uuid", None)
+    if not message_uuid and isinstance(response, dict):
+        message_uuid = response.get("message_uuid")
+    if not message_uuid:
+        raise RuntimeError("Respuesta invalida de Vonage al enviar SMS")
+    logger.info("SMS Vonage enviado a %s", destino)
