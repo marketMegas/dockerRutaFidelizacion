@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { api, getToken, setToken } from './api.js'
 import Navbar from './components/Navbar.jsx'
 import Sidebar from './components/Sidebar.jsx'
@@ -65,12 +65,20 @@ export default function App() {
     if (logueado) cargarPerfil()
   }, [logueado, cargarPerfil])
 
-  useEffect(() => {
-    if (!loginAbierto) return undefined
-    const anterior = document.body.style.overflow
+  useLayoutEffect(() => {
+    if (!loginAbierto) {
+      document.body.classList.remove('login-inicial')
+      return undefined
+    }
+    const html = document.documentElement
+    const prevHtmlOverflow = html.style.overflow
+    const prevBodyOverflow = document.body.style.overflow
+    html.style.overflow = 'hidden'
     document.body.style.overflow = 'hidden'
     return () => {
-      document.body.style.overflow = anterior
+      html.style.overflow = prevHtmlOverflow
+      document.body.style.overflow = prevBodyOverflow
+      document.body.classList.remove('login-inicial')
     }
   }, [loginAbierto])
 

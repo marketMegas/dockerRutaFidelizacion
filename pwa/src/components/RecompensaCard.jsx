@@ -57,7 +57,7 @@ export default function RecompensaCard({
               </span>
             </header>
 
-            {descripcion && <p className="premio-desc">{descripcion}</p>}
+            {descripcion && !sinFlip && <p className="premio-desc">{descripcion}</p>}
 
             {mostrarProgreso && (
               <>
