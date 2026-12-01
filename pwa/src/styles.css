@@ -751,28 +751,87 @@ h2::after {
 /* ---------- Preguntas frecuentes (Ayuda) ---------- */
 
 .faq {
-  margin: 0 0 var(--space-5);
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0;
+  border-top: 2px solid var(--lima);
 }
 
 .faq-item {
-  background: var(--papel);
-  border: 1px solid var(--linea);
-  border-radius: 14px;
-  padding: 0.85rem 1rem;
+  padding: 1rem 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--linea);
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .faq-item dt {
   font-weight: 600;
+  color: var(--azul-hondo);
+  margin-bottom: 0.4rem;
+  font-size: 0.96rem;
 }
 
 .faq-item dd {
-  margin: 0.3rem 0 0;
+  margin: 0;
   color: var(--muted);
-  font-size: 0.85rem;
-  line-height: 1.4;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.vista-ayuda {
+  display: grid;
+  gap: 1rem;
+}
+
+.ayuda-hero {
+  background: linear-gradient(135deg, var(--azul-hondo) 0%, #0a3378 58%, #082770 100%);
+  color: #fff;
+  border: none;
+}
+
+.ayuda-hero .seccion-eyebrow {
+  color: var(--lima);
+}
+
+.ayuda-hero .seccion-eyebrow::before {
+  background: var(--lima);
+}
+
+.ayuda-titulo {
+  color: #fff;
+  margin-top: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.ayuda-titulo::after {
+  content: none;
+}
+
+.ayuda-subtitulo {
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 60ch;
+  margin: 0;
+}
+
+.ayuda-faq-panel .cabecera-seccion,
+.ayuda-contacto-panel .cabecera-seccion {
+  border-bottom: none;
+  padding-inline: 0;
+  margin-bottom: 0.5rem;
+}
+
+.ayuda-faq-panel .seccion-eyebrow::before {
+  background: var(--lima);
+}
+
+.ayuda-contacto-lista li {
+  background: transparent;
+  border: 1px solid var(--linea);
+  border-left: 3px solid var(--linea);
+  box-shadow: none;
 }
 
 /* ---------- Tarjeta de socio ---------- */
@@ -3144,6 +3203,10 @@ body.login-inicial {
 
 .vista.vista--recompensas .cabecera-seccion {
   border-bottom: none;
+}
+
+.vista.vista--recompensas-publica .cabecera-seccion {
+  margin-top: 1.75rem;
 }
 
 .vista.vista--recompensas h2::after {

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { PREGUNTAS, responderFAQ } from '../ayuda.js'
+import { PREGUNTAS_GUIA, responderFAQ } from '../ayuda.js'
 import './ChatbotWidget.css'
 import './AyudaChat.css'
 
@@ -109,7 +109,7 @@ export default function AyudaChat() {
           </div>
 
           <div className="chatbot-sugerencias" aria-label="Preguntas frecuentes">
-            {PREGUNTAS.filter((p) => p.q !== preguntaActual).map((p) => (
+              {PREGUNTAS_GUIA.filter((p) => p.q !== preguntaActual).map((p) => (
               <button key={p.q} type="button" className="chatbot-sugerencia" onClick={() => preguntar(p.q)}>
                 {p.q}
               </button>

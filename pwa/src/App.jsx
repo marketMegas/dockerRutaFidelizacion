@@ -151,7 +151,7 @@ export default function App() {
           {enLogin ? (
             seccion()
           ) : (
-            <main className={`vista${vista === 'recompensas' ? ' vista--recompensas' : ''}`}>
+            <main className={`vista${vista === 'recompensas' ? ` vista--recompensas${!logueado ? ' vista--recompensas-publica' : ''}` : ''}`}>
               {error && <p className="error" role="alert">{error}</p>}
               {seccion()}
             </main>
@@ -193,7 +193,7 @@ export default function App() {
       {logueado ? (
         <ChatbotWidget cliente={cliente} onNavegar={navegar} />
       ) : (
-        enLogin && <AyudaChat />
+        !logueado && vista !== 'ayuda' && <AyudaChat />
       )}
     </div>
   )
