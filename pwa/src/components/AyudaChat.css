@@ -17,6 +17,10 @@
   flex-shrink: 0;
 }
 
+.ayuda-widget .chatbot-mensaje--bot .chatbot-mensaje-burbuja {
+  background: var(--menta-claro, #e3f9f1);
+}
+
 @media (max-width: 640px) {
   .ayuda-widget {
     max-height: calc(100vh - 110px);

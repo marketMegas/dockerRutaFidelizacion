@@ -182,6 +182,7 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
             <h2 id="login-modal-titulo" className="login-panel-titulo">
               <span className="login-panel-titulo-bienvenida">
                 Bienvenido al Programa de Fidelización de Puntos
+                <span className="login-panel-titulo-marca">G-MAX</span>
               </span>
               <span className="login-panel-titulo-paso">Registra tu placa</span>
             </h2>
@@ -364,7 +365,7 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
         ) : (
           <div className="premios premios-ledger" aria-busy="false">
             {premios.map((r) => (
-              <RecompensaCard key={r.clave} recompensa={r} mostrarProgreso={false} sobreMenta sinFlip />
+              <RecompensaCard key={r.clave} recompensa={r} mostrarProgreso={false} />
             ))}
           </div>
         )}
