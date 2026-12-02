@@ -2,9 +2,9 @@ import { fmtPuntos } from '../api.js'
 
 const SECCIONES = [
   { key: 'inicio', label: 'Inicio' },
-  { key: 'funcionamiento', label: 'Funcionamiento' },
+  { key: 'funcionamiento', label: 'Funcionamiento', ocultarMovil: true },
   { key: 'recompensas', label: 'Recompensas' },
-  { key: 'ayuda', label: 'Ayuda' },
+  { key: 'ayuda', label: 'Ayuda', ocultarMovil: true },
 ]
 
 export default function Navbar({ vista, onNavegar, logueado, puntos, onSesion }) {
@@ -42,7 +42,7 @@ export default function Navbar({ vista, onNavegar, logueado, puntos, onSesion })
           <button
             key={s.key}
             type="button"
-            className={s.key === vista ? 'activo' : ''}
+            className={`${s.key === vista ? 'activo' : ''}${s.ocultarMovil ? ' tab-solo-desktop' : ''}`.trim()}
             aria-current={s.key === vista ? 'page' : undefined}
             onClick={() => onNavegar(s.key)}
           >

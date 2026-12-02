@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+﻿import { useCallback, useEffect, useRef, useState } from 'react'
 import { PREGUNTAS_GUIA, responderFAQ } from '../ayuda.js'
 import './ChatbotWidget.css'
 import './AyudaChat.css'
@@ -6,7 +6,7 @@ import './AyudaChat.css'
 const FALLBACK =
   'No encontré una respuesta exacta. Puedes revisar las preguntas de Ayuda para más información.'
 
-export default function AyudaChat() {
+export default function AyudaChat({ vistaActual }) {
   const [abierto, setAbierto] = useState(false)
   const [mensajes, setMensajes] = useState([])
   const [entrada, setEntrada] = useState('')
@@ -15,6 +15,14 @@ export default function AyudaChat() {
   const alternar = useCallback(() => setAbierto((actual) => !actual), [])
   const rootRef = useRef(null)
   const inputRef = useRef(null)
+
+  const preguntas = PREGUNTAS_GUIA.filter((p) => {
+    if (p.q === preguntaActual) return false
+    if (vistaActual === 'recompensas' && /recompensa/i.test(p.q)) return false
+    if (vistaActual === 'funcionamiento' && /acumular|nivel|funciona/i.test(p.q)) return false
+    if (vistaActual === 'ayuda' && /ayuda|c[oó]digo|registro|entro/i.test(p.q)) return false
+    return true
+  })
 
   useEffect(() => {
     if (!abierto) return undefined
@@ -79,7 +87,7 @@ export default function AyudaChat() {
               </div>
               <div>
                 <div className="chatbot-title">Bienvenido a la guía rápida</div>
-                <div className="chatbot-subtitle">Encontraras información sobre el programa</div>
+                <div className="chatbot-subtitle">Encontrarás información sobre el programa</div>
               </div>
             </div>
             <div className="chatbot-header-actions">
@@ -109,7 +117,7 @@ export default function AyudaChat() {
           </div>
 
           <div className="chatbot-sugerencias" aria-label="Preguntas frecuentes">
-              {PREGUNTAS_GUIA.filter((p) => p.q !== preguntaActual).map((p) => (
+            {preguntas.map((p) => (
               <button key={p.q} type="button" className="chatbot-sugerencia" onClick={() => preguntar(p.q)}>
                 {p.q}
               </button>

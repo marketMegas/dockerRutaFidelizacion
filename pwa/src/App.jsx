@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { api, getToken, setToken } from './api.js'
 import Navbar from './components/Navbar.jsx'
 import Sidebar from './components/Sidebar.jsx'
+import ConfirmarModal from './components/ConfirmarModal.jsx'
 import Login from './views/Login.jsx'
 import Datos from './views/Datos.jsx'
 import Saldo from './views/Saldo.jsx'
@@ -24,6 +25,7 @@ export default function App() {
   const [vista, setVista] = useState('inicio')
   const [error, setError] = useState('')
   const [loginAbierto, setLoginAbierto] = useState(!getToken())
+  const [confirmSalir, setConfirmSalir] = useState(false)
   const desdePopstate = useRef(false)
 
   const navegar = useCallback((destino) => {
@@ -93,8 +95,12 @@ export default function App() {
     setLoginAbierto(false)
   }
 
+  function pedirSalir() {
+    setConfirmSalir(true)
+  }
+
   function salir() {
-    if (!window.confirm('¿Seguro que deseas cerrar sesión?')) return
+    setConfirmSalir(false)
     setToken('')
     setLogueado(false)
     setCliente(null)
@@ -139,12 +145,12 @@ export default function App() {
         onNavegar={navegar}
         logueado={logueado}
         puntos={cliente?.puntos}
-        onSesion={logueado ? salir : abrirLogin}
+        onSesion={logueado ? pedirSalir : abrirLogin}
       />
 
       <div className="contenido">
         {logueado && (
-          <Sidebar cliente={cliente} vista={vista} onNavegar={navegar} onSalir={salir} />
+          <Sidebar cliente={cliente} vista={vista} onNavegar={navegar} onSalir={pedirSalir} />
         )}
 
         <div className="contenido-principal">
@@ -191,10 +197,20 @@ export default function App() {
       )}
 
       {logueado ? (
-        <ChatbotWidget cliente={cliente} onNavegar={navegar} />
+        <ChatbotWidget cliente={cliente} onNavegar={navegar} vistaActual={vista} />
       ) : (
-        !logueado && vista !== 'ayuda' && <AyudaChat />
+        !logueado && vista !== 'ayuda' && <AyudaChat vistaActual={vista} />
       )}
+
+      <ConfirmarModal
+        abierto={confirmSalir}
+        titulo="Cerrar sesión"
+        mensaje="¿Seguro que deseas salir de tu cuenta?"
+        confirmarTexto="Sí, cerrar sesión"
+        cancelarTexto="Cancelar"
+        onConfirmar={salir}
+        onCancelar={() => setConfirmSalir(false)}
+      />
     </div>
   )
 }

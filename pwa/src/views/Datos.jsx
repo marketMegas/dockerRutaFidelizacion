@@ -13,9 +13,9 @@ export default function Datos({ cliente, refrescar }) {
           <span className="seccion-eyebrow">Mi cuenta</span>
           <h2>Mis datos</h2>
         </header>
-        <section className="panel panel-lectura">
+        <section className="panel panel-lectura datos-panel">
           <ul className="lista lista-ledger esqueleto" aria-busy="true" aria-hidden="true">
-            {[0, 1, 2].map((i) => (
+            {[0, 1, 2, 3].map((i) => (
               <li key={i}>
                 <div className="lista-info">
                   <span className="esq-linea esq-titulo" />
@@ -30,14 +30,16 @@ export default function Datos({ cliente, refrescar }) {
   }
 
   const placas = cliente.placas?.length ? cliente.placas : cliente.placa ? [cliente.placa] : []
+  const nombre = cliente.nombre?.trim() || 'Cliente G-MAX'
+  const inicial = nombre.charAt(0).toUpperCase()
 
-  const filas = [
-    { k: 'Cédula', v: cliente.cedula || '-' },
-    { k: 'Celular', v: cliente.telefono },
+  const info = [
+    { k: 'Cédula', v: cliente.cedula || 'Sin registrar' },
+    { k: 'Celular', v: cliente.telefono || '-' },
     { k: 'Nombre', v: cliente.nombre || '-' },
+    ...(cliente.email ? [{ k: 'Email', v: cliente.email }] : []),
+    { k: 'Miembro desde', v: fmtFecha(cliente.created_at) },
   ]
-  if (cliente.email) filas.push({ k: 'Email', v: cliente.email })
-  filas.push({ k: 'Miembro desde', v: fmtFecha(cliente.created_at) })
 
   async function guardarCedula(e) {
     e.preventDefault()
@@ -62,16 +64,24 @@ export default function Datos({ cliente, refrescar }) {
         <p className="muted">Tu identificación y las placas asociadas a tus puntos.</p>
       </header>
 
-      <div className="saldo">
-        <span className="saldo-v">{fmtPuntos(cliente.puntos)}</span>
-        <span className="saldo-t">puntos disponibles</span>
-      </div>
+      <section className="datos-perfil panel-lectura" aria-label="Resumen de cuenta">
+        <div className="datos-perfil-id">
+          <span className="datos-avatar" aria-hidden="true">{inicial}</span>
+          <div>
+            <p className="datos-nombre">{nombre}</p>
+            <p className="datos-sub muted">Cuenta activa en el programa</p>
+          </div>
+        </div>
+        <div className="datos-puntos">
+          <span className="datos-puntos-v">{fmtPuntos(cliente.puntos)}</span>
+          <span className="datos-puntos-t">puntos disponibles</span>
+        </div>
+      </section>
 
       {!cliente.cedula && (
         <form className="cedula-pendiente" onSubmit={guardarCedula}>
           <p className="muted">
-            Agrega tu cédula para identificar tu cuenta en la estación. Es opcional para
-            canjear.
+            Agrega tu cédula para identificar tu cuenta en la estación. Es opcional para canjear.
           </p>
           <div className="fila">
             <input
@@ -87,32 +97,37 @@ export default function Datos({ cliente, refrescar }) {
         </form>
       )}
 
-      <section className="panel panel-lectura">
-        <h3>Mis placas</h3>
-        <ul className="lista lista-ledger">
-          {placas.map((p) => (
-            <li key={p}>
-              <div className="lista-info">
-                <strong>{p}</strong>
+      <div className="datos-grid">
+        <section className="panel panel-lectura datos-panel">
+          <div className="datos-panel-head">
+            <h3>Información personal</h3>
+          </div>
+          <dl className="datos-lista">
+            {info.map((f) => (
+              <div key={f.k} className="datos-item">
+                <dt>{f.k}</dt>
+                <dd>{f.v}</dd>
               </div>
-            </li>
-          ))}
-          {placas.length === 0 && <li className="muted">Aún no tienes placas registradas</li>}
-        </ul>
-      </section>
+            ))}
+          </dl>
+        </section>
 
-      <section className="panel panel-lectura">
-        <ul className="lista lista-ledger">
-          {filas.map((f) => (
-            <li key={f.k}>
-              <div className="lista-info">
-                <strong>{f.k}</strong>
-              </div>
-              <span className="valor">{f.v}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <section className="panel panel-lectura datos-panel">
+          <div className="datos-panel-head">
+            <h3>Mis placas</h3>
+            <span className="datos-badge">{placas.length}</span>
+          </div>
+          {placas.length > 0 ? (
+            <ul className="datos-placas" aria-label="Placas registradas">
+              {placas.map((p) => (
+                <li key={p} className="datos-placa">{p}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="muted">Aún no tienes placas registradas.</p>
+          )}
+        </section>
+      </div>
     </div>
   )
 }

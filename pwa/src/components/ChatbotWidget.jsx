@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { api, fmtPuntos } from '../api.js'
 import './ChatbotWidget.css'
 
 const SUGERENCIAS = [
-  '¿Cuántos puntos tengo?',
-  '¿Qué premios puedo canjear?',
-  '¿Cuánto me falta para subir de nivel?',
-  '¿Qué he canjeado?',
-  '¿Dónde veo mi código?',
+  { texto: '¿Cuántos puntos tengo?', vistas: ['datos', 'historial', 'recompensas', 'funcionamiento', 'ayuda'] },
+  { texto: '¿Qué premios puedo canjear?', vistas: ['inicio', 'datos', 'historial', 'funcionamiento', 'ayuda'] },
+  { texto: '¿Cuánto me falta para subir de nivel?', vistas: ['datos', 'historial', 'recompensas', 'funcionamiento', 'ayuda'] },
+  { texto: '¿Qué he canjeado?', vistas: ['inicio', 'datos', 'recompensas', 'funcionamiento', 'ayuda'] },
+  { texto: '¿Dónde veo mi código?', vistas: ['inicio', 'datos', 'historial', 'funcionamiento', 'ayuda'] },
 ]
 
 function normalizar(texto) {
@@ -34,7 +34,7 @@ function respuestaLocal(texto, cliente) {
   return `No pude conectar con el asistente. Revisa tu conexión e intenta de nuevo. Tu saldo actual es **${puntos} puntos**.`
 }
 
-export default function ChatbotWidget({ cliente, onNavegar }) {
+export default function ChatbotWidget({ cliente, onNavegar, vistaActual }) {
   const [abierto, setAbierto] = useState(false)
   const [mensajes, setMensajes] = useState([])
   const [entrada, setEntrada] = useState('')
@@ -43,6 +43,8 @@ export default function ChatbotWidget({ cliente, onNavegar }) {
   const [mostrarSugerencias, setMostrarSugerencias] = useState(true)
   const listaRef = useRef(null)
   const inputRef = useRef(null)
+
+  const sugerencias = SUGERENCIAS.filter((s) => s.vistas.includes(vistaActual)).map((s) => s.texto)
 
   useEffect(() => {
     if (listaRef.current) {
@@ -125,7 +127,7 @@ export default function ChatbotWidget({ cliente, onNavegar }) {
   }
 
   function navegar(accion) {
-    if (!accion?.vista) return
+    if (!accion?.vista || accion.vista === vistaActual) return
     onNavegar?.(accion.vista)
     setMostrarSugerencias(true)
     setTimeout(() => inputRef.current?.focus(), 100)
@@ -203,9 +205,9 @@ export default function ChatbotWidget({ cliente, onNavegar }) {
                       </div>
                     ))}
                   </div>
-                  {m.acciones?.length > 0 && (
+                  {m.acciones?.filter((a) => a.vista !== vistaActual).length > 0 && (
                     <div className="chatbot-acciones">
-                      {m.acciones.map((a) => (
+                      {m.acciones.filter((a) => a.vista !== vistaActual).map((a) => (
                         <button
                           key={`${a.vista}-${a.label}`}
                           type="button"
@@ -242,7 +244,7 @@ export default function ChatbotWidget({ cliente, onNavegar }) {
 
           {mostrarSugerencias && !cargando && (
             <div className="chatbot-sugerencias">
-              {SUGERENCIAS.map((s) => (
+              {sugerencias.map((s) => (
                 <button key={s} className="chatbot-sugerencia" onClick={() => usarSugerencia(s)}>
                   {s}
                 </button>

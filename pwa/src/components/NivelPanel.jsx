@@ -21,15 +21,21 @@ export default function NivelPanel({ cliente }) {
   const pct = siguiente && meta > 0 ? Math.min(100, Math.round((consumo / meta) * 100)) : 100
 
   return (
-    <section className="nivel-panel panel-lectura" aria-label="Tu nivel del mes">
+    <section className="nivel-panel panel-lectura inicio-nivel" aria-label="Tu nivel del mes">
       <header className="nivel-cabecera">
-        <span className="nivel-chip">Nivel {actual.nombre}</span>
-        <span className="nivel-mult">
-          <strong>×{fmtMult(multiplicador)}</strong> puntos por litro
-        </span>
+        <div className="nivel-cabecera-principal">
+          <p className="inicio-panel-eyebrow">Progreso mensual</p>
+          <p className="nivel-titulo">
+            Nivel <span>{actual.nombre}</span>
+          </p>
+        </div>
+        <p className="nivel-mult">
+          <strong>×{fmtMult(multiplicador)}</strong>
+          <span>puntos por litro</span>
+        </p>
       </header>
 
-      <ul className="escalera escalera-ledger">
+      <ul className="escalera escalera-ledger" aria-label="Escalera de niveles">
         {niveles.map((n) => {
           const estado =
             Number(n.minimo) === Number(actual.minimo)
@@ -48,6 +54,14 @@ export default function NivelPanel({ cliente }) {
       </ul>
 
       <div className="nivel-avance">
+        <div className="nivel-avance-cabecera">
+          <p className="nivel-avance-titulo">{siguiente ? 'Avance al siguiente nivel' : 'Nivel máximo alcanzado'}</p>
+          <p className="nivel-avance-valor">
+            <strong>{fmtLitros(consumo)} L</strong>
+            {siguiente ? <span> / {fmtLitros(meta)} L</span> : <span> este mes</span>}
+          </p>
+        </div>
+
         {siguiente ? (
           <div
             className="medidor"
@@ -68,20 +82,20 @@ export default function NivelPanel({ cliente }) {
 
         <div className="nivel-pie">
           <span>
-            <strong>{fmtLitros(consumo)} L</strong> este mes
+            <strong>{fmtLitros(consumo)} L</strong> acumulados este mes
           </span>
           {siguiente ? (
             <span>
               {faltanSubir > 0 ? (
                 <>
-                  <strong>{fmtLitros(faltanSubir)} L</strong> para {siguiente.nombre}
+                  Faltan <strong>{fmtLitros(faltanSubir)} L</strong> para {siguiente.nombre}
                 </>
               ) : (
-                <>Ya alcanzaste {siguiente.nombre}</>
+                <>Ya alcanzaste el consumo de {siguiente.nombre}</>
               )}
             </span>
           ) : (
-            <span>Nivel máximo</span>
+            <span>Estás en el nivel más alto</span>
           )}
         </div>
       </div>

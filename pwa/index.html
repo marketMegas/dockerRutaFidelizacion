@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
@@ -12,13 +12,7 @@
   </head>
   <body>
     <div id="root"></div>
-    <script>
-      (function () {
-        try {
-          if (!localStorage.getItem('fid_cliente_token')) document.body.classList.add('login-inicial');
-        } catch (e) {}
-      })();
-    </script>
+    <script src="/login-inicial.js"></script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
