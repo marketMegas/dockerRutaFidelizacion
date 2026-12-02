@@ -136,7 +136,18 @@ validar_env() {
     true | 1 | yes | on) inseguras+=("DEBUG (debe ser False)") ;;
   esac
   if [ "$sms" = "debug" ]; then
-    inseguras+=("SMS_PROVIDER (debe ser 'http' en produccion)")
+    inseguras+=("SMS_PROVIDER (debe ser 'http' o 'vonage' en produccion)")
+  fi
+  if [ "$sms" = "vonage" ] || [ "$sms" = "nexmo" ]; then
+    if [ -z "${VONAGE_API_KEY:-}" ]; then
+      inseguras+=("VONAGE_API_KEY (obligatoria con SMS_PROVIDER=vonage)")
+    fi
+    if [ -z "${VONAGE_API_SECRET:-}" ]; then
+      inseguras+=("VONAGE_API_SECRET (obligatoria con SMS_PROVIDER=vonage)")
+    fi
+    if [ -z "${SMS_FROM:-}" ]; then
+      inseguras+=("SMS_FROM (obligatorio con SMS_PROVIDER=vonage)")
+    fi
   fi
 
   if [ ${#inseguras[@]} -gt 0 ]; then

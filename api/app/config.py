@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     SMS_API_URL: str = ""
     SMS_API_KEY: str = ""
     SMS_FROM: str = "FidelizacionGLP"
+    VONAGE_API_KEY: str = ""
+    VONAGE_API_SECRET: str = ""
     CATALOGO_PATH: str = "/app/data/catalogo.json"
     TZ_ESTACION: str = "America/Bogota"
     ASISTENTE_RATE_MAX: int = 20

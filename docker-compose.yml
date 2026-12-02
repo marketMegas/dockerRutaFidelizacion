@@ -79,6 +79,8 @@ services:
       REDIS_URL: ${REDIS_URL:?Falta REDIS_URL en .env}
       CATALOGO_PATH: ${CATALOGO_PATH:-/app/data/catalogo.json}
       TZ_ESTACION: ${TZ_ESTACION:-America/Bogota}
+      VONAGE_API_KEY: ${VONAGE_API_KEY:-}
+      VONAGE_API_SECRET: ${VONAGE_API_SECRET:-}
     depends_on:
       db:
         condition: service_healthy
