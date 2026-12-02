@@ -1,19 +1,17 @@
 from datetime import datetime, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import func, or_, select, update
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from ..database import get_db
 from ..deps import require_admin
-from ..models import AuditoriaCliente, Canje, Cliente, LedgerPuntos, Regla, Usuario, Vehiculo, Venta, utcnow
+from ..models import AuditoriaCliente, Canje, Cliente, LedgerPuntos, Usuario, Vehiculo, Venta, utcnow
 from ..schemas import (
     CatalogoIn,
     ClientePatchIn,
     IsleroCreate,
     IsleroPatch,
-    ReglaIn,
-    ReglaPatchIn,
     ReversoIn,
     VehiculoIn,
 )
@@ -373,74 +371,6 @@ def listar_canjes(q: str | None = None, limite: int = 50, db: Session = Depends(
         }
         for c in canjes
     ]
-
-
-@router.get("/reglas")
-def listar_reglas(db: Session = Depends(get_db)):
-    reglas = db.scalars(select(Regla).order_by(Regla.prioridad.desc(), Regla.id.desc())).all()
-    return [
-        {
-            "id": r.id,
-            "nombre": r.nombre,
-            "puntos_por_litro": float(r.puntos_por_litro),
-            "activa": r.activa,
-            "prioridad": r.prioridad,
-            "desde": r.desde,
-            "hasta": r.hasta,
-        }
-        for r in reglas
-    ]
-
-
-def _validar_rango(desde: datetime | None, hasta: datetime | None) -> None:
-    if desde is not None and hasta is not None and desde > hasta:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "La fecha 'desde' no puede ser posterior a 'hasta'")
-
-
-def _dejar_una_sola_activa(db: Session, regla_id: int) -> None:
-    db.execute(update(Regla).where(Regla.id != regla_id).values(activa=False))
-
-
-@router.post("/reglas", status_code=status.HTTP_201_CREATED)
-def crear_regla(body: ReglaIn, db: Session = Depends(get_db)):
-    existe = db.scalar(select(Regla).where(Regla.nombre == body.nombre))
-    if existe is not None:
-        raise HTTPException(status.HTTP_409_CONFLICT, "Ya existe una regla con ese nombre")
-    _validar_rango(body.desde, body.hasta)
-    regla = Regla(**body.model_dump())
-    db.add(regla)
-    db.flush()
-    if regla.activa:
-        _dejar_una_sola_activa(db, regla.id)
-    db.commit()
-    db.refresh(regla)
-    return {"id": regla.id, "nombre": regla.nombre}
-
-
-@router.put("/reglas/{regla_id}")
-def actualizar_regla(regla_id: int, body: ReglaPatchIn, db: Session = Depends(get_db)):
-    regla = db.get(Regla, regla_id)
-    if regla is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Regla no encontrada")
-
-    datos = body.model_dump(exclude_unset=True)
-    for campo in ("nombre", "puntos_por_litro", "activa", "prioridad"):
-        if datos.get(campo) is None:
-            datos.pop(campo, None)
-
-    if "nombre" in datos:
-        en_uso = db.scalar(select(Regla).where(Regla.nombre == datos["nombre"], Regla.id != regla_id))
-        if en_uso is not None:
-            raise HTTPException(status.HTTP_409_CONFLICT, "Ya existe una regla con ese nombre")
-
-    _validar_rango(datos.get("desde", regla.desde), datos.get("hasta", regla.hasta))
-
-    for campo, valor in datos.items():
-        setattr(regla, campo, valor)
-    if regla.activa:
-        _dejar_una_sola_activa(db, regla.id)
-    db.commit()
-    return {"id": regla.id, "nombre": regla.nombre, "activa": regla.activa}
 
 
 @router.get("/catalogo")

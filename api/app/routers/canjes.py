@@ -8,7 +8,6 @@ from ..deps import require_cliente
 from ..models import Canje, Cliente
 from ..schemas import CanjeIn
 from ..services import catalogo, ledger, niveles
-from ..services.motor_de_reglas import regla_vigente
 
 router = APIRouter(tags=["canjes"])
 
@@ -28,11 +27,11 @@ def _bloquear_cliente(db: Session, cliente_id: int) -> Cliente:
 
 @router.get("/config")
 def config(db: Session = Depends(get_db)):
-    regla = regla_vigente(db)
+    escalera = catalogo.niveles()
+    base = min(escalera, key=lambda n: float(n["minimo"])) if escalera else None
     return {
-        "puntos_por_litro": float(regla.puntos_por_litro) if regla is not None else 0.0,
-        "regla": regla.nombre if regla is not None else None,
-        "niveles": catalogo.niveles(),
+        "puntos_por_litro": float(base["multiplicador"]) if base else 0.0,
+        "niveles": escalera,
     }
 
 

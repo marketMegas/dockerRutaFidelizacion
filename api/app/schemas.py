@@ -1,4 +1,3 @@
-from datetime import datetime
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -63,24 +62,6 @@ class VentaSync(BaseModel):
     estacion_id: str | None = None
     origen: str = "zencillo"
     telefono: str | None = None
-
-
-class ReglaIn(BaseModel):
-    nombre: str = Field(min_length=2, max_length=80)
-    puntos_por_litro: float = Field(ge=0)
-    activa: bool = True
-    prioridad: int = 0
-    desde: datetime | None = None
-    hasta: datetime | None = None
-
-
-class ReglaPatchIn(BaseModel):
-    nombre: str | None = Field(default=None, min_length=2, max_length=80)
-    puntos_por_litro: float | None = Field(default=None, ge=0)
-    activa: bool | None = None
-    prioridad: int | None = None
-    desde: datetime | None = None
-    hasta: datetime | None = None
 
 
 class NivelIn(BaseModel):

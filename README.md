@@ -4,7 +4,7 @@ Programa de puntos para una estacion de GLP (autogas): los clientes acumulan pun
 litro que cargan, se identifican con la placa de su vehiculo y suben de nivel segun su consumo
 mensual. Cada nivel multiplica los puntos que suman sus litros. Los premios se canjean desde la
 PWA y el cliente recibe un **codigo de 8 caracteres** que presenta en los comercios aliados.
-La administracion gestiona reglas, niveles, catalogo de premios, clientes y reportes.
+La administracion gestiona niveles, catalogo de premios, clientes y reportes.
 
 Pensado para desplegarse en el VPS Hostinger (AlmaLinux 9 + CyberPanel/OpenLiteSpeed) junto a
 los otros sitios del servidor, y para arrancar en modo simulado mientras se define la
@@ -14,7 +14,7 @@ integracion con Zencillo.
 
 | Carpeta               | Que es                                                       | Stack                       | Puerto (host) |
 |-----------------------|-------------------------------------------------------------|-----------------------------|---------------|
-| `api/`                | Backend: reglas, puntos (ledger), auth OTP/JWT, admin        | FastAPI + SQLAlchemy + Postgres | 127.0.0.1:8002 |
+| `api/`                | Backend: niveles, puntos (ledger), auth OTP/JWT, admin       | FastAPI + SQLAlchemy + Postgres | 127.0.0.1:8002 |
 | `panel/`              | Panel de administracion y modulo de isleros (React SPA)      | React 18 + Vite + nginx     | 127.0.0.1:5139 |
 | `pwa/`                | App del cliente (instalable: saldo, nivel y codigos)         | React 18 + Vite + nginx     | 127.0.0.1:5140 |
 | `connector-zencillo/` | Trae ventas desde Zencillo (o simulador) hacia la API        | Python + requests           | -             |
@@ -26,7 +26,7 @@ Flujo de puntos: el conector envia una venta a `POST /fid-api/sync/venta` con la
 vehiculo (el telefono es opcional). La API resuelve el cliente dueno de la placa registrada y
 acumula los litros a esa cuenta; si la placa no existe, usa el telefono como respaldo para
 asociar una placa nueva. La ultima placa usada queda guardada en el cliente. Luego calcula los
-puntos con la regla vigente y con el **multiplicador del nivel** del cliente, y registra un
+puntos con el **multiplicador del nivel** del cliente (litros x multiplicador), y registra un
 movimiento inmutable en el ledger. El panel y la PWA leen saldos y movimientos desde la misma API.
 
 El ledger nunca borra movimientos: los canjes y reversos se anotan como movimientos nuevos. Un
@@ -101,7 +101,7 @@ docker compose up -d --build
   `Mis datos` / `Historial`. El inicio muestra el saldo, la escalera de niveles y el avance hacia
   el siguiente nivel; en `Recompensas` se canjea y se ve el codigo entregado.
 - Panel admin: http://localhost:5139/panel/  (usuario `admin` / `admin123` por defecto)
-  con secciones Resumen, Clientes, Reglas de puntos, **Niveles**, **Catalogo** y Reportes.
+  con secciones Resumen, Clientes, **Niveles**, **Catalogo** y Reportes.
 - API: http://localhost:8002/health
 - Conector (opcional, perfil aparte): `docker compose --profile conector up -d`
 
@@ -192,16 +192,14 @@ Prefijo `API_PREFIX=/fid-api`.
   `puntos_costo`, `saldo` y `nivel`. `GET /fid-api/canjes/mis` — codigos del cliente.
 - `POST /fid-api/asistente/consulta` — chat del cliente autenticado (`{mensaje, historial}`); responde
   por reglas y, si está habilitado, por LLM. Nunca devuelve códigos de canje.
-- `GET  /fid-api/config` — publico; tasa vigente (`puntos_por_litro`) y la escalera de `niveles`.
-- `GET  /fid-api/admin/resumen|ventas|clientes|canjes|reglas|catalogo` y endpoints de gestion/reverso.
+- `GET  /fid-api/config` — publico; `puntos_por_litro` base y la escalera de `niveles`.
+- `GET  /fid-api/admin/resumen|ventas|clientes|canjes|catalogo` y endpoints de gestion/reverso.
   `GET /admin/canjes?q=<cedula>` filtra la bitacora de codigos entregados por cedula (solo lectura).
 - `PATCH /fid-api/admin/clientes/{id}` — editar nombre/cedula del cliente desde el panel.
 - `GET  /fid-api/islero/clientes?placa=` — consulta el dueno de una placa (solo rol islero).
 - `POST /fid-api/islero/clientes` — registra o actualiza placa, cedula, celular y nombre; audita cada cambio.
 - `GET  /fid-api/islero/registros` — historial de registros del islero autenticado.
 - `GET/POST /fid-api/admin/isleros` y `PATCH /admin/isleros/{id}` — gestion de cuentas de islero (solo admin).
-- `POST /fid-api/admin/reglas` y `PUT /fid-api/admin/reglas/{id}` — crear y editar reglas (edicion parcial:
-  solo se pisan los campos enviados; valida nombre duplicado con 409 y `desde > hasta` con 400).
 - `GET/PUT /fid-api/admin/catalogo` — leer y guardar niveles + premios + pool de codigos con
   `version` (409 si otro administrador guardo antes). El campo `imagen` es la **URL** (max. 500) de
   la foto de referencia de la tarjeta; el backend no almacena archivos. El pool solo se edita
@@ -327,7 +325,7 @@ consume las ventas para calcular puntos.
 cd api && ruff check . && pytest
 ```
 
-La suite cubre el motor de reglas, el ledger (acumulacion, canje con codigo, reverso que repone
+La suite cubre el calculo de puntos, el ledger (acumulacion, canje con codigo, reverso que repone
 el codigo, saldo insuficiente), los niveles por consumo mensual y su corte de mes, el catalogo
 en archivo (version, conflictos, validacion), la importacion de codigos existentes, las cuentas
 multivehiculo, el modulo de isleros (roles, registro, duplicados y auditoria) y los endpoints

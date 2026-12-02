@@ -3,7 +3,6 @@ import { getNombre, getRol, getToken, limpiarSesion } from './api.js'
 import Login from './views/Login.jsx'
 import Dashboard from './views/Dashboard.jsx'
 import Clientes from './views/Clientes.jsx'
-import Reglas from './views/Reglas.jsx'
 import Niveles from './views/Niveles.jsx'
 import Catalogo from './views/Catalogo.jsx'
 import Reportes from './views/Reportes.jsx'
@@ -13,7 +12,6 @@ import IsleroRegistro from './views/IsleroRegistro.jsx'
 const NAV_ADMIN = [
   { key: 'dashboard', label: 'Resumen', Comp: Dashboard },
   { key: 'clientes', label: 'Clientes', Comp: Clientes },
-  { key: 'reglas', label: 'Reglas de puntos', Comp: Reglas },
   { key: 'niveles', label: 'Niveles', Comp: Niveles },
   { key: 'catalogo', label: 'Catálogo', Comp: Catalogo },
   { key: 'reportes', label: 'Reportes', Comp: Reportes },

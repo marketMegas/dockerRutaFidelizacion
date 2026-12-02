@@ -2,33 +2,21 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy import func, select
 
 from .config import settings
-from .database import SessionLocal, engine
-from .models import Base, Regla
+from .database import engine
+from .models import Base
 from .routers import admin, asistente, auth, canjes, clientes, islero, sync
 from .security import validar_configuracion_produccion
 from .services import catalogo
-
-
-def _seed():
-    db = SessionLocal()
-    try:
-        if db.scalar(select(func.count(Regla.id))) == 0:
-            db.add(Regla(nombre="Base GLP", puntos_por_litro=1.00, prioridad=0))
-        db.commit()
-    finally:
-        db.close()
-    # El catalogo vive en un archivo: se crea desde la plantilla si no existe.
-    catalogo.leer()
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     validar_configuracion_produccion()
     Base.metadata.create_all(bind=engine)
-    _seed()
+    # El catalogo vive en un archivo: se crea desde la plantilla si no existe.
+    catalogo.leer()
     yield
 
 

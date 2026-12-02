@@ -14,7 +14,6 @@ from ..config import settings
 from ..models import Canje, Cliente, LedgerPuntos
 from . import catalogo, niveles
 from .asistente_llm import consultar_llm
-from .motor_de_reglas import regla_vigente
 
 ACCIONES = {
     "recompensas": {"tipo": "navegar", "vista": "recompensas", "label": "Ver recompensas"},
@@ -62,7 +61,6 @@ def _menciona_premio(texto: str, premio: dict) -> bool:
 def construir_contexto(db: Session, cliente: Cliente) -> dict:
     """Reune los datos de la sesion sin incluir identificadores personales ni codigos."""
     nivel = niveles.nivel_efectivo(db, cliente.id)
-    regla = regla_vigente(db)
 
     total_canjes, total_redimido = db.execute(
         select(func.count(Canje.id), func.coalesce(func.sum(Canje.puntos_costo), 0)).where(
@@ -85,7 +83,7 @@ def construir_contexto(db: Session, cliente: Cliente) -> dict:
 
     return {
         "puntos": int(cliente.puntos),
-        "puntos_por_litro": float(regla.puntos_por_litro) if regla is not None else 0.0,
+        "puntos_por_litro": float(nivel["multiplicador"]),
         "nivel": nivel["nivel"],
         "siguiente_nivel": nivel["siguiente"],
         "multiplicador": nivel["multiplicador"],
