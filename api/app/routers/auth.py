@@ -20,7 +20,9 @@ from ..security import (
     huella_admin,
     normalizar_cedula,
     normalizar_placa,
+    normalizar_telefono,
     placa_valida,
+    telefono_valido,
     utcnow,
     verify_password,
 )
@@ -32,6 +34,7 @@ MAX_INTENTOS = 5
 ADMIN_TOKEN_HORAS = 2
 PLACA_MSG = "Placa invalida: usa 3 letras y 3 numeros (ej. ABC123)"
 CEDULA_MSG = "Cedula invalida: ingresa solo numeros (6 a 10)"
+TELEFONO_MSG = "Celular invalido: ingresa 10 digitos (ej. 3001234567)"
 
 
 def _vehiculo(db: Session, placa: str) -> Vehiculo | None:
@@ -92,7 +95,9 @@ def otp_request(body: OtpRequest, request: Request, db: Session = Depends(get_db
     cedula = normalizar_cedula(body.cedula) or None
     if cedula is not None and not cedula_valida(cedula):
         raise HTTPException(status.HTTP_400_BAD_REQUEST, CEDULA_MSG)
-    telefono_nuevo = (body.telefono or "").strip()
+    telefono_nuevo = normalizar_telefono(body.telefono)
+    if body.telefono and not telefono_valido(telefono_nuevo):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, TELEFONO_MSG)
     nombre = (body.nombre or "").strip()
 
     vehiculo = _vehiculo(db, placa)
@@ -153,7 +158,19 @@ def otp_request(body: OtpRequest, request: Request, db: Session = Depends(get_db
     cliente.otp_attempts = 0
     db.commit()
 
-    sms.enviar_otp(cliente.telefono, codigo)
+    try:
+        sms.enviar_otp(cliente.telefono, codigo)
+    except Exception:
+        cliente.otp_hash = None
+        cliente.otp_expires_at = None
+        cliente.otp_attempts = 0
+        if nuevo_cliente:
+            db.delete(cliente)
+        db.commit()
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            "No se pudo enviar el codigo SMS. Verifica el celular e intenta de nuevo.",
+        )
 
     respuesta = {
         "ok": True,

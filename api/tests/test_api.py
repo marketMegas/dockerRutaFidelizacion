@@ -278,3 +278,12 @@ def test_admin_canjes_busca_por_cedula(client, admin_headers):
     assert vacio.json() == []
 
 
+
+
+def test_otp_request_rechaza_telefono_invalido(client):
+    resp = client.post(
+        f"{PREFIX}/auth/otp/request",
+        json={"placa": "TST400", "telefono": "1234567", "cedula": "1234567"},
+    )
+    assert resp.status_code == 400
+    assert "Celular invalido" in resp.json()["detail"]
