@@ -1,8 +1,11 @@
+import logging
 from datetime import timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
+
+logger = logging.getLogger("fidelizacion.auth")
 
 from ..config import settings
 from ..database import get_db
@@ -158,19 +161,24 @@ def otp_request(body: OtpRequest, request: Request, db: Session = Depends(get_db
     cliente.otp_attempts = 0
     db.commit()
 
+    sms_enviado = True
     try:
         sms.enviar_otp(cliente.telefono, codigo)
     except Exception:
-        cliente.otp_hash = None
-        cliente.otp_expires_at = None
-        cliente.otp_attempts = 0
-        if nuevo_cliente:
-            db.delete(cliente)
-        db.commit()
-        raise HTTPException(
-            status.HTTP_503_SERVICE_UNAVAILABLE,
-            "No se pudo enviar el codigo SMS. Verifica el celular e intenta de nuevo.",
-        )
+        logger.exception("No se pudo enviar OTP por SMS")
+        if settings.OTP_SHOW_ON_SMS_FAIL:
+            sms_enviado = False
+        else:
+            cliente.otp_hash = None
+            cliente.otp_expires_at = None
+            cliente.otp_attempts = 0
+            if nuevo_cliente:
+                db.delete(cliente)
+            db.commit()
+            raise HTTPException(
+                status.HTTP_503_SERVICE_UNAVAILABLE,
+                "No se pudo enviar el codigo SMS. Verifica el celular e intenta de nuevo.",
+            )
 
     respuesta = {
         "ok": True,
@@ -178,8 +186,9 @@ def otp_request(body: OtpRequest, request: Request, db: Session = Depends(get_db
         "placa_nueva": placa_nueva,
         "telefono_parcial": enmascarar_telefono(cliente.telefono),
         "expira_en_segundos": settings.OTP_TTL_SECONDS,
+        "sms_enviado": sms_enviado,
     }
-    if settings.DEBUG:
+    if settings.DEBUG or not sms_enviado:
         respuesta["debug_codigo"] = codigo
     return respuesta
 

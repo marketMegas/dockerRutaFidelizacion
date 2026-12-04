@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     OTP_RATE_MAX: int = 5
     OTP_RATE_VENTANA: int = 900
     OTP_IP_RATE_MAX: int = 30
+    OTP_SHOW_ON_SMS_FAIL: bool = False
     IDENT_IP_RATE_MAX: int = 60
     ADMIN_RATE_MAX: int = 10
     ADMIN_RATE_VENTANA: int = 900
