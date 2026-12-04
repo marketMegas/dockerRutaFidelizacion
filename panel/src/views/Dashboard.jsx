@@ -172,22 +172,16 @@ export default function Dashboard({ onVerClientes }) {
 
   const exploraciones = [
     {
-      titulo: `Ventas en ${dias} días`,
+      titulo: `Ventas en ${dias} d��as`,
       valor: num(actual.cantidad),
-      detalle: `${litros(actual.litros)} · ${nfMoneda.format(actual.monto)}`,
+      detalle: `${litros(actual.litros)} �� ${nfMoneda.format(actual.monto)}`,
       delta: delta(actual.cantidad, anterior.cantidad),
     },
     {
-      titulo: 'Litros por día',
+      titulo: 'Litros por d��a',
       valor: nf1.format(actual.litros / dias),
       detalle: `Pico ${litros(pico?.litros || 0)}`,
       delta: delta(actual.litros, anterior.litros),
-    },
-    {
-      titulo: 'Ticket promedio',
-      valor: nfMoneda.format(actual.cantidad ? actual.monto / actual.cantidad : 0),
-      detalle: `${num(actual.puntos)} puntos otorgados`,
-      delta: delta(actual.monto, anterior.monto),
     },
     {
       titulo: 'Puntos por litro',

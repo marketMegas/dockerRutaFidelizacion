@@ -289,6 +289,16 @@ a {
   background: var(--linea);
 }
 
+.corte .lecturas {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .corte .lecturas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .lectura {
   background: var(--papel);
   padding: 1.15rem 1.5rem;
@@ -1480,7 +1490,7 @@ tbody tr:hover td {
     padding: 1rem;
   }
 
-  .lecturas {
+  .lecturas-rango {
     grid-template-columns: minmax(0, 1fr);
   }
 

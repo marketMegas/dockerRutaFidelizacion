@@ -26,27 +26,10 @@ export default function Saldo({ cliente, refrescar, onNavegar }) {
       </header>
 
       <section className="inicio-heroe figura-datos" aria-label="Resumen de puntos">
-        <div className="inicio-heroe-cuerpo">
-          <div className="saldo inicio-saldo">
-            <p className="inicio-saldo-etiqueta">Puntos disponibles</p>
-            <p className="saldo-v">{fmtPuntos(cliente?.puntos)}</p>
-            <p className="saldo-t">Listos para canjear</p>
-          </div>
-
-          <dl className="inicio-metricas" aria-label="Resumen del mes">
-            <div className="inicio-metrica">
-              <dt>Nivel actual</dt>
-              <dd>{nivel?.nombre || '—'}</dd>
-            </div>
-            <div className="inicio-metrica">
-              <dt>Multiplicador</dt>
-              <dd>×{fmtMult(multiplicador)}</dd>
-            </div>
-            <div className="inicio-metrica">
-              <dt>Consumo del mes</dt>
-              <dd>{fmtLitros(consumoMes)} L</dd>
-            </div>
-          </dl>
+        <div className="saldo inicio-saldo">
+          <p className="inicio-saldo-etiqueta">Puntos disponibles</p>
+          <p className="saldo-v">{fmtPuntos(cliente?.puntos)}</p>
+          <p className="saldo-t">Listos para canjear</p>
         </div>
 
         {!imgFallida && (
@@ -62,6 +45,21 @@ export default function Saldo({ cliente, refrescar, onNavegar }) {
             />
           </div>
         )}
+
+        <dl className="inicio-metricas" aria-label="Resumen del mes">
+          <div className="inicio-metrica">
+            <dt>Nivel actual</dt>
+            <dd>{nivel?.nombre || '-'}</dd>
+          </div>
+          <div className="inicio-metrica">
+            <dt>Multiplicador</dt>
+            <dd>x{fmtMult(multiplicador)}</dd>
+          </div>
+          <div className="inicio-metrica">
+            <dt>Consumo del mes</dt>
+            <dd>{fmtLitros(consumoMes)} L</dd>
+          </div>
+        </dl>
       </section>
 
       <div className="saldo-resumen inicio-resumen">

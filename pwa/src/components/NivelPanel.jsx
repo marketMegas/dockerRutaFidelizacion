@@ -30,7 +30,7 @@ export default function NivelPanel({ cliente }) {
           </p>
         </div>
         <p className="nivel-mult">
-          <strong>×{fmtMult(multiplicador)}</strong>
+          <strong>x{fmtMult(multiplicador)}</strong>
           <span>puntos por litro</span>
         </p>
       </header>
@@ -47,7 +47,7 @@ export default function NivelPanel({ cliente }) {
             <li key={n.clave} className={`peldano ${estado}`}>
               <span className="peldano-nombre">{n.nombre}</span>
               <span className="peldano-litros">{fmtLitros(n.minimo)} L</span>
-              <span className="peldano-mult">×{fmtMult(n.multiplicador)}</span>
+              <span className="peldano-mult">x{fmtMult(n.multiplicador)}</span>
             </li>
           )
         })}
