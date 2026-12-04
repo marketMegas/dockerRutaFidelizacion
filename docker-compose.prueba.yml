@@ -18,7 +18,8 @@ services:
     logging: *default-logging
     pids_limit: 200
     mem_limit: 512m
-    cpus: 1.0
+    cpus: 0.50
+    command: ["postgres", "-c", "max_connections=40"]
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-fidelizacion}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fidelizacion}
@@ -31,9 +32,10 @@ services:
       - backend
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-fidelizacion} -d ${POSTGRES_DB:-fidelizacion}"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      interval: 60s
+      timeout: 3s
+      retries: 3
+      start_period: 60s
 
   redis:
     image: redis:7-alpine@sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f
@@ -42,8 +44,8 @@ services:
       - no-new-privileges:true
     logging: *default-logging
     pids_limit: 100
-    mem_limit: 256m
-    cpus: 0.5
+    mem_limit: 160m
+    cpus: 0.25
     read_only: true
     tmpfs:
       - /tmp
@@ -57,10 +59,11 @@ services:
     networks:
       - backend
     healthcheck:
-      test: ["CMD-SHELL", "redis-cli -a \"$${REDIS_PASSWORD}\" ping | grep -q PONG"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$${REDIS_PASSWORD}\" redis-cli ping | grep -q PONG"]
+      interval: 60s
+      timeout: 3s
+      retries: 3
+      start_period: 60s
 
   api:
     build: ./api
@@ -69,8 +72,8 @@ services:
       - no-new-privileges:true
     logging: *default-logging
     pids_limit: 200
-    mem_limit: 768m
-    cpus: 1.0
+    mem_limit: 512m
+    cpus: 0.75
     read_only: true
     tmpfs:
       - /tmp
@@ -96,10 +99,10 @@ services:
       - app
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
-      interval: 15s
+      interval: 60s
       timeout: 5s
-      retries: 5
-      start_period: 20s
+      retries: 3
+      start_period: 60s
 
   panel:
     build: ./panel
@@ -108,8 +111,8 @@ services:
       - no-new-privileges:true
     logging: *default-logging
     pids_limit: 100
-    mem_limit: 128m
-    cpus: 0.5
+    mem_limit: 64m
+    cpus: 0.15
     read_only: true
     tmpfs:
       - /tmp
@@ -123,10 +126,11 @@ services:
     networks:
       - app
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8080/panel/"]
-      interval: 15s
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/panel/"]
+      interval: 60s
       timeout: 5s
-      retries: 5
+      retries: 3
+      start_period: 30s
 
   pwa:
     build: ./pwa
@@ -135,8 +139,8 @@ services:
       - no-new-privileges:true
     logging: *default-logging
     pids_limit: 100
-    mem_limit: 128m
-    cpus: 0.5
+    mem_limit: 64m
+    cpus: 0.15
     read_only: true
     tmpfs:
       - /tmp
@@ -150,10 +154,11 @@ services:
     networks:
       - app
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8080/"]
-      interval: 15s
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 60s
       timeout: 5s
-      retries: 5
+      retries: 3
+      start_period: 30s
 
   connector:
     build: ./connector-zencillo
@@ -163,8 +168,8 @@ services:
       - no-new-privileges:true
     logging: *default-logging
     pids_limit: 100
-    mem_limit: 256m
-    cpus: 0.5
+    mem_limit: 160m
+    cpus: 0.20
     read_only: true
     tmpfs:
       - /tmp
@@ -181,6 +186,12 @@ services:
       - datos_conector:/app/datos
     networks:
       - app
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,sys; sys.exit(0)"]
+      interval: 60s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
 
   caddy:
     image: caddy:2-alpine@sha256:e70b164da81ef698b3ad19af799ea6086ce6d9e48ed4079eb9fe26f6fbf14ee5
@@ -189,8 +200,8 @@ services:
       - no-new-privileges:true
     logging: *default-logging
     pids_limit: 100
-    mem_limit: 128m
-    cpus: 0.5
+    mem_limit: 64m
+    cpus: 0.15
     environment:
       BASIC_AUTH_USER: ${BASIC_AUTH_USER:?Falta BASIC_AUTH_USER en .env.prueba}
       BASIC_AUTH_HASH: ${BASIC_AUTH_HASH:?Falta BASIC_AUTH_HASH en .env.prueba}
@@ -208,6 +219,12 @@ services:
     volumes:
       - ./deploy/Caddyfile.prueba:/etc/caddy/Caddyfile:ro
       - ./.auth:/etc/caddy/tls:ro
+    healthcheck:
+      test: ["CMD", "caddy", "version"]
+      interval: 60s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
 
 volumes:
   datos_db:

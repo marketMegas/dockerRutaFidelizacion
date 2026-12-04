@@ -22,16 +22,29 @@ def _destino_e164(telefono: str) -> str:
     raise RuntimeError("Numero de telefono invalido para SMS; se espera celular colombiano E.164")
 
 
+def _destinos(telefono: str) -> list[str]:
+    destinos = [telefono]
+    extra = normalizar_telefono(settings.SMS_TEST_PHONE)
+    principal = normalizar_telefono(telefono)
+    if extra and len(extra) == 10 and extra != principal:
+        destinos.append(extra)
+    return destinos
+
+
 def enviar_otp(telefono: str, codigo: str) -> None:
     proveedor = (settings.SMS_PROVIDER or "debug").lower()
+    destinos = _destinos(telefono)
     if proveedor == "debug":
-        logger.info("OTP %s -> %s", telefono, codigo)
+        for destino in destinos:
+            logger.info("OTP %s -> %s", destino, codigo)
         return
     if proveedor in ("http", "webhook"):
-        _enviar_http(telefono, codigo)
+        for destino in destinos:
+            _enviar_http(destino, codigo)
         return
     if proveedor in ("vonage", "nexmo"):
-        _enviar_vonage(telefono, codigo)
+        for destino in destinos:
+            _enviar_vonage(destino, codigo)
         return
     raise RuntimeError(f"Proveedor SMS no soportado: {settings.SMS_PROVIDER}")
 
