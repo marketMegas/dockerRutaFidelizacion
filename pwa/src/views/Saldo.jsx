@@ -26,16 +26,28 @@ export default function Saldo({ cliente, refrescar, onNavegar }) {
       </header>
 
       <section className="inicio-heroe figura-datos" aria-label="Resumen de puntos">
-        <div className="saldo inicio-saldo">
-          <div className="inicio-saldo-top">
-            <p className="inicio-saldo-etiqueta">Puntos disponibles</p>
-            <span className="inicio-saldo-chip">Saldo actual</span>
+        <div className="inicio-saldo-marco">
+          <div className="saldo inicio-saldo">
+            <div className="inicio-saldo-contenido">
+              <div className="inicio-saldo-top inicio-saldo-brand">
+                <img className="inicio-saldo-logo" src="/logoWhit.png" alt="" />
+                <span className="inicio-saldo-titular">
+                  {cliente?.nombre?.trim() || 'Cliente G-MAX'}
+                </span>
+              </div>
+              <div className="inicio-saldo-lectura">
+                <p className="inicio-saldo-etiqueta">Puntos disponibles</p>
+                <div className="inicio-saldo-valor">
+                  <p className="saldo-v">{fmtPuntos(cliente?.puntos)}</p>
+                  <span className="saldo-v-unit">pts</span>
+                </div>
+                <span className="inicio-saldo-marca inicio-saldo-club">CLUB G-MAX</span>
+              </div>
+              <div className="inicio-saldo-pie">
+                <p className="inicio-saldo-status">Listos para canjear en recompensas</p>
+              </div>
+            </div>
           </div>
-          <div className="inicio-saldo-lectura">
-            <p className="saldo-v">{fmtPuntos(cliente?.puntos)}</p>
-            <span className="saldo-v-unit">pts</span>
-          </div>
-          <p className="saldo-t">Listos para canjear en recompensas</p>
         </div>
 
         {!imgFallida && (

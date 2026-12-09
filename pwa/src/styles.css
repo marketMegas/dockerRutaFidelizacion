@@ -869,43 +869,232 @@ h2::after {
   min-width: 0;
 }
 
+.inicio-saldo-marco {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 1.586 / 1;
+  container-type: inline-size;
+  filter: drop-shadow(0 18px 24px rgba(8, 39, 112, 0.24));
+}
+
 .inicio-saldo.saldo {
+  display: flex;
+  flex-direction: column;
   align-items: stretch;
   justify-content: space-between;
   text-align: left;
-  min-height: 190px;
-  padding: 1rem 1.2rem 1rem;
-  gap: 0.6rem;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  padding: 1rem 1.2rem 0;
+  gap: 0.55rem;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   background:
-    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.42), transparent 34%),
-    var(--lima);
-  box-shadow: 0 24px 44px -34px rgba(8, 39, 112, 0.72), inset 0 -4px 0 rgba(8, 39, 112, 0.12);
+    radial-gradient(circle at 88% 12%, rgba(91, 243, 0, 0.18), transparent 32%),
+    linear-gradient(145deg, var(--marca) 0%, var(--azul-hondo) 100%);
+  box-shadow: none;
+  color: #fff;
 }
 .inicio-saldo.saldo::before {
-  width: 13rem; height: 13rem; right: -4rem; top: -5.5rem; border-width: 1.6rem;
-  border-color: rgba(7, 62, 219, 0.07);
+  width: 13rem;
+  height: 13rem;
+  right: -4rem;
+  top: -5.5rem;
+  border-width: 1.6rem;
+  border-color: rgba(91, 243, 0, 0.12);
 }
 .inicio-saldo.saldo::after {
   background-image:
-    linear-gradient(90deg, rgba(8, 39, 112, 0.055) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 55%);
-  background-size: 2.5rem 100%, 100% 100%;
-  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    linear-gradient(120deg, rgba(255, 255, 255, 0.2), transparent 38%, rgba(91, 243, 0, 0.08));
+  mask-image: none;
 }
-.inicio-saldo-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-.inicio-saldo-etiqueta,
-.inicio-saldo .saldo-t {
-  position: relative; margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(8, 39, 112, 0.72);
+.inicio-saldo-contenido {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  gap: 0.75rem;
+  zoom: 0.63;
 }
-.inicio-saldo-chip {
-  position: relative; z-index: 1; display: inline-flex; align-items: center; padding: 0.28rem 0.6rem; border-radius: 999px;
-  background: rgba(255,255,255,0.46); border: 1px solid rgba(8,39,112,0.1);
-  color: var(--azul-hondo); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+.inicio-saldo-brand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
-.inicio-saldo-lectura { position: relative; z-index: 1; display: flex; align-items: flex-end; gap: 0.45rem; margin-top: auto; }
-.inicio-saldo .saldo-v { margin: 0; font-size: clamp(3.2rem, 11vw, 5rem); line-height: 0.88; letter-spacing: -0.03em; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55); }
-.saldo-v-unit { margin-bottom: 0.45rem; font-family: var(--display); font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(8, 39, 112, 0.68); }
-.inicio-saldo .saldo-t { margin-top: 0.15rem; font-size: 0.76rem; letter-spacing: 0.03em; text-transform: none; color: rgba(8, 39, 112, 0.8); font-weight: 600; }
+.inicio-saldo-logo {
+  display: block;
+  width: 5.25rem;
+  height: auto;
+  max-height: 5.25rem;
+  object-fit: contain;
+  flex: none;
+}
+.inicio-saldo-marca.inicio-saldo-club {
+  align-self: flex-end;
+}
+.inicio-saldo-marca {
+  font-family: var(--display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lima);
+}
+.inicio-saldo-etiqueta {
+  position: relative;
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+.inicio-saldo-lectura {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  margin-top: 0;
+}
+.inicio-saldo-valor {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.45rem;
+}
+.inicio-saldo .saldo-v {
+  margin: 0;
+  font-size: clamp(3.2rem, 11vw, 5rem);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  color: var(--lima);
+  text-shadow: none;
+}
+.inicio-saldo .saldo-v-unit {
+  margin-bottom: 0.45rem;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lima);
+}
+.inicio-saldo-pie {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  margin-top: auto;
+  padding-top: 0.3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.inicio-saldo-titular {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+}
+.inicio-saldo-status {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0.3rem;
+  padding-bottom: 0;
+  text-align: right;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+@container (max-width: 340px) {
+  .inicio-saldo.saldo {
+    padding: 0.55rem 0.75rem 0;
+  }
+
+  .inicio-saldo-contenido {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0.3rem;
+    zoom: 1;
+  }
+
+  .inicio-saldo-brand {
+    grid-column: 1;
+    grid-row: 1;
+    align-items: center;
+    gap: 0.18rem;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .inicio-saldo-logo {
+    width: 2.5rem;
+    max-height: 2.5rem;
+  }
+
+  .inicio-saldo-titular {
+    max-width: 100%;
+    font-size: 0.82rem;
+  }
+
+  .inicio-saldo-lectura {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: center;
+    gap: 0.12rem;
+  }
+
+  .inicio-saldo-etiqueta {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+
+  .inicio-saldo .saldo-v {
+    font-size: 1.9rem;
+    line-height: 0.9;
+  }
+
+  .inicio-saldo .saldo-v-unit {
+    margin-bottom: 0.18rem;
+    font-size: 0.7rem;
+  }
+
+  .inicio-saldo-marca.inicio-saldo-club {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+  }
+
+  .inicio-saldo-pie {
+    grid-column: 1 / -1;
+    padding-top: 0.3rem;
+  }
+
+  .inicio-saldo-status {
+    margin-bottom: 0.25rem;
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+}
 
 .inicio-metricas {
   display: grid;
@@ -1062,6 +1251,102 @@ h2::after {
   justify-self: stretch;
 }
 
+.inicio-acciones-panel .saldo-acciones {
+  gap: 0.7rem;
+  margin-top: 0.25rem;
+}
+
+.inicio-acciones-panel .saldo-acciones > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 3.15rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  transition:
+    transform var(--duracion-ui, 0.18s) var(--ease-ui, ease),
+    box-shadow var(--duracion-ui, 0.18s) var(--ease-ui, ease),
+    background var(--duracion-ui, 0.18s) var(--ease-ui, ease),
+    border-color var(--duracion-ui, 0.18s) var(--ease-ui, ease),
+    color var(--duracion-ui, 0.18s) var(--ease-ui, ease);
+}
+
+.inicio-acciones-panel .inicio-actualizar {
+  background: rgba(7, 62, 219, 0.05);
+  border: 1px solid rgba(7, 62, 219, 0.24);
+  color: var(--marca);
+  box-shadow: none;
+}
+
+.inicio-acciones-panel .inicio-actualizar:hover:not(:disabled) {
+  background: rgba(7, 62, 219, 0.1);
+  border-color: var(--marca);
+  color: var(--azul-hondo);
+  transform: translateY(-1px);
+}
+
+.inicio-acciones-panel .inicio-actualizar:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.inicio-acciones-panel .inicio-actualizar:focus-visible {
+  outline: 3px solid var(--azul-hondo);
+  outline-offset: 3px;
+}
+
+.inicio-acciones-panel .saldo-acciones > .primario {
+  background: var(--marca);
+  border: 1px solid var(--marca);
+  color: var(--tinta-sobre-marca);
+  box-shadow:
+    0 14px 28px -16px rgba(7, 62, 219, 0.55),
+    inset 0 -3px 0 rgba(8, 39, 112, 0.22);
+}
+
+.inicio-acciones-panel .saldo-acciones > .primario:hover:not(:disabled) {
+  background: var(--azul-hondo);
+  border-color: var(--azul-hondo);
+  color: var(--tinta-sobre-marca);
+  transform: translateY(-1px);
+  box-shadow:
+    0 18px 34px -16px rgba(7, 62, 219, 0.65),
+    inset 0 -3px 0 rgba(8, 39, 112, 0.22);
+}
+
+.inicio-acciones-panel .saldo-acciones > .primario:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    0 8px 18px -14px rgba(7, 62, 219, 0.45),
+    inset 0 -2px 0 rgba(8, 39, 112, 0.2);
+}
+
+.inicio-acciones-panel .saldo-acciones > *:focus-visible {
+  outline: 3px solid var(--azul-hondo);
+  outline-offset: 3px;
+}
+
+.inicio-acciones-panel .saldo-acciones > *:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inicio-acciones-panel .saldo-acciones > * {
+    transition: none;
+  }
+
+  .inicio-acciones-panel .saldo-acciones > *:hover,
+  .inicio-acciones-panel .saldo-acciones > *:active {
+    transform: none;
+  }
+}
+
 .inicio-actualizar {
   border: 1px solid var(--marca);
   background: var(--marca);
@@ -1115,6 +1400,7 @@ h2::after {
   .inicio-saldo.saldo {
     min-height: 0;
     height: 100%;
+    width: 100%;
   }
 
   .inicio-heroe-media.saldo-img-wrap {
@@ -3503,8 +3789,9 @@ body:has(.login-modal-overlay) {
   }
 
   .inicio-saldo.saldo {
-    min-height: 172px;
-    padding: 1.1rem 1rem;
+    min-height: 0;
+    width: 100%;
+    padding: 1.1rem 1rem 0;
   }
 
   .inicio-heroe-media.saldo-img-wrap {
@@ -4081,4 +4368,11 @@ body:has(.login-modal-overlay) {
 
 @media (max-width: 480px) {
   .confirm-acciones { grid-template-columns: 1fr; }
+}
+
+@container (max-width: 340px) {
+  .inicio-saldo .saldo-v {
+    font-size: 1.9rem;
+    line-height: 0.9;
+  }
 }
