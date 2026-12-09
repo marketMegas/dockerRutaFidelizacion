@@ -2,7 +2,7 @@ import { fmtPuntos } from '../api.js'
 
 const SECCIONES = [
   { key: 'inicio', label: 'Inicio' },
-  { key: 'funcionamiento', label: 'Funcionamiento', ocultarMovil: true },
+  { key: 'funcionamiento', label: 'Cómo funciona', ocultarMovil: true },
   { key: 'recompensas', label: 'Recompensas' },
   { key: 'ayuda', label: 'Ayuda', ocultarMovil: true },
 ]
@@ -24,7 +24,7 @@ export default function Navbar({ vista, onNavegar, logueado, puntos, onSesion })
 
         <div className="navbar-acciones">
           {logueado && (
-            <div className="saldo-mini">
+            <div className="saldo-mini" aria-label="Puntos disponibles">
               <span className="saldo-mini-v">{puntos == null ? '-' : fmtPuntos(puntos)}</span>
               <span className="saldo-mini-t">puntos</span>
             </div>

@@ -68,19 +68,26 @@ export default function App() {
   }, [logueado, cargarPerfil])
 
   useLayoutEffect(() => {
-    if (!loginAbierto) {
+    const html = document.documentElement
+    const limpiarClase = () => {
+      html.classList.remove('login-inicial')
       document.body.classList.remove('login-inicial')
+      delete html.dataset.loginLock
+    }
+    if (!loginAbierto) {
+      limpiarClase()
+      html.style.overflow = ''
+      document.body.style.overflow = ''
       return undefined
     }
-    const html = document.documentElement
-    const prevHtmlOverflow = html.style.overflow
-    const prevBodyOverflow = document.body.style.overflow
+    const prevHtmlOverflow = html.dataset.loginLock ? '' : html.style.overflow
+    const prevBodyOverflow = html.dataset.loginLock ? '' : document.body.style.overflow
     html.style.overflow = 'hidden'
     document.body.style.overflow = 'hidden'
     return () => {
       html.style.overflow = prevHtmlOverflow
       document.body.style.overflow = prevBodyOverflow
-      document.body.classList.remove('login-inicial')
+      limpiarClase()
     }
   }, [loginAbierto])
 

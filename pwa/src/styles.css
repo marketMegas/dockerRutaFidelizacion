@@ -42,6 +42,8 @@
   --grad-socio: linear-gradient(158deg, #073edb 0%, var(--marca) 55%, #082770 100%);
   --tinta-sobre-marca: #ffffff;
   --anillo-focus: rgba(91, 243, 0, 0.35);
+  --duracion-ui: 180ms;
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 * {
@@ -2431,9 +2433,10 @@ button.primario:active {
   box-shadow: 0 0 10px rgba(91, 243, 0, 0.45);
 }
 
+html.login-inicial,
+body.login-inicial,
 html:has(.login-modal-overlay),
-body:has(.login-modal-overlay),
-body.login-inicial {
+body:has(.login-modal-overlay) {
   overflow: hidden;
 }
 
@@ -3927,10 +3930,11 @@ body.login-inicial {
 
 .confirm-modal {
   width: min(100%, 28rem);
-  padding: 1.5rem;
-  border-radius: 20px;
+  padding: 1.6rem 1.5rem 1.4rem;
+  border-radius: var(--radius-panel);
   background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
-  border: 1px solid rgba(7, 62, 219, 0.12);
+  border: 1px solid var(--linea);
+  border-top: 4px solid var(--marca);
   box-shadow: 0 24px 60px rgba(8, 39, 112, 0.28);
   text-align: center;
 }
@@ -3938,11 +3942,12 @@ body.login-inicial {
 .confirm-icono {
   width: 3.25rem;
   height: 3.25rem;
-  margin: 0 auto 0.9rem;
-  border-radius: 16px;
+  margin: 0 auto 0.75rem;
+  border-radius: 14px;
   display: grid;
   place-items: center;
-  background: linear-gradient(145deg, rgba(58, 243, 176, 0.22), rgba(7, 62, 219, 0.08));
+  background: linear-gradient(145deg, rgba(58, 243, 176, 0.24), rgba(7, 62, 219, 0.08));
+  border: 1px solid rgba(7, 62, 219, 0.08);
   color: var(--marca);
 }
 
@@ -3951,15 +3956,18 @@ body.login-inicial {
 .confirm-titulo {
   margin: 0;
   font-family: var(--display);
-  font-size: 1.55rem;
+  font-size: 1.6rem;
   font-weight: 700;
   color: var(--azul-hondo);
+  text-transform: none;
+  letter-spacing: 0;
 }
+.confirm-titulo::after { content: none; }
 
 .confirm-mensaje {
   margin: 0.65rem 0 1.35rem;
-  font-size: 0.96rem;
-  line-height: 1.5;
+  font-size: 0.94rem;
+  line-height: 1.55;
   color: var(--muted);
 }
 

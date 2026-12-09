@@ -8,7 +8,7 @@ const PRINCIPAL = [
 ]
 
 const SECUNDARIO = [
-  { key: 'funcionamiento', label: 'Funcionamiento' },
+  { key: 'funcionamiento', label: 'Cómo funciona' },
   { key: 'ayuda', label: 'Ayuda' },
 ]
 
@@ -33,7 +33,7 @@ export default function Sidebar({ cliente, vista, onNavegar, onSalir }) {
     <aside className="sidebar" aria-label="Mi cuenta">
       <div className="sidebar-cuenta">
         <div className="sidebar-id">
-          <span className="sidebar-eyebrow">Mi cuenta</span>
+          <span className="sidebar-eyebrow">Club G-MAX</span>
           <span className="saludo">Hola</span>
           <strong>{cliente?.nombre || 'Cliente'}</strong>
           <span className="muted">{cliente?.telefono || '-'}</span>

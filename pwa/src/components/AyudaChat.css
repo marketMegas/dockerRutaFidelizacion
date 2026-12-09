@@ -19,6 +19,11 @@
 
 .ayuda-widget .chatbot-mensaje--bot .chatbot-mensaje-burbuja {
   background: var(--menta-claro, #e3f9f1);
+  border-color: #b9f0dc;
+}
+
+.ayuda-widget .chatbot-header {
+  background: linear-gradient(135deg, #0a3378 0%, var(--marca, #073edb) 100%);
 }
 
 @media (max-width: 640px) {
