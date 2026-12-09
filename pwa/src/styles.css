@@ -878,7 +878,7 @@ h2::after {
   gap: 0.6rem;
   background:
     radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.42), transparent 34%),
-    linear-gradient(145deg, var(--lima) 0%, #8ef84a 48%, var(--menta) 100%);
+    var(--lima);
   box-shadow: 0 24px 44px -34px rgba(8, 39, 112, 0.72), inset 0 -4px 0 rgba(8, 39, 112, 0.12);
 }
 .inicio-saldo.saldo::before {
@@ -982,39 +982,84 @@ h2::after {
 .inicio-acciones-panel {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.85rem;
+}
+
+.inicio-acciones-panel.panel-lectura::before {
+  background: linear-gradient(90deg, var(--marca), var(--lima));
+}
+
+.inicio-acciones-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.inicio-acciones-titulares {
+  min-width: 0;
 }
 
 .inicio-acciones-kicker {
+  margin: 0 0 0.25rem;
+  font-family: var(--display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--marca);
+}
+
+.inicio-acciones-titulo {
   margin: 0;
   font-family: var(--display);
-  font-size: 1rem;
+  font-size: 1.08rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  line-height: 1.15;
   color: var(--azul-hondo);
+}
+
+.inicio-acciones-icono {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 12px;
+  border: 1px solid rgba(7, 62, 219, 0.12);
+  background:
+    linear-gradient(180deg, rgba(7, 62, 219, 0.07), rgba(91, 243, 0, 0.16));
+  color: var(--marca);
+}
+
+.inicio-acciones-icono svg {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .inicio-acciones-texto {
   margin: 0;
   font-size: 0.88rem;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--muted);
 }
 
 .inicio .saldo-acciones {
   display: grid;
-  gap: 0.5rem;
-  margin-top: 0.25rem;
+  gap: 0.65rem;
+  margin-top: 0.1rem;
 }
 
 .inicio .saldo-acciones > * {
   width: 100%;
+  min-height: 2.75rem;
 }
 
 .inicio .saldo-acciones > .primario {
-  width: 75%;
-  justify-self: center;
+  width: 100%;
+  justify-self: stretch;
 }
 
 .inicio-actualizar {

@@ -72,8 +72,26 @@ export default function Saldo({ cliente, refrescar, onNavegar }) {
       <div className="saldo-resumen inicio-resumen">
         <NivelPanel cliente={cliente} />
 
-        <section className="panel panel-lectura inicio-acciones-panel" aria-label="Acciones rápidas">
-          <p className="inicio-acciones-kicker">Siguiente paso</p>
+        <section
+          className="panel panel-lectura inicio-acciones-panel inicio-siguiente-paso"
+          aria-labelledby="inicio-siguiente-paso-titulo"
+        >
+          <div className="inicio-acciones-header">
+            <div className="inicio-acciones-titulares">
+              <p className="inicio-acciones-kicker">Siguiente paso</p>
+              <h3 className="inicio-acciones-titulo" id="inicio-siguiente-paso-titulo">
+                Canjea puntos por premios
+              </h3>
+            </div>
+            <span className="inicio-acciones-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M7 4h10v16l-2-1-2 1-2-1-2 1-2-1-2 1z" />
+                <path d="M9 8h6" />
+                <path d="M9 12h6" />
+                <path d="M9 16h4" />
+              </svg>
+            </span>
+          </div>
           <p className="inicio-acciones-texto">
             Cada litro que cargas suma puntos y tu nivel del mes los multiplica. Canjea en
             Recompensas y recibe un código para reclamar tu premio en los comercios aliados.
