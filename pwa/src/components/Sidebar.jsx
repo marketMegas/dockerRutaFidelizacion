@@ -42,8 +42,9 @@ export default function Sidebar({ cliente, vista, onNavegar, onSalir }) {
       </div>
 
       <div className="sidebar-puntos">
+        <span className="sidebar-puntos-label">Tus puntos</span>
         <span className="sidebar-puntos-v">{fmtPuntos(cliente?.puntos)}</span>
-        <span className="sidebar-puntos-t">puntos disponibles</span>
+        <span className="sidebar-puntos-t">disponibles para canjear</span>
       </div>
 
       {placas.length > 0 && (

@@ -27,9 +27,15 @@ export default function Saldo({ cliente, refrescar, onNavegar }) {
 
       <section className="inicio-heroe figura-datos" aria-label="Resumen de puntos">
         <div className="saldo inicio-saldo">
-          <p className="inicio-saldo-etiqueta">Puntos disponibles</p>
-          <p className="saldo-v">{fmtPuntos(cliente?.puntos)}</p>
-          <p className="saldo-t">Listos para canjear</p>
+          <div className="inicio-saldo-top">
+            <p className="inicio-saldo-etiqueta">Puntos disponibles</p>
+            <span className="inicio-saldo-chip">Saldo actual</span>
+          </div>
+          <div className="inicio-saldo-lectura">
+            <p className="saldo-v">{fmtPuntos(cliente?.puntos)}</p>
+            <span className="saldo-v-unit">pts</span>
+          </div>
+          <p className="saldo-t">Listos para canjear en recompensas</p>
         </div>
 
         {!imgFallida && (
@@ -43,6 +49,7 @@ export default function Saldo({ cliente, refrescar, onNavegar }) {
               referrerPolicy="no-referrer"
               onError={() => setImgFallida(true)}
             />
+            <span className="inicio-heroe-media-tag">Club G-MAX</span>
           </div>
         )}
 
