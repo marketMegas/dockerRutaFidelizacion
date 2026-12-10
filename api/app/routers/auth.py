@@ -161,24 +161,25 @@ def otp_request(body: OtpRequest, request: Request, db: Session = Depends(get_db
     cliente.otp_attempts = 0
     db.commit()
 
-    sms_enviado = True
+    sms_enviado = False
+    otp_local = False
+    entrega = ""
     try:
-        sms.enviar_otp(cliente.telefono, codigo)
+        entrega = sms.enviar_otp(cliente.telefono, codigo)
+        sms_enviado = entrega in ("vonage", "http")
+        otp_local = entrega in ("local", "debug")
     except Exception:
         logger.exception("No se pudo enviar OTP por SMS")
-        if settings.OTP_SHOW_ON_SMS_FAIL:
-            sms_enviado = False
-        else:
-            cliente.otp_hash = None
-            cliente.otp_expires_at = None
-            cliente.otp_attempts = 0
-            if nuevo_cliente:
-                db.delete(cliente)
-            db.commit()
-            raise HTTPException(
-                status.HTTP_503_SERVICE_UNAVAILABLE,
-                "No se pudo enviar el codigo SMS. Verifica el celular e intenta de nuevo.",
-            )
+        cliente.otp_hash = None
+        cliente.otp_expires_at = None
+        cliente.otp_attempts = 0
+        if nuevo_cliente:
+            db.delete(cliente)
+        db.commit()
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            "No se pudo enviar el codigo SMS. Verifica el celular e intenta de nuevo.",
+        )
 
     respuesta = {
         "ok": True,
@@ -187,8 +188,11 @@ def otp_request(body: OtpRequest, request: Request, db: Session = Depends(get_db
         "telefono_parcial": enmascarar_telefono(cliente.telefono),
         "expira_en_segundos": settings.OTP_TTL_SECONDS,
         "sms_enviado": sms_enviado,
+        "otp_enviado": True,
+        "otp_local": otp_local,
+        "otp_entrega": entrega,
     }
-    if settings.DEBUG or not sms_enviado:
+    if settings.DEBUG or not sms_enviado or otp_local:
         respuesta["debug_codigo"] = codigo
     return respuesta
 

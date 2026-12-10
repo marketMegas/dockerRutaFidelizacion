@@ -194,6 +194,52 @@ def test_no_permite_tomar_cuenta_cambiando_el_celular(client):
     assert verify.json()["cliente"]["nombre"] == "Titular"
 
 
+def test_otp_numero_no_registrado_vonage_local_verifica_y_habilita(client, db, monkeypatch):
+    from sqlalchemy import select
+
+    from app.config import settings
+    from app.models import Cliente, Vehiculo
+    from app.services import sms
+
+    monkeypatch.setattr(settings, "DEBUG", False)
+    monkeypatch.setattr(settings, "SMS_PROVIDER", "vonage")
+    monkeypatch.setattr(sms, "enviar_otp", lambda telefono, codigo: "local")
+
+    resp = client.post(
+        f"{PREFIX}/auth/otp/request",
+        json={
+            "placa": "TST999",
+            "telefono": "3115556677",
+            "cedula": "3115556677",
+            "nombre": "Local Fallback",
+        },
+    )
+
+    assert resp.status_code == 200, resp.text
+    assert resp.json()["sms_enviado"] is False
+    assert resp.json()["otp_enviado"] is True
+    assert resp.json()["otp_local"] is True
+    assert resp.json()["otp_entrega"] == "local"
+    assert resp.json()["debug_codigo"]
+
+    verify = client.post(
+        f"{PREFIX}/auth/otp/verify",
+        json={"placa": "TST999", "codigo": resp.json()["debug_codigo"]},
+    )
+
+    assert verify.status_code == 200, verify.text
+    cliente = db.scalar(select(Cliente).where(Cliente.telefono == "3115556677"))
+    vehiculo = db.scalar(select(Vehiculo).where(Vehiculo.placa == "TST999"))
+    assert cliente is not None
+    assert cliente.activo
+    assert cliente.otp_hash is None
+    assert cliente.otp_expires_at is None
+    assert cliente.otp_attempts == 0
+    assert cliente.otp_placa_pendiente is None
+    assert vehiculo is not None
+    assert vehiculo.activo
+
+
 def test_rate_limit_admin_no_se_salta_con_x_forwarded_for(client, monkeypatch):
     from app.config import settings
     from app.services import rate_limit

@@ -23,29 +23,60 @@ def _destino_e164(telefono: str) -> str:
 
 
 def _destinos(telefono: str) -> list[str]:
-    destinos = [telefono]
-    extra = normalizar_telefono(settings.SMS_TEST_PHONE)
-    principal = normalizar_telefono(telefono)
-    if extra and len(extra) == 10 and extra != principal:
-        destinos.append(extra)
-    return destinos
+    return [telefono]
 
 
-def enviar_otp(telefono: str, codigo: str) -> None:
-    proveedor = (settings.SMS_PROVIDER or "debug").lower()
+def _proveedor() -> str:
+    return (settings.SMS_PROVIDER or "debug").lower()
+
+
+def _enviar_local() -> None:
+    logger.info("OTP local simulado; verificar con debug_codigo en la respuesta")
+
+
+def _es_destino_no_registrado_vonage(exc: Exception) -> bool:
+    causa = exc.__cause__ if isinstance(exc.__cause__, Exception) else exc
+    respuesta = getattr(causa, "response", None)
+    if respuesta is None:
+        return False
+    try:
+        payload = respuesta.json()
+    except Exception:
+        return False
+    if not isinstance(payload, dict):
+        return False
+
+    codigo = payload.get("code") or payload.get("error_code")
+    if str(codigo or "").strip() == "1160":
+        return True
+    title = str(payload.get("title") or "").casefold().replace("-", " ").replace("_", " ")
+    if "non white listed destination" in title:
+        return True
+    tipo = str(payload.get("type") or "").casefold()
+    return "non-white-listed-destination" in tipo or "non_white_listed_destination" in tipo
+
+
+def enviar_otp(telefono: str, codigo: str) -> str:
+    proveedor = _proveedor()
     destinos = _destinos(telefono)
     if proveedor == "debug":
-        for destino in destinos:
-            logger.info("OTP %s -> %s", destino, codigo)
-        return
+        for _destino in destinos:
+            _enviar_local()
+        return "debug"
     if proveedor in ("http", "webhook"):
         for destino in destinos:
             _enviar_http(destino, codigo)
-        return
+        return "http"
     if proveedor in ("vonage", "nexmo"):
         for destino in destinos:
-            _enviar_vonage(destino, codigo)
-        return
+            try:
+                _enviar_vonage(destino, codigo)
+            except Exception as exc:
+                if not (settings.OTP_LOCAL_FALLBACK and _es_destino_no_registrado_vonage(exc)):
+                    raise
+                _enviar_local()
+                return "local"
+        return "vonage"
     raise RuntimeError(f"Proveedor SMS no soportado: {settings.SMS_PROVIDER}")
 
 

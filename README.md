@@ -123,6 +123,13 @@ configura el envio por SMS con `SMS_PROVIDER=vonage` (`VONAGE_API_KEY`, `VONAGE_
 `SMS_FROM`) o con `SMS_PROVIDER=http` (`SMS_API_URL`, `SMS_API_KEY` opcional)
 (punto de extension: `api/app/services/sms.py`).
 
+**Destinatarios:** cualquier celular valido registrado en la plataforma puede solicitar OTP; no hay allowlist
+por celular. Numeros no registrados en Vonage pueden recibir **OTP local simulado** con
+`OTP_LOCAL_FALLBACK=true`, solo si Vonage responde `1160 Non White-listed Destination`; no hay fallback
+ante otros errores. Funciona con `DEBUG=false`. La respuesta marca `otp_local=true`, `sms_enviado=false`
+y entrega `debug_codigo`, sin afirmar SMS real. No se envia copia adicional. **En produccion, esto no
+valida posesion del celular**; habilitarlo requiere aceptar ese riesgo.
+
 ### Opcion B: servicios por separado
 
 API (SQLite, sin Postgres):

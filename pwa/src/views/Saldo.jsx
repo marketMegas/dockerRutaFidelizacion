@@ -1,21 +1,11 @@
 import { useState } from 'react'
-import { fmtLitros, fmtPuntos } from '../api.js'
+import { fmtPuntos } from '../api.js'
 import NivelPanel from '../components/NivelPanel.jsx'
 
 const IMG_SALDO = 'https://images.pexels.com/photos/40539387/pexels-photo-40539387.jpeg'
 
-function fmtMult(valor) {
-  return (Number(valor) || 1).toLocaleString('es-CO', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })
-}
-
 export default function Saldo({ cliente, refrescar, onNavegar }) {
   const [imgFallida, setImgFallida] = useState(false)
-  const nivel = cliente?.nivel
-  const multiplicador = Number(cliente?.multiplicador) || 1
-  const consumoMes = Number(cliente?.consumo_mes) || 0
 
   return (
     <div className="inicio">
@@ -65,20 +55,6 @@ export default function Saldo({ cliente, refrescar, onNavegar }) {
           </div>
         )}
 
-        <dl className="inicio-metricas" aria-label="Resumen del mes">
-          <div className="inicio-metrica">
-            <dt>Nivel actual</dt>
-            <dd>{nivel?.nombre || '-'}</dd>
-          </div>
-          <div className="inicio-metrica">
-            <dt>Multiplicador</dt>
-            <dd>x{fmtMult(multiplicador)}</dd>
-          </div>
-          <div className="inicio-metrica">
-            <dt>Consumo del mes</dt>
-            <dd>{fmtLitros(consumoMes)} L</dd>
-          </div>
-        </dl>
       </section>
 
       <div className="saldo-resumen inicio-resumen">
