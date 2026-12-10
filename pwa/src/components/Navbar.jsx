@@ -26,7 +26,7 @@ export default function Navbar({ vista, onNavegar, logueado, puntos, onSesion })
           {logueado && (
             <div className="saldo-mini" aria-label="Puntos disponibles">
               <span className="saldo-mini-v">{puntos == null ? '-' : fmtPuntos(puntos)}</span>
-              <span className="saldo-mini-t">puntos</span>
+              <span className="saldo-mini-t">puntos disponibles</span>
             </div>
           )}
           {!logueado && (

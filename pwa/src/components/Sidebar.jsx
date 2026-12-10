@@ -64,10 +64,6 @@ export default function Sidebar({ cliente, vista, onNavegar, onSalir }) {
               <dt>Celular</dt>
               <dd>{cliente?.telefono || '-'}</dd>
             </div>
-            <div className="sidebar-dato">
-              <dt>Cédula</dt>
-              <dd>{cliente?.cedula || 'Sin cédula'}</dd>
-            </div>
           </dl>
           <dl className="sidebar-metricas" aria-label="Resumen del mes">
             <div className="sidebar-metrica">
@@ -96,11 +92,14 @@ export default function Sidebar({ cliente, vista, onNavegar, onSalir }) {
 
       {placas.length > 0 && (
         <div className="sidebar-placas">
-          {placas.map((p) => (
-            <span key={p} className="placa-chip">
-              {p}
-            </span>
-          ))}
+          <span className="sidebar-placas-label">Mis placas</span>
+          <div className="sidebar-placas-lista">
+            {placas.map((p) => (
+              <span key={p} className="placa-chip">
+                {p}
+              </span>
+            ))}
+          </div>
         </div>
       )}
 

@@ -115,7 +115,6 @@ export default function Datos({ cliente, refrescar }) {
         <section className="panel panel-lectura datos-panel">
           <div className="datos-panel-head">
             <h3>Mis placas</h3>
-            <span className="datos-badge">{placas.length}</span>
           </div>
           {placas.length > 0 ? (
             <ul className="datos-placas" aria-label="Placas registradas">
