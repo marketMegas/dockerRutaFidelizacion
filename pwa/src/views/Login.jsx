@@ -261,7 +261,7 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
           <p className="muted">La cédula identifica tu cuenta en la estación.</p>
           <label>
             Tu nombre
-            <input placeholder="Opcional" value={nombre} onChange={(e) => setNombre(e.target.value)} />
+            <input placeholder="Opcional" maxLength={120} value={nombre} onChange={(e) => setNombre(e.target.value.slice(0, 120))} />
           </label>
           {error && <p className="error" role="alert">{error}</p>}
           <button disabled={cargando}>{cargando ? 'Enviando...' : 'Recibir código'}</button>
@@ -327,8 +327,9 @@ export default function Login({ onLogin, abierto = false, onCerrar }) {
             <div className="login-hero-texto">
               <h1>
                 <span className="login-hero-label">Programa</span>
-                Puntos{' '}
-                <span className="marca-gmax">CLUB G-MAX</span>
+                <span className="login-hero-titulo">
+                  Puntos <span className="marca-gmax">CLUB G-MAX</span>
+                </span>
               </h1>
               <p>Suma puntos por cada litro que cargas. Mientras más cargues, más puntos por litro.</p>
             </div>

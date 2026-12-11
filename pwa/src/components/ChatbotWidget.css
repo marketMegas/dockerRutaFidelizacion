@@ -82,3 +82,105 @@
   .chatbot-widget { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); right: 12px; left: 12px; width: auto; height: min(400px, calc(100vh - 110px)); }
 }
 @media (prefers-reduced-motion: reduce) { .chatbot-widget, .chatbot-fab, .chatbot-enviar, .chatbot-mensaje-burbuja--typing span { animation: none; transition: none; } }
+
+/* Boton flotante del chat (prelogin y postlogin): mas llamativo */
+.chatbot-fab--destacado {
+  min-height: 58px;
+  padding: 0 22px 0 18px;
+  border: 1px solid rgba(8, 39, 112, 0.16);
+  box-shadow:
+    0 16px 34px -12px rgba(91, 243, 0, 0.85),
+    0 8px 20px -12px rgba(8, 39, 112, 0.4);
+  animation: chatbot-fab-pulse 2.6s ease-out infinite;
+}
+
+.chatbot-fab--destacado .chatbot-fab-label {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+}
+
+.chatbot-fab--destacado svg {
+  animation: chatbot-fab-wiggle 2.6s ease-in-out infinite;
+  transform-origin: 50% 60%;
+}
+
+.chatbot-fab--destacado::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px rgba(91, 243, 0, 0.5);
+  animation: chatbot-fab-ring 2.6s ease-out infinite;
+  pointer-events: none;
+}
+
+.chatbot-fab--destacado:hover {
+  transform: translateY(-3px) scale(1.03);
+  animation: none;
+  box-shadow:
+    0 22px 42px -12px rgba(91, 243, 0, 1),
+    0 10px 24px -12px rgba(8, 39, 112, 0.45);
+}
+
+.chatbot-fab--destacado:hover::before,
+.chatbot-fab--destacado:hover svg {
+  animation-play-state: paused;
+}
+
+.chatbot-fab--destacado:focus-visible {
+  outline: 3px solid var(--azul-hondo, #082770);
+  outline-offset: 3px;
+}
+
+@keyframes chatbot-fab-pulse {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(91, 243, 0, 0.5),
+      0 16px 34px -12px rgba(91, 243, 0, 0.85),
+      0 8px 20px -12px rgba(8, 39, 112, 0.4);
+  }
+  70% {
+    box-shadow:
+      0 0 0 14px rgba(91, 243, 0, 0),
+      0 16px 34px -12px rgba(91, 243, 0, 0.85),
+      0 8px 20px -12px rgba(8, 39, 112, 0.4);
+  }
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(91, 243, 0, 0),
+      0 16px 34px -12px rgba(91, 243, 0, 0.85),
+      0 8px 20px -12px rgba(8, 39, 112, 0.4);
+  }
+}
+
+@keyframes chatbot-fab-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(58, 243, 176, 0.5);
+    opacity: 1;
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(58, 243, 176, 0);
+    opacity: 0;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(58, 243, 176, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes chatbot-fab-wiggle {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  68% { transform: rotate(-9deg); }
+  76% { transform: rotate(9deg); }
+  84% { transform: rotate(-6deg); }
+  92% { transform: rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chatbot-fab--destacado,
+  .chatbot-fab--destacado::before,
+  .chatbot-fab--destacado svg {
+    animation: none;
+  }
+}

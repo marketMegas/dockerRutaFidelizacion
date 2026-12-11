@@ -213,6 +213,7 @@ export default function App() {
         abierto={confirmSalir}
         titulo="Cerrar sesión"
         mensaje="¿Seguro que deseas salir de tu cuenta?"
+        nota="Podrás volver a entrar cuando quieras con tu placa."
         confirmarTexto="Sí, cerrar sesión"
         cancelarTexto="Cancelar"
         onConfirmar={salir}

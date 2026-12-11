@@ -16,24 +16,31 @@ export async function api(path, { method = 'GET', body } = {}) {
   const headers = { 'Content-Type': 'application/json' }
   if (token) headers.Authorization = `Bearer ${token}`
 
-  const res = await fetch(`${BASE}${path}`, {
-    method,
-    headers,
-    body: body ? JSON.stringify(body) : undefined,
-  })
+  try {
+    const res = await fetch(`${BASE}${path}`, {
+      method,
+      headers,
+      body: body ? JSON.stringify(body) : undefined,
+    })
 
-  const data = await res.json().catch(() => ({}))
+    const data = await res.json().catch(() => ({}))
 
-  if (res.status === 401 && !path.includes('/auth/')) {
-    setToken('')
-    window.location.reload()
-    throw new Error('Sesión expirada')
+    if (res.status === 401 && !path.includes('/auth/')) {
+      setToken('')
+      window.location.reload()
+      throw new Error('Sesión expirada')
+    }
+    if (!res.ok) {
+      const detalle = Array.isArray(data.detail) ? data.detail.map((d) => d.msg).join(', ') : data.detail
+      throw new Error(detalle || `Error ${res.status}`)
+    }
+    return data
+  } catch (err) {
+    if (err.message === 'Failed to fetch') {
+      throw new Error('Intentalo más tarde')
+    }
+    throw err
   }
-  if (!res.ok) {
-    const detalle = Array.isArray(data.detail) ? data.detail.map((d) => d.msg).join(', ') : data.detail
-    throw new Error(detalle || `Error ${res.status}`)
-  }
-  return data
 }
 
 export function fmtFecha(iso) {

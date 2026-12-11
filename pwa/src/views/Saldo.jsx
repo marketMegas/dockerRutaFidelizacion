@@ -71,14 +71,6 @@ export default function Saldo({ cliente, refrescar, onNavegar }) {
                 Canjea puntos por premios
               </h3>
             </div>
-            <span className="inicio-acciones-icono" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M7 4h10v16l-2-1-2 1-2-1-2 1-2-1-2 1z" />
-                <path d="M9 8h6" />
-                <path d="M9 12h6" />
-                <path d="M9 16h4" />
-              </svg>
-            </span>
           </div>
           <p className="inicio-acciones-texto">
             Cada litro que cargas suma puntos y tu nivel del mes los multiplica. Canjea en
@@ -86,7 +78,13 @@ export default function Saldo({ cliente, refrescar, onNavegar }) {
           </p>
           <div className="saldo-acciones">
             <button type="button" className="inicio-actualizar" onClick={refrescar}>
-              Actualizar saldo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 0 1 15.5-6.3L21 8" />
+                <path d="M21 3v5h-5" />
+                <path d="M21 12a9 9 0 0 1-15.5 6.3L3 16" />
+                <path d="M3 21v-5h5" />
+              </svg>
+              <span>Actualizar saldo</span>
             </button>
             <button type="button" className="primario" onClick={() => onNavegar?.('recompensas')}>
               Ver recompensas

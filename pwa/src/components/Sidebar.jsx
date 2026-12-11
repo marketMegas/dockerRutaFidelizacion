@@ -1,8 +1,8 @@
 import { fmtLitros, fmtPuntos } from '../api.js'
 
 const PRINCIPAL = [
-  { key: 'inicio', label: 'Inicio' },
-  { key: 'recompensas', label: 'Recompensas' },
+  { key: 'inicio', label: 'Inicio', dupNavbar: true },
+  { key: 'recompensas', label: 'Recompensas', dupNavbar: true },
   { key: 'historial', label: 'Historial' },
   { key: 'datos', label: 'Mis datos' },
 ]
@@ -34,11 +34,14 @@ export default function Sidebar({ cliente, vista, onNavegar, onSalir }) {
   const consumoMes = Number(cliente?.consumo_mes) || 0
 
   function item(n) {
+    const clases = [n.key === vista ? 'activo' : '', n.dupNavbar ? 'sidebar-nav-dup' : '']
+      .filter(Boolean)
+      .join(' ')
     return (
       <button
         key={n.key}
         type="button"
-        className={n.key === vista ? 'activo' : ''}
+        className={clases}
         aria-current={n.key === vista ? 'page' : undefined}
         onClick={() => onNavegar(n.key)}
       >
