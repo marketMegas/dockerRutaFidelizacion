@@ -515,6 +515,7 @@ a {
 
 .barra-dia-fill {
   width: 100%;
+  height: var(--altura, 4%);
   min-height: 4px;
   border-radius: 6px 6px 0 0;
   background: var(--marca);
@@ -575,6 +576,31 @@ a {
   white-space: nowrap;
 }
 
+.panel {
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--sombra-card);
+}
+
+.panel .seccion-cabecera {
+  flex-wrap: wrap;
+}
+
+.panel .seccion-cabecera h2 {
+  margin-bottom: 0;
+}
+
+.tabla-wrap {
+  margin: 1rem 0 0;
+  overflow-x: auto;
+}
+
+.tabla-wrap table {
+  margin-top: 0;
+}
+
 .niveles-lista {
   list-style: none;
   margin: 1rem 0 0;
@@ -607,6 +633,7 @@ a {
 
 .nivel-medidor span {
   display: block;
+  width: var(--progreso, 0%);
   height: 100%;
   border-radius: inherit;
   background: var(--marca);
@@ -999,6 +1026,44 @@ tbody tr:hover td {
   box-shadow: var(--sombra-card);
 }
 
+.panel-detalle-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.panel-detalle-head h3 {
+  margin: 0;
+}
+
+.panel-detalle-body {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+
+.panel-detalle-meta {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--marca);
+}
+
+.estado-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid #b8ead6;
+  border-radius: 999px;
+  background: var(--menta-claro);
+  color: var(--marca-oscuro);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
 .placas-cliente {
   list-style: none;
   margin: 0 0 0.75rem;
@@ -1052,6 +1117,7 @@ tbody tr:hover td {
 }
 
 .barra-fill {
+  width: var(--progreso, 0%);
   height: 100%;
   background: var(--marca);
 }
@@ -1087,6 +1153,21 @@ tbody tr:hover td {
 .login h1 {
   font-size: 1.5rem;
   margin: 0;
+}
+
+.login-kicker {
+  margin: 0 0 0.15rem;
+  color: var(--marca);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.login-sub {
+  margin: 0.15rem 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .login label {
@@ -1348,6 +1429,12 @@ tbody tr:hover td {
   border-top-color: var(--naranja);
 }
 
+.layout-islero .estado-pill {
+  background: var(--naranja-claro);
+  border-color: #f3c9a0;
+  color: var(--tinta);
+}
+
 .layout-islero th {
   background: var(--naranja-claro);
 }
@@ -1367,6 +1454,10 @@ tbody tr:hover td {
 
 .login-islero form {
   border-top-color: var(--naranja);
+}
+
+.login-islero .login-kicker {
+  color: var(--naranja-oscuro);
 }
 
 .login-islero .login-tabs button {
@@ -1409,6 +1500,15 @@ tbody tr:hover td {
 
   .explorador {
     padding: 1rem;
+  }
+
+  .panel {
+    padding: 1rem;
+  }
+
+  .panel-detalle-head {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .grafico {

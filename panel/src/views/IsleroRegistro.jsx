@@ -183,7 +183,14 @@ export default function IsleroRegistro() {
           </button>
         </div>
 
-        {aviso && <p className={existente && !existente.activo ? 'error' : 'ok'}>{aviso}</p>}
+        {aviso && (
+          <p
+            className={existente && !existente.activo ? 'error' : 'ok'}
+            role={existente && !existente.activo ? 'alert' : 'status'}
+          >
+            {aviso}
+          </p>
+        )}
 
         <label>
           Cédula del dueño
@@ -218,58 +225,73 @@ export default function IsleroRegistro() {
         {error && <p className="error" role="alert">{error}</p>}
 
         <div className="acciones">
-          <button disabled={guardando}>{guardando ? 'Guardando...' : existente ? 'Actualizar datos' : 'Registrar cliente'}</button>
+          <button type="submit" disabled={guardando}>
+            {guardando ? 'Guardando...' : existente ? 'Actualizar datos' : 'Registrar cliente'}
+          </button>
         </div>
       </form>
 
       {resultado && (
-        <div className="panel-detalle">
-          <h3>{resultado.creado ? 'Cliente registrado' : 'Datos actualizados'}</h3>
-          <p className="ok" role="status">
-            {resultado.placa} · C.C. {resultado.cedula} · {resultado.telefono}
-            {resultado.nombre ? ` · ${resultado.nombre}` : ''}
-          </p>
-          <p className="muted">Placas activas: {(resultado.placas || []).join(', ')}</p>
-        </div>
+        <section className="panel seccion" aria-live="polite" aria-labelledby="registro-resultado-titulo">
+          <div className="panel-detalle-head">
+            <h3 id="registro-resultado-titulo">
+              {resultado.creado ? 'Cliente registrado' : 'Datos actualizados'}
+            </h3>
+            <span className="estado-pill">{resultado.creado ? 'Nuevo registro' : 'Actualizado'}</span>
+          </div>
+          <div className="panel-detalle-body">
+            <p className="panel-detalle-meta">
+              {resultado.placa} · C.C. {resultado.cedula} · {resultado.telefono}
+              {resultado.nombre ? ` · ${resultado.nombre}` : ''}
+            </p>
+            <p className="muted">Placas activas: {(resultado.placas || []).join(', ') || '—'}</p>
+          </div>
+        </section>
       )}
 
-      <h3>Mis últimos registros</h3>
-      <table aria-label="Últimos registros de islero">
-        <thead>
-          <tr>
-            <th scope="col">Fecha</th>
-            <th scope="col">Placa</th>
-            <th scope="col">Acción</th>
-            <th scope="col">Cédula</th>
-            <th scope="col">Celular</th>
-          </tr>
-        </thead>
-        <tbody>
-          {registros.map((r) => (
-            <tr key={r.id}>
-              <td data-label="Fecha">{fmtFecha(r.created_at)}</td>
-              <td data-label="Placa">{r.placa}</td>
-              <td data-label="Acción">{r.accion === 'crear' ? 'Registro' : 'Actualización'}</td>
-              <td data-label="Cédula">{r.detalle?.despues?.cedula || '-'}</td>
-              <td data-label="Celular">{r.detalle?.despues?.telefono || '-'}</td>
-            </tr>
-          ))}
-          {registros.length === 0 && (
-            <tr>
-              <td colSpan="5" className="muted">
-                Aún no hay registros.
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </table>
+      <section className="panel seccion" aria-labelledby="registros-islero-titulo">
+        <div className="seccion-cabecera">
+          <h2 id="registros-islero-titulo">Mis últimos registros</h2>
+          <span>Últimos 10</span>
+        </div>
+        <div className="tabla-wrap">
+          <table aria-label="Últimos registros de islero">
+            <thead>
+              <tr>
+                <th scope="col">Fecha</th>
+                <th scope="col">Placa</th>
+                <th scope="col">Acción</th>
+                <th scope="col">Cédula</th>
+                <th scope="col">Celular</th>
+              </tr>
+            </thead>
+            <tbody>
+              {registros.map((r) => (
+                <tr key={r.id}>
+                  <td data-label="Fecha">{fmtFecha(r.created_at)}</td>
+                  <td data-label="Placa">{r.placa}</td>
+                  <td data-label="Acción">{r.accion === 'crear' ? 'Registro' : 'Actualización'}</td>
+                  <td data-label="Cédula">{r.detalle?.despues?.cedula || '-'}</td>
+                  <td data-label="Celular">{r.detalle?.despues?.telefono || '-'}</td>
+                </tr>
+              ))}
+              {registros.length === 0 && (
+                <tr>
+                  <td colSpan="5" className="muted">
+                    Aún no hay registros.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       {confirmarActualizacion && (
         <Dialogo
           titulo="Actualizar datos del cliente"
           descripcion={`La placa ${form.placa} ya está registrada${confirmarActualizacion.dueno}. ¿Actualizar cédula y celular?`}
           confirmar="Actualizar datos"
-          peligro
           onCancelar={() => setConfirmarActualizacion(null)}
           onConfirmar={confirmarActualizar}
         />
