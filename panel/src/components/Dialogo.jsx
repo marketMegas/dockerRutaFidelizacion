@@ -13,8 +13,8 @@ export default function Dialogo({
 }) {
   const dialogoRef = useRef(null)
   const confirmarRef = useRef(null)
-  const cancelarRef = useRef(onCancelar)
-  cancelarRef.current = onCancelar
+  const onCancelarRef = useRef(onCancelar)
+  onCancelarRef.current = onCancelar
 
   useEffect(() => {
     const anterior = document.activeElement
@@ -24,7 +24,7 @@ export default function Dialogo({
     function manejarTeclado(event) {
       if (event.key === 'Escape') {
         event.preventDefault()
-        cancelarRef.current()
+        onCancelarRef.current()
         return
       }
       if (event.key !== 'Tab') return
@@ -57,7 +57,7 @@ export default function Dialogo({
     <div
       className="dialogo-fondo"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) cancelarRef.current()
+        if (event.target === event.currentTarget) onCancelarRef.current()
       }}
     >
       <div
@@ -72,7 +72,7 @@ export default function Dialogo({
         {descripcion && <p id="dialogo-descripcion">{descripcion}</p>}
         {children}
         <div className="dialogo-acciones">
-          <button type="button" onClick={() => cancelarRef.current()} ref={cancelarRef}>
+          <button type="button" onClick={() => onCancelarRef.current()}>
             {cancelar}
           </button>
           <button

@@ -84,9 +84,11 @@ export default function App() {
           />
         </h1>
         <p className="sidebar-usuario">
-          <span className="sidebar-rol">{rol === 'islero' ? 'Isla' : 'Administrador'}</span>
           {rol === 'islero' ? (
-            nombre
+            <>
+              <span className="sidebar-rol">Isla</span>
+              {nombre}
+            </>
           ) : (
             <span className="sidebar-titulo-admin">Panel de administración</span>
           )}

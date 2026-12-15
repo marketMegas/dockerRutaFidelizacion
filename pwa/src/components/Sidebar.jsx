@@ -21,11 +21,6 @@ function fmtMult(valor) {
   })
 }
 
-function iniciales(nombre) {
-  const partes = (nombre || 'Cliente').trim().split(/\s+/).filter(Boolean)
-  return (partes.slice(0, 2).map((parte) => parte[0]).join('') || 'GM').toUpperCase()
-}
-
 export default function Sidebar({ cliente, vista, onNavegar, onSalir }) {
   const placas = cliente?.placas?.length ? cliente.placas : cliente?.placa ? [cliente.placa] : []
   const mostrarPuntos = VISTAS_CON_PUNTOS.includes(vista)
@@ -56,7 +51,6 @@ export default function Sidebar({ cliente, vista, onNavegar, onSalir }) {
         <div className="sidebar-id">
           <span className="sidebar-eyebrow">Club G-MAX</span>
           <div className="sidebar-id-fila">
-            <span className="sidebar-avatar" aria-hidden="true">{iniciales(cliente?.nombre)}</span>
             <div className="sidebar-id-texto">
               <span className="sidebar-saludo">Hola</span>
               <strong className="sidebar-nombre">{cliente?.nombre || 'Cliente'}</strong>

@@ -166,11 +166,6 @@ export default function Catalogo() {
   return (
     <div>
       <h2>Catálogo</h2>
-      <p className="muted">
-        El catálogo vive en un archivo del servidor (versión {datos.version}).{' '}
-        {totalDisponibles.toLocaleString('es-CO')} códigos disponibles de{' '}
-        {totalCodigos.toLocaleString('es-CO')}. Los niveles se editan en la pestaña Niveles.
-      </p>
       {mensaje && <p className="ok" role="status">{mensaje}</p>}
       {error && <p className="error" role="alert">{error}</p>}
 
