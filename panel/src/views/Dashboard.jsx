@@ -4,11 +4,6 @@ import { api } from '../api.js'
 const nf = new Intl.NumberFormat('es-CO')
 const nf1 = new Intl.NumberFormat('es-CO', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 const nf2 = new Intl.NumberFormat('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-const nfMoneda = new Intl.NumberFormat('es-CO', {
-  style: 'currency',
-  currency: 'COP',
-  maximumFractionDigits: 0,
-})
 const nfPct = new Intl.NumberFormat('es-CO', { style: 'percent', maximumFractionDigits: 0 })
 const fmtDia = new Intl.DateTimeFormat('es-CO', { day: '2-digit', month: 'short', timeZone: 'UTC' })
 const fmtHora = new Intl.DateTimeFormat('es-CO', { hour: '2-digit', minute: '2-digit' })
@@ -174,7 +169,7 @@ export default function Dashboard({ onVerClientes }) {
     {
       titulo: `Ventas en ${dias} días`,
       valor: num(actual.cantidad),
-      detalle: `${litros(actual.litros)} · ${nfMoneda.format(actual.monto)}`,
+      detalle: litros(actual.litros),
       delta: delta(actual.cantidad, anterior.cantidad),
     },
     {
@@ -280,7 +275,7 @@ export default function Dashboard({ onVerClientes }) {
                 aria-label={`${diaTexto}: ${litros(fila.litros)}, ${num(fila.cantidad)} ventas`}
                 data-tip={`${diaTexto} · ${litros(fila.litros)}`}
               >
-                <span className="barra-dia-fill" style={{ height: `${altura}%` }} />
+                <span className="barra-dia-fill" style={{ '--altura': `${altura}%` }} />
                 <span className="barra-dia-etiqueta" aria-hidden="true">
                   {fila.dia.slice(8)}
                 </span>
@@ -293,8 +288,7 @@ export default function Dashboard({ onVerClientes }) {
             <>
               <strong>{fmtDia.format(new Date(`${seleccionada.dia}T00:00:00Z`))}</strong>
               <span>
-                {num(seleccionada.cantidad)} ventas · {litros(seleccionada.litros)} ·{' '}
-                {nfMoneda.format(seleccionada.monto)} · {num(seleccionada.puntos)} pts
+                {num(seleccionada.cantidad)} ventas · {litros(seleccionada.litros)} · {num(seleccionada.puntos)} pts
               </span>
               <button type="button" onClick={() => onVerClientes?.('')}>
                 Ver clientes
@@ -316,7 +310,7 @@ export default function Dashboard({ onVerClientes }) {
             <li className="nivel-fila" key={n.clave}>
               <span className="nivel-nombre">{n.nombre}</span>
               <div className="nivel-medidor">
-                <span style={{ width: `${((Number(n.clientes) || 0) / maxClientes) * 100}%` }} />
+                <span style={{ '--progreso': `${((Number(n.clientes) || 0) / maxClientes) * 100}%` }} />
               </div>
               <strong>{num(n.clientes)}</strong>
             </li>
