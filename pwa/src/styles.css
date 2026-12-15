@@ -4668,7 +4668,7 @@ body:has(.login-modal-overlay) {
 .historial-lista { list-style: none; margin: 0; padding: 0; }
 .historial-item {
   display: grid;
-  grid-template-columns: 4rem minmax(11rem, 1.15fr) minmax(0, 1.5fr) auto;
+  grid-template-columns: 4.75rem minmax(11rem, 1.15fr) minmax(0, 1.5fr) auto;
   gap: 0.85rem;
   align-items: center;
   padding: 0.8rem 0.45rem;
@@ -4682,8 +4682,8 @@ body:has(.login-modal-overlay) {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 3.25rem;
-  padding: 0.4rem 0.35rem;
+  min-width: 3.25rem;
+  padding: 0.4rem 0.45rem;
   border-radius: 12px;
   background: var(--azul-claro);
   color: var(--azul-hondo);
@@ -4691,7 +4691,7 @@ body:has(.login-modal-overlay) {
   font-variant-numeric: tabular-nums;
 }
 .historial-fecha-bloque strong { font-family: var(--display); font-size: 1.1rem; line-height: 1.05; }
-.historial-fecha-bloque span { margin-top: 0.2rem; font-size: 0.64rem; color: var(--muted); }
+.historial-fecha-bloque span { margin-top: 0.2rem; font-size: 0.64rem; color: var(--muted); white-space: nowrap; }
 .historial-tipo { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
 .historial-tipo > div { min-width: 0; }
 .historial-icono {
@@ -4756,8 +4756,8 @@ body:has(.login-modal-overlay) {
     gap: 0.4rem 0.65rem;
     align-items: start;
   }
-  .historial-fecha-bloque { grid-area: fecha; width: 100%; padding: 0.35rem 0.25rem; }
-  .historial-fecha-bloque span { font-size: 0.58rem; }
+  .historial-fecha-bloque { grid-area: fecha; width: auto; min-width: 4.6rem; padding: 0.35rem 0.45rem; }
+  .historial-fecha-bloque span { font-size: 0.58rem; white-space: nowrap; }
   .historial-tipo { grid-area: tipo; }
   .historial-detalle { grid-area: detalle; overflow: visible; white-space: normal; text-overflow: clip; }
   .historial-delta { grid-area: delta; align-self: start; }
