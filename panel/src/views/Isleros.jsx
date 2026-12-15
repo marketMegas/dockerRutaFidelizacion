@@ -7,11 +7,13 @@ export default function Isleros() {
   const [usuario, setUsuario] = useState('')
   const [nombre, setNombre] = useState('')
   const [password, setPassword] = useState('')
+  const [verPassword, setVerPassword] = useState(false)
   const [detalle, setDetalle] = useState(null)
   const [error, setError] = useState('')
   const [aviso, setAviso] = useState('')
   const [dialogo, setDialogo] = useState(null)
   const [nuevaClave, setNuevaClave] = useState('')
+  const [verNuevaClave, setVerNuevaClave] = useState(false)
 
   function cargar() {
     api('/admin/isleros')
@@ -67,6 +69,7 @@ export default function Isleros() {
     setError('')
     setAviso('')
     setNuevaClave('')
+    setVerNuevaClave(false)
     setDialogo({ islero })
   }
 
@@ -123,14 +126,25 @@ export default function Isleros() {
           onChange={(e) => setNombre(e.target.value)}
           required
         />
-        <input
-          type="password"
-          placeholder="Contraseña (mín. 10)"
-          autoComplete="new-password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
+        <div className="password-campo">
+          <input
+            type={verPassword ? 'text' : 'password'}
+            placeholder="Contraseña (mín. 10)"
+            autoComplete="new-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <button
+            type="button"
+            className="password-toggle"
+            onClick={() => setVerPassword((v) => !v)}
+            aria-label={verPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+            aria-pressed={verPassword}
+          >
+            {verPassword ? 'Ocultar' : 'Mostrar'}
+          </button>
+        </div>
         <button type="submit">Crear islero</button>
       </form>
 
@@ -220,12 +234,23 @@ export default function Isleros() {
         >
           <label>
             Contraseña
-            <input
-              type="password"
-              autoComplete="new-password"
-              value={nuevaClave}
-              onChange={(event) => setNuevaClave(event.target.value)}
-            />
+            <div className="password-campo">
+              <input
+                type={verNuevaClave ? 'text' : 'password'}
+                autoComplete="new-password"
+                value={nuevaClave}
+                onChange={(event) => setNuevaClave(event.target.value)}
+              />
+              <button
+                type="button"
+                className="password-toggle"
+                onClick={() => setVerNuevaClave((v) => !v)}
+                aria-label={verNuevaClave ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                aria-pressed={verNuevaClave}
+              >
+                {verNuevaClave ? 'Ocultar' : 'Mostrar'}
+              </button>
+            </div>
           </label>
         </Dialogo>
       )}

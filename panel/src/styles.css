@@ -1183,6 +1183,38 @@ tbody tr:hover td {
   width: 100%;
 }
 
+.password-campo {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.password-campo input {
+  flex: 1;
+  min-width: 0;
+}
+
+.password-toggle,
+.login .password-toggle {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  background: var(--papel);
+  color: var(--marca);
+  border: 1px solid var(--linea);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: auto;
+}
+
+.password-toggle:hover,
+.login .password-toggle:hover {
+  background: var(--azul-claro);
+  color: var(--marca);
+  border-color: var(--marca);
+}
+
 .login button {
   padding: 0.7rem;
   min-height: 44px;

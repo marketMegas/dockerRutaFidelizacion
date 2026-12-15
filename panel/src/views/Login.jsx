@@ -11,6 +11,7 @@ export default function Login({ onLogin }) {
   const [tipo, setTipo] = useState('admin')
   const [usuario, setUsuario] = useState('admin')
   const [password, setPassword] = useState('')
+  const [verPassword, setVerPassword] = useState(false)
   const [error, setError] = useState('')
   const [cargando, setCargando] = useState(false)
 
@@ -104,13 +105,24 @@ export default function Login({ onLogin }) {
         </label>
         <label>
           Contraseña
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            autoComplete="current-password"
-            required
-          />
+          <div className="password-campo">
+            <input
+              type={verPassword ? 'text' : 'password'}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="current-password"
+              required
+            />
+            <button
+              type="button"
+              className="password-toggle"
+              onClick={() => setVerPassword((v) => !v)}
+              aria-label={verPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+              aria-pressed={verPassword}
+            >
+              {verPassword ? 'Ocultar' : 'Mostrar'}
+            </button>
+          </div>
         </label>
         {error && <p className="error" role="alert">{error}</p>}
         <button type="submit" disabled={cargando}>{cargando ? 'Entrando...' : 'Entrar'}</button>
